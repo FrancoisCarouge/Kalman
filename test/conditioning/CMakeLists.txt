@@ -32,5 +32,8 @@ For more information, please refer to <https://unlicense.org> ]]
 pass("floors_1x1x0")
 pass("floors_3x2x0" BACKENDS "eigen" "eigexed" "armadilloxed")
 pass("floors_unit_2x2x0" BACKENDS "mp_units_eigen")
+pass("localize_1x1x0")
+pass("localize_3x1x0" BACKENDS "sparse")
+pass("localize_3x2x0" BACKENDS "sparse")
 pass("symmetrize_3x2x0" BACKENDS "eigen" "eigexed" "armadilloxed")
 pass("symmetrize_unit_2x2x0" BACKENDS "mp_units_eigen")

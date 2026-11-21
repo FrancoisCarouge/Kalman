@@ -182,6 +182,24 @@ template <typename Type> struct output_tag {
 
 template <typename Type> inline output_tag<Type> output{};
 
+// The type of the state transition F a callable computes, declared rather than
+// the quotient of the state by the state, such as a matrix of a sparsity
+// pattern.
+template <typename Type> struct state_transition_type_tag {
+  using type = Type;
+};
+
+template <typename Type>
+inline state_transition_type_tag<Type> state_transition_type{};
+
+// The type of the output model H a callable computes, declared rather than the
+// quotient of the output by the state, such as a matrix of a sparsity pattern.
+template <typename Type> struct output_model_type_tag {
+  using type = Type;
+};
+
+template <typename Type> inline output_model_type_tag<Type> output_model_type{};
+
 template <typename Type> struct output_model {
   using type = Type;
 
@@ -297,6 +315,13 @@ inline constexpr information_form_tag information_form{};
 struct symmetrize_tag {};
 
 inline constexpr symmetrize_tag symmetrize{};
+
+// The localization of the estimate uncertainty by the Schur product with a
+// taper, a compile-time constant of an empty type with a static value member:
+// the taper is part of the filter type, without storage.
+template <typename Taper> struct localize_tag {};
+
+template <typename Taper> inline constexpr localize_tag<Taper> localize{};
 
 // The standard deviations, in the units of the state, below which the
 // estimate uncertainty variances are raised. The values are held in a tuple

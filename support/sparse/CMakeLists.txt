@@ -44,7 +44,8 @@ target_sources(
   FILE_SET "linalg_headers"
     TYPE "HEADERS"
     FILES "fcarouge/kalman_sparse.hpp" "fcarouge/linalg.hpp"
-          "fcarouge/sparse.hpp")
+          "fcarouge/sparse.hpp"
+          "fcarouge/sparse_linear_algebra_schur_product.hpp")
 target_link_libraries(
   kalman_linalg_sparse
   INTERFACE
