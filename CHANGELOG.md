@@ -2,6 +2,12 @@
 
 All notable changes to Kalman are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Requires CMake 4.5, up from 4.3.
+
 ## [0.6.0] - 2026-11-27
 
 ### Added
@@ -145,6 +151,7 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 
 - Initial release: a generalized, customizable Kalman filter supporting state, output, and input dimensions, extended filters, and additional prediction and update arguments.
 
+[Unreleased]: https://github.com/FrancoisCarouge/Kalman/compare/0.6.0...HEAD
 [0.6.0]: https://github.com/FrancoisCarouge/Kalman/compare/0.5.3...0.6.0
 [0.5.3]: https://github.com/FrancoisCarouge/Kalman/compare/0.5.2...0.5.3
 [0.5.2]: https://github.com/FrancoisCarouge/Kalman/compare/0.5.1...0.5.2

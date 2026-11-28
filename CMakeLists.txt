@@ -36,7 +36,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
-cmake_minimum_required(VERSION "4.3")
+cmake_minimum_required(VERSION "4.5")
 
 project(
   fcarouge-kalman
