@@ -27,7 +27,7 @@ var NAVTREE =
   [ "Kalman", "index.xhtml", [
     [ "François Carouge / Kalman", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml", [
-      [ "[0.6.0] - 2026-11-27", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md060---2026-11-27", [
+      [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.5.3...0.6.0\">0.6.0</a> - 2026-11-27", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md060---2026-11-27", [
         [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ],
         [ "Removed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ],
