@@ -73,7 +73,7 @@ function(sample NAME)
       add_executable(kalman_sample_${BACKEND}_${NAME}_driver "${NAME}.cpp")
       target_link_libraries(
         kalman_sample_${BACKEND}_${NAME}_driver
-        PRIVATE kalman kalman_main kalman_linalg_${BACKEND} kalman_options)
+        PRIVATE kalman kalman_main kalman_options kalman_linalg_${BACKEND})
       separate_arguments(SAMPLE_COMMAND UNIX_COMMAND $ENV{COMMAND})
       add_test(
         NAME kalman_sample_${BACKEND}_${NAME}
@@ -115,7 +115,7 @@ function(pass NAME)
                      "${NAME}.cpp")
       target_link_libraries(
         kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver
-        PRIVATE kalman kalman_main kalman_linalg_${BACKEND} kalman_options)
+        PRIVATE kalman kalman_main kalman_options kalman_linalg_${BACKEND})
       separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
       add_test(
         NAME kalman_${BACKEND}_${CALLER}_${NAME}_pass
@@ -169,7 +169,7 @@ function(build NAME)
         OBJECT "${NAME}.cpp")
       target_link_libraries(
         kalman_${BACKEND}_${CALLER}_${NAME}_build_driver
-        PRIVATE kalman kalman_linalg_${BACKEND} kalman_options)
+        PRIVATE kalman kalman_options kalman_linalg_${BACKEND})
       set_target_properties(
         kalman_${BACKEND}_${CALLER}_${NAME}_build_driver
         PROPERTIES EXCLUDE_FROM_ALL TRUE)
@@ -234,7 +234,7 @@ function(fail NAME)
         OBJECT "${NAME}.cpp")
       target_link_libraries(
         kalman_${BACKEND}_${CALLER}_${NAME}_driver
-        PRIVATE kalman kalman_linalg_${BACKEND} kalman_options)
+        PRIVATE kalman kalman_options kalman_linalg_${BACKEND})
       set_target_properties(
         kalman_${BACKEND}_${CALLER}_${NAME}_driver
         PROPERTIES EXCLUDE_FROM_ALL TRUE)
@@ -294,7 +294,7 @@ function(bench NAME)
     add_library(${SAMPLE}_bench_object OBJECT "${SOURCE}")
     target_link_libraries(
       ${SAMPLE}_bench_object
-      PRIVATE kalman kalman_realtime ${LIBRARY} kalman_options)
+      PRIVATE kalman kalman_realtime kalman_options ${LIBRARY})
 
     add_executable(${SAMPLE}_bench_driver "${SOURCE}")
     target_compile_options(
@@ -302,7 +302,7 @@ function(bench NAME)
       PRIVATE ${HEADER} ${IGNORELIST})
     target_link_libraries(
       ${SAMPLE}_bench_driver
-      PRIVATE kalman kalman_main ${LIBRARY} kalman_options nanobench::nanobench)
+      PRIVATE kalman kalman_main kalman_options ${LIBRARY} nanobench::nanobench)
     if(IPO_SUPPORTED)
       set_target_properties(
         ${SAMPLE}_bench_driver
