@@ -83,9 +83,9 @@ The backends shared with [TypedLinearAlgebra](https://github.com/FrancoisCarouge
 - `main` — shared `main()` driver linked into every test and sample executable (`kalman_main`), carrying the `kalman_realtime` object: the real-time verification entry (`realtime.cpp`) and its `not_realtime` opt-out token (`fcarouge/realtime.hpp`).
 - `amalgamate` — the single-header generator (not gated on `BUILD_TESTING`).
 
-### Test/sample generation (`support/support.cmake`)
+### Test/sample/benchmark generation (`support/support.cmake`)
 
-Tests and samples are not hand-declared per backend; CMake functions generate them from a file name and an optional `BACKENDS` list:
+Tests, samples, and benchmarks are not hand-declared per backend; CMake functions generate them from a file name and an optional `BACKENDS` list:
 
 - `pass(NAME [BACKENDS ...])` — compiles `NAME.cpp` once per backend into `kalman_<backend>_<dir>_<name>_pass`, or once into `kalman_<dir>_<name>_pass` without `BACKENDS` (scalar-only, linked against mp-units), where `<dir>` is the calling directory's name.
 - `build(NAME [BACKENDS ...])` — compile-time-only: an `OBJECT` library, `EXCLUDE_FROM_ALL`, with no `main` linked and nothing run; the CTest test builds the target. Use it for `static_assert`-only tests: deduced filter types, member types, member function presence, type traits. It shares the `_pass` test name suffix: `kalman_[<backend>_]<dir>_<name>_pass`.
