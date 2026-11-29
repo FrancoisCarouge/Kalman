@@ -176,6 +176,8 @@ For forward declarations only, include instead:
 #include "fcarouge/kalman_forward.hpp"
 ```
 
+The library is header-only. A single-header amalgamation, `kalman.h`, is also [published](https://francoiscarouge.github.io/Kalman/amalgamate/fcarouge/kalman.h).
+
 ### Public API
 
 ![The public API of Kalman: the named arguments and policies configuring the kalman class template, its member types, characteristics, and modifiers, the print decorator, the standard formatter, and the linear algebra backend a user supplies.](https://francoiscarouge.github.io/Kalman/kalman/api.svg)
