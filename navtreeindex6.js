@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"namespacemembers_vars_i.xhtml":[11,1,2,8],
+"namespacemembers_vars_j.xhtml":[11,1,2,9],
 "namespacemembers_vars_n.xhtml":[11,1,2,10],
 "namespacemembers_vars_o.xhtml":[11,1,2,11],
 "namespacemembers_vars_p.xhtml":[11,1,2,12],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1currency.xhtml":[13,0,0,0,6,1],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1dim__currency.xhtml":[11,0,0,2,14,0],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1dim__currency.xhtml":[13,0,0,0,6,0],
-"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1us__dollar.xhtml":[11,0,0,2,14,2],
-"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1us__dollar.xhtml":[13,0,0,0,6,2],
-"structfcarouge_1_1sample_1_1benchmarker.xhtml":[11,0,0,2,21]
+"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1us__dollar.xhtml":[11,0,0,2,14,2]
 };

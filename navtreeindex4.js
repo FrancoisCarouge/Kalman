@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a2ead4356d36ec68f934aefb898f030b0":[11,0,0,2,14,6],
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a3f16694766f7874fb143c20666f56d51":[11,0,0,2,14,7],
 "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a4ae1f36cbdffd9bfb09ce267dc662d13":[11,0,0,2,14,14],
 "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a57e03030052cfac38be2db9f30983067":[11,0,0,2,14,12],
 "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a676bc9f79c26574f36517994d2f42c33":[11,0,0,2,14,15],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__1x1x0_8cpp_03.xhtml#ab5ac1afe9f1d58e7090d48dec2ee3d39":[11,0,0,3,70,1],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__2x1x0_8cpp_03.xhtml":[11,0,0,3,71],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__2x1x0_8cpp_03.xhtml#a4c52cc228ecc9dd4f43e1e443f45360b":[11,0,0,3,71,0],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__2x1x0_8cpp_03.xhtml#a8a90a3998ff3b5b661c9bce924f815f2":[11,0,0,3,71,1],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__2x1x0_8cpp_03.xhtml#ae31de4b39a814340af30a862fa213fd9":[11,0,0,3,71,2],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02joseph__3x1x0_8cpp_03.xhtml":[11,0,0,3,72]
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__2x1x0_8cpp_03.xhtml#a8a90a3998ff3b5b661c9bce924f815f2":[11,0,0,3,71,1]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX7 =
 {
+"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1us__dollar.xhtml":[13,0,0,0,6,2],
+"structfcarouge_1_1sample_1_1benchmarker.xhtml":[11,0,0,2,21],
 "structfcarouge_1_1sample_1_1benchmarker.xhtml":[13,0,0,0,8],
 "structfcarouge_1_1test_1_1anonymous__namespace_02absent__1x1x0_8cpp_03_1_1nothing.xhtml":[11,0,0,3,10,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02absent__1x1x0_8cpp_03_1_1nothing.xhtml":[13,0,0,1,0,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX7 =
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1noise.xhtml":[13,0,0,1,23,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1noise.xhtml#aa3187c5ecf63259208b19dc9aa7495b8":[11,0,0,3,145,0,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1noise.xhtml#aa3187c5ecf63259208b19dc9aa7495b8":[13,0,0,1,23,0,0],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1propagation.xhtml":[11,0,0,3,145,2],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1propagation.xhtml":[13,0,0,1,23,2],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1propagation.xhtml#a646c0c4a05bcbe78c1b67fe95ef03e57":[11,0,0,3,145,2,0]
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1propagation.xhtml":[11,0,0,3,145,2]
 };
