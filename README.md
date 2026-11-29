@@ -318,6 +318,18 @@ auto filter{kalman{...} | print};
 
 ## More
 
+### Use Cases
+
+The library serves software that estimates a state it cannot measure directly, from noisy, indirect, or delayed measurements, one step at a time: embedded, real-time, or high-rate software whose filter dimensions and types are known at compile time and whose cost per step is fixed.
+
+- **Guidance, navigation, and control**: autopilot terrain, wind, and airspeed sensor scale estimation, beacon positioning, thermal soaring, and spacecraft rendezvous.
+- **Robotics**: attitude and inertial sensor bias estimation.
+- **Sensor fusion**: sensors of different rates, delays, and units combined into one estimate, such as a delayed camera measurement replayed at the instant it describes.
+- **Target tracking and computer vision**: range and bearing tracking, and bounding box tracking.
+- **Signal processing**: the smoothing of a noisy, constant or slowly varying measurement.
+- **Quantitative finance and econometrics**: dynamic linear regression, such as a pairs trading hedge ratio, and structural time series forecasts.
+- **Gain-scheduled and linear parameter varying systems**: prediction and update stages taking the parameters of the operating point.
+
 ### Motivations
 
 Kalman filters can be difficult to learn, use, and implement. Users often need fair algebra, domain, and software knowledge. Inadequacy leads to incorrectness, underperformance, and a big ball of mud.
