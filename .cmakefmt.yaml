@@ -7,7 +7,12 @@ commands:
     kwargs:
       BACKENDS:
         nargs: "+"
-  sample:
+  build:
+    pargs: 1
+    kwargs:
+      BACKENDS:
+        nargs: "+"
+  fail:
     pargs: 1
     kwargs:
       BACKENDS:
@@ -17,12 +22,7 @@ commands:
     kwargs:
       BACKENDS:
         nargs: "+"
-  build:
-    pargs: 1
-    kwargs:
-      BACKENDS:
-        nargs: "+"
-  fail:
+  sample:
     pargs: 1
     kwargs:
       BACKENDS:
