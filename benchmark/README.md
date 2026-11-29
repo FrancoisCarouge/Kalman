@@ -7,8 +7,8 @@ The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtm
 Measure on Linux with the Arm GNU Toolchain:
 
 ```shell
-git clone --depth 1 "https://github.com/FrancoisCarouge/kalman"
-cmake -S "kalman" -B "build" --toolchain "cmake/toolchain_arm_cortex_m4.cmake"
+git clone --depth 1 "https://github.com/FrancoisCarouge/Kalman"
+cmake -S "Kalman" -B "build" --toolchain "cmake/toolchain_arm_cortex_m4.cmake"
 cmake --build "build" --parallel
 ctest --test-dir "build" --output-on-failure --parallel
 ```
@@ -30,8 +30,8 @@ The [sample benchmarks](https://github.com/FrancoisCarouge/Kalman/tree/master/be
 Flash and RAM need `readelf`, found by CMake with the ELF toolchains. Measure:
 
 ```shell
-git clone --depth 1 "https://github.com/FrancoisCarouge/kalman"
-cmake -S "kalman" -B "build" -DCMAKE_BUILD_TYPE="Release" -DBUILD_BENCHMARKING=ON
+git clone --depth 1 "https://github.com/FrancoisCarouge/Kalman"
+cmake -S "Kalman" -B "build" -DCMAKE_BUILD_TYPE="Release" -DBUILD_BENCHMARKING=ON
 cmake --build "build" --parallel
 ctest --test-dir "build" --tests-regex "_bench$" --output-on-failure
 ```
