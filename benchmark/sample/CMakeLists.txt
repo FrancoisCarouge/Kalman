@@ -48,7 +48,7 @@ FetchContent_Declare(
   FIND_PACKAGE_ARGS NAMES nanobench)
 FetchContent_MakeAvailable(nanobench)
 
-target_link_libraries(nanobench PRIVATE kalman_support_options)
+target_link_libraries(nanobench PRIVATE kalman_options)
 
 # The benchmark header, included ahead of the sample source.
 set(HEADER "${CMAKE_CURRENT_SOURCE_DIR}/fcarouge/benchmark.hpp")

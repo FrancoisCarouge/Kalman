@@ -56,11 +56,11 @@ add_subdirectory("mp_units")
 add_subdirectory("mp_units_eigen")
 add_subdirectory("typed")
 
-add_library(kalman_support_options INTERFACE)
+add_library(kalman_options INTERFACE)
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
   target_compile_options(
-    kalman_support_options
+    kalman_options
     INTERFACE
       "-D_FORTIFY_SOURCE=3"
       "-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST"
@@ -103,12 +103,10 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
       "-Wundef"
       "-Wunused-local-typedefs"
       "-Wwrite-strings")
-  target_link_options(
-    kalman_support_options
-    INTERFACE "-stdlib=libc++" "LINKER:-pie")
+  target_link_options(kalman_options INTERFACE "-stdlib=libc++" "LINKER:-pie")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   target_compile_options(
-    kalman_support_options
+    kalman_options
     INTERFACE
       "-D_FORTIFY_SOURCE=3"
       "-D_GLIBCXX_ASSERTIONS"
@@ -149,11 +147,11 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
       "-Wunused-local-typedefs"
       "-Wwrite-strings")
   target_link_options(
-    kalman_support_options
+    kalman_options
     INTERFACE "LINKER:-pie" "LINKER:-z,relro,-z,now")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
   target_compile_options(
-    kalman_support_options
+    kalman_options
     INTERFACE
       "/diagnostics:caret"
       "/EHsc"

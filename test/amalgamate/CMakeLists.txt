@@ -48,7 +48,7 @@ target_include_directories(
   PRIVATE "${CMAKE_BINARY_DIR}/amalgamate/fcarouge")
 target_link_libraries(
   kalman_amalgamate_kalman_pass_driver
-  PRIVATE kalman_main kalman_support_options)
+  PRIVATE kalman_main kalman_options)
 add_dependencies(kalman_amalgamate_kalman_pass_driver amalgamate_kalman)
 add_test(
   NAME kalman_amalgamate_kalman_pass

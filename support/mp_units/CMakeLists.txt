@@ -75,4 +75,4 @@ target_sources(
     FILES "fcarouge/kalman_mp_units.hpp" "fcarouge/mp_units.hpp")
 target_link_libraries(
   kalman_unit_mp_units
-  INTERFACE kalman_support_options mp-units::mp-units mp-units::integrations)
+  INTERFACE kalman_options mp-units::mp-units mp-units::integrations)
