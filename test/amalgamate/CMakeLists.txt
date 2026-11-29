@@ -35,14 +35,14 @@ endif()
 
 separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
 
-add_executable(kalman_amalgamate_kalman_pass_driver "kalman.cpp")
+add_executable(kalman_amalgamate_kalman_driver "kalman.cpp")
 target_include_directories(
-  kalman_amalgamate_kalman_pass_driver
+  kalman_amalgamate_kalman_driver
   PRIVATE "${CMAKE_BINARY_DIR}/amalgamate/fcarouge")
 target_link_libraries(
-  kalman_amalgamate_kalman_pass_driver
+  kalman_amalgamate_kalman_driver
   PRIVATE kalman_main kalman_options)
-add_dependencies(kalman_amalgamate_kalman_pass_driver amalgamate_kalman)
+add_dependencies(kalman_amalgamate_kalman_driver amalgamate_kalman)
 add_test(
-  NAME kalman_amalgamate_kalman_pass
-  COMMAND ${TEST_COMMAND} $<TARGET_FILE:kalman_amalgamate_kalman_pass_driver>)
+  NAME kalman_amalgamate_kalman
+  COMMAND ${TEST_COMMAND} $<TARGET_FILE:kalman_amalgamate_kalman_driver>)
