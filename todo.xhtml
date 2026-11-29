@@ -118,12 +118,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('todo.xhtml',''
 <div class="contents">
 <div class="textblock"><dl class="reflist">
 <dt>Member <a class="el" href="namespacefcarouge.xhtml#aff94d4d68501e292b973188436fadba6">fcarouge::kalman</a>  (Arguments... arguments) -&gt; kalman&lt; kf::deduce_filter&lt; Arguments... &gt; &gt;</dt>
-<dd><p class="startdd"><a class="anchor" id="_todo000005"></a>Should the parameter be named configurations? </p>
+<dd><p class="startdd"><a class="anchor" id="_todo000006"></a>Should the parameter be named configurations? </p>
 <p class="interdd"></p>
 <p class="enddd">Should the configuration examples, supports be documented here?  </p>
 </dd>
 <dt>Class <a class="el" href="classfcarouge_1_1kalman.xhtml">fcarouge::kalman&lt; Filter &gt;</a>  </dt>
-<dd><p class="startdd"><a class="anchor" id="_todo000003"></a>Make this class usable in constant expressions. </p>
+<dd><p class="startdd"><a class="anchor" id="_todo000002"></a>Make this class usable in constant expressions. </p>
 <p class="interdd"></p>
 <p class="interdd">Is this filter restricted to Newton's equations of motion? That is only a discretized continuous-time kinematic filter? How about non-Newtonian systems? </p>
 <p class="interdd"></p>
@@ -156,47 +156,49 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('todo.xhtml',''
 <p class="enddd">Can we implement Temporal Parallelization of Bayesian Smoothers, Simo Sarkka, Senior Member, IEEE, Angel F. Garc ıa-Fernandez, <a href="https://arxiv.org/pdf/1905.13002.pdf">https://arxiv.org/pdf/1905.13002.pdf</a> ? GPU implementation? Parallel implementation?  </p>
 </dd>
 <dt>Member <a class="el" href="classfcarouge_1_1kalman.xhtml#a47c5b0afeec08d565725469c685ead56">fcarouge::kalman&lt; Filter &gt;::predict</a>  (const auto &amp;...arguments)</dt>
-<dd><p class="startdd"><a class="anchor" id="_todo000006"></a>Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
+<dd><p class="startdd"><a class="anchor" id="_todo000007"></a>Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
 <p class="interdd"></p>
 <p class="enddd">Can the parameter pack of <span class="tt">PredictionTypes</span> be explicit in the method declaration for user clarity?  </p>
 </dd>
 <dt>Member <a class="el" href="classfcarouge_1_1kalman.xhtml#a92b678c072bcb2ad652ed912208e33df">fcarouge::kalman&lt; Filter &gt;::update</a>  (const auto &amp;...arguments)</dt>
-<dd><p class="startdd"><a class="anchor" id="_todo000007"></a>Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
+<dd><p class="startdd"><a class="anchor" id="_todo000008"></a>Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
 <p class="interdd"></p>
 <p class="enddd">Can the parameter pack of <span class="tt">UpdateTypes</span> be explicit in the method declaration for user clarity?  </p>
 </dd>
+<dt>Member <a class="el" href="classfcarouge_1_1kalman.xhtml#abd0df3cfd310885a7034af121d78938e">fcarouge::kalman&lt; Filter &gt;::x</a>  (this auto &amp;&amp;self, const auto &amp;...values)</dt>
+<dd><a class="anchor" id="_todo000001"></a>A conditional no_discard would be nice here.  </dd>
 <dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1algebraic.xhtml">fcarouge::kalman_filter::internal::algebraic</a>  </dt>
-<dd><a class="anchor" id="_todo000008"></a>What should be a better concept of an algebraic type?  </dd>
+<dd><a class="anchor" id="_todo000009"></a>What should be a better concept of an algebraic type?  </dd>
 <dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__estimate__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_estimate_uncertainty</a>  </dt>
-<dd><a class="anchor" id="_todo000015"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__gain.xhtml">fcarouge::kalman_filter::internal::has_gain</a>  </dt>
-<dd><a class="anchor" id="_todo000021"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__innovation.xhtml">fcarouge::kalman_filter::internal::has_innovation</a>  </dt>
-<dd><a class="anchor" id="_todo000022"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__innovation__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_innovation_uncertainty</a>  </dt>
-<dd><a class="anchor" id="_todo000023"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__input.xhtml">fcarouge::kalman_filter::internal::has_input</a>  </dt>
-<dd><a class="anchor" id="_todo000014"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__input__control.xhtml">fcarouge::kalman_filter::internal::has_input_control</a>  </dt>
-<dd><a class="anchor" id="_todo000018"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__input__method.xhtml">fcarouge::kalman_filter::internal::has_input_method</a>  </dt>
-<dd><a class="anchor" id="_todo000013"></a>Is the _method concept extraneous or incorrect? Explain the shortcoming?  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output.xhtml">fcarouge::kalman_filter::internal::has_output</a>  </dt>
-<dd><a class="anchor" id="_todo000012"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output__method.xhtml">fcarouge::kalman_filter::internal::has_output_method</a>  </dt>
-<dd><a class="anchor" id="_todo000011"></a>Is the _method concept extraneous or incorrect? Explain the shortcoming?  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output__model.xhtml">fcarouge::kalman_filter::internal::has_output_model</a>  </dt>
-<dd><a class="anchor" id="_todo000020"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_output_uncertainty</a>  </dt>
-<dd><a class="anchor" id="_todo000017"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
-<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__process__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_process_uncertainty</a>  </dt>
 <dd><a class="anchor" id="_todo000016"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__gain.xhtml">fcarouge::kalman_filter::internal::has_gain</a>  </dt>
+<dd><a class="anchor" id="_todo000022"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__innovation.xhtml">fcarouge::kalman_filter::internal::has_innovation</a>  </dt>
+<dd><a class="anchor" id="_todo000023"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__innovation__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_innovation_uncertainty</a>  </dt>
+<dd><a class="anchor" id="_todo000024"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__input.xhtml">fcarouge::kalman_filter::internal::has_input</a>  </dt>
+<dd><a class="anchor" id="_todo000015"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__input__control.xhtml">fcarouge::kalman_filter::internal::has_input_control</a>  </dt>
+<dd><a class="anchor" id="_todo000019"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__input__method.xhtml">fcarouge::kalman_filter::internal::has_input_method</a>  </dt>
+<dd><a class="anchor" id="_todo000014"></a>Is the _method concept extraneous or incorrect? Explain the shortcoming?  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output.xhtml">fcarouge::kalman_filter::internal::has_output</a>  </dt>
+<dd><a class="anchor" id="_todo000013"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output__method.xhtml">fcarouge::kalman_filter::internal::has_output_method</a>  </dt>
+<dd><a class="anchor" id="_todo000012"></a>Is the _method concept extraneous or incorrect? Explain the shortcoming?  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output__model.xhtml">fcarouge::kalman_filter::internal::has_output_model</a>  </dt>
+<dd><a class="anchor" id="_todo000021"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__output__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_output_uncertainty</a>  </dt>
+<dd><a class="anchor" id="_todo000018"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__process__uncertainty.xhtml">fcarouge::kalman_filter::internal::has_process_uncertainty</a>  </dt>
+<dd><a class="anchor" id="_todo000017"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
 <dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__state.xhtml">fcarouge::kalman_filter::internal::has_state</a>  </dt>
-<dd><a class="anchor" id="_todo000010"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
+<dd><a class="anchor" id="_todo000011"></a>Shorten when MSVC has better if-constexpr-requires support.  </dd>
 <dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__state__method.xhtml">fcarouge::kalman_filter::internal::has_state_method</a>  </dt>
-<dd><a class="anchor" id="_todo000009"></a>Is the _method concept extraneous or incorrect? Explain the shortcoming?  </dd>
+<dd><a class="anchor" id="_todo000010"></a>Is the _method concept extraneous or incorrect? Explain the shortcoming?  </dd>
 <dt>Concept <a class="el" href="conceptfcarouge_1_1kalman__filter_1_1internal_1_1has__state__transition.xhtml">fcarouge::kalman_filter::internal::has_state_transition</a>  </dt>
-<dd><a class="anchor" id="_todo000019"></a>Shorten when MSVC has better if-constexpr-requires support. </dd>
+<dd><a class="anchor" id="_todo000020"></a>Shorten when MSVC has better if-constexpr-requires support. </dd>
 </dl>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

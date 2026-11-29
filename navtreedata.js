@@ -92,6 +92,8 @@ var NAVTREE =
     [ "Contributors", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_o_n_t_r_i_b_u_t_o_r_s.xhtml", null ],
     [ "Embedded Footprint", "footprint.xhtml", null ],
     [ "Unit Test Code Coverage", "unit_test_coverage.xhtml", null ],
+    [ "Compile-Time Traces", "time_trace.xhtml", null ],
+    [ "Run-Time Call Traces", "call_trace.xhtml", null ],
     [ "Installation", "md__2home_2runner_2work_2_kalman_2_kalman_2_i_n_s_t_a_l_l.xhtml", [
       [ "Development Build &amp; Run", "md__2home_2runner_2work_2_kalman_2_kalman_2_i_n_s_t_a_l_l.xhtml#development-build--run", [
         [ "Tests &amp; Samples", "md__2home_2runner_2work_2_kalman_2_kalman_2_i_n_s_t_a_l_l.xhtml#tests--samples", null ],
@@ -134,7 +136,7 @@ var NAVTREE =
       [ "File Members", "globals.xhtml", [
         [ "All", "globals.xhtml", null ],
         [ "Functions", "globals_func.xhtml", null ],
-        [ "Variables", "globals_vars.xhtml", null ]
+        [ "Macros", "globals_defs.xhtml", null ]
       ] ]
     ] ],
     [ "Examples", "examples.xhtml", "examples" ]
@@ -144,15 +146,15 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "1x1_8cpp.xhtml",
-"declarations__1x1x1_8cpp_source.xhtml",
-"index.xhtml#samples-1",
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a5f63ac04a36df8b8bd82d00f1afecbd7",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a2ead4356d36ec68f934aefb898f030b0",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__2x1x0_8cpp_03.xhtml#ae31de4b39a814340af30a862fa213fd9",
-"namespacemembers_vars_i.xhtml",
-"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1us__dollar.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1propagation.xhtml",
-"x__z__p__q__r__hh__ff__oo_8hpp.xhtml"
+"copy__1x1x0_8cpp_source.xhtml",
+"index.xhtml#reference",
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a579d57780780de1b6fd487c35ed000b7",
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#af561b46fb32a7f9cbb038f0e1c61c350",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02jacobian__1x1x0_8cpp_03.xhtml#a909ff8ead6cdf0ff3b3d4edfb7a42e8d",
+"namespacemembers_vars_d.xhtml",
+"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1currency.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1noise.xhtml",
+"x__z__p__q__r__hh__f__us__ps_8cpp.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

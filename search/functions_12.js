@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['u_0',['u',['../classfcarouge_1_1kalman.xhtml#a7a9362232f073a7969698203016ef0a2',1,'fcarouge::kalman']]],
+  ['u_0',['u',['../classfcarouge_1_1kalman.xhtml#a0c7a7d5051d4b9b699214129b5a2a617',1,'fcarouge::kalman']]],
   ['update_1',['update',['../classfcarouge_1_1sample_1_1internal_1_1benchmarker.xhtml#a74dcc10493cec1d53b3384c273cdbac8',1,'fcarouge::sample::internal::benchmarker::update()'],['../classfcarouge_1_1kalman.xhtml#a92b678c072bcb2ad652ed912208e33df',1,'fcarouge::kalman::update(const auto &amp;...arguments)'],['../classfcarouge_1_1kalman.xhtml#a6a71e413867fe4c9cb1645bb1277e953',1,'fcarouge::kalman::update() const']]],
   ['update_5festimate_5funcertainty_2',['update_estimate_uncertainty',['../namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a999318df312db38926329bb1d7f03d13',1,'fcarouge::kalman_filter::internal::update_estimate_uncertainty(const policies&lt; Policies... &gt; &amp;configuration, auto &amp;p, const auto &amp;i, const auto &amp;k, const auto &amp;h, const auto &amp;r, const auto &amp;s)'],['../namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a2f7483c692547d2f7bea3f863e4bfa12',1,'fcarouge::kalman_filter::internal::update_estimate_uncertainty(const policies&lt; Policies... &gt; &amp;configuration, auto &amp;p, const auto &amp;i, const auto &amp;k, const auto &amp;r, const auto &amp;s)']]]
 ];

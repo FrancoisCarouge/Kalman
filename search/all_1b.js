@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['u_0',['u',['../classfcarouge_1_1kalman.xhtml#a7a9362232f073a7969698203016ef0a2',1,'fcarouge::kalman']]],
+  ['u_0',['u',['../classfcarouge_1_1kalman.xhtml#a0c7a7d5051d4b9b699214129b5a2a617',1,'fcarouge::kalman']]],
   ['u_5f1x1x1_2ecpp_1',['u_1x1x1.cpp',['../predict_2u__1x1x1_8cpp.xhtml',1,'(Global Namespace)'],['../update_2u__1x1x1_8cpp.xhtml',1,'(Global Namespace)']]],
   ['uncertainties_5f1x1x0_2ecpp_2',['uncertainties_1x1x0.cpp',['../uncertainties__1x1x0_8cpp.xhtml',1,'']]],
   ['unimplemented_5ffail_2ecpp_3',['unimplemented_fail.cpp',['../one_2unimplemented__fail_8cpp.xhtml',1,'(Global Namespace)'],['../transpose_2unimplemented__fail_8cpp.xhtml',1,'(Global Namespace)'],['../zero_2unimplemented__fail_8cpp.xhtml',1,'(Global Namespace)']]],
@@ -22,6 +22,5 @@ var searchData=
   ['usage_19',['Installation &amp;amp; Usage',['../index.xhtml#installation--usage',1,'']]],
   ['usd_20',['USD',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#af561b46fb32a7f9cbb038f0e1c61c350',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}::USD'],['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a19962552a964346dd868c6b2440dba53',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_stock_price_unit.cpp}::USD']]],
   ['usd2_21',['USD2',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a9eba0412ce80b21d27f609212b4a5eeb',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}::USD2'],['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a0cb545cef087a1ae5f84edaaa3e753f2',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_stock_price_unit.cpp}::USD2']]],
-  ['use_22',['use',['../_l_i_c_e_n_s_e_8txt.xhtml#ad51507654adfa608dfb66f37ab39f622',1,'LICENSE.txt']]],
-  ['utility_2ehpp_23',['utility.hpp',['../utility_8hpp.xhtml',1,'']]]
+  ['utility_2ehpp_22',['utility.hpp',['../utility_8hpp.xhtml',1,'']]]
 ];

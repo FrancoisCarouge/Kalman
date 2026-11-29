@@ -160,23 +160,23 @@ Functions</h2></td></tr>
 <p>Minimal <span class="tt">memcpy</span> and <span class="tt">memset</span> routines a freestanding compiler may call, bound to their names at link time. </p>
 <p>Compiled without loop pattern distribution, they call nothing: the leaf functions bounding the stack of the entry points. </p>
 
-<p class="definition">Definition at line <a class="el" href="memory_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="memory_8cpp_source.xhtml">memory.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   48</span>              {</div>
-<div class="line"><span class="lineno">   49</span>  <span class="keyword">auto</span> *to{<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *<span class="keyword">&gt;</span>(destination)};</div>
-<div class="line"><span class="lineno">   50</span>  <span class="keyword">const</span> <span class="keyword">auto</span> *from{<span class="keyword">static_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *<span class="keyword">&gt;</span>(source)};</div>
-<div class="line"><span class="lineno">   51</span> </div>
-<div class="line"><span class="lineno">   52</span>  <span class="keywordflow">for</span> (std::size_t position{0}; <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a> &lt; <a class="code hl_variable" href="namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a783f8eab232a31dd5eb09dbb0c4f8ef3">size</a>; ++<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>) {</div>
-<div class="line"><span class="lineno">   53</span>    to[<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>] = from[<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>];</div>
-<div class="line"><span class="lineno">   54</span>  }</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>  <span class="keywordflow">return</span> destination;</div>
-<div class="line"><span class="lineno">   57</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1kalman__filter_1_1internal_xhtml_a783f8eab232a31dd5eb09dbb0c4f8ef3"><div class="ttname"><a href="namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a783f8eab232a31dd5eb09dbb0c4f8ef3">fcarouge::kalman_filter::internal::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">Size of tuple-like types.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00748">utility.hpp:748</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03_xhtml_a5ad1947e4dc188535170430e12877cba"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">fcarouge::sample::anonymous_namespace{ekf_3x1x0_beacon_position_unit.cpp}::position</a></div><div class="ttdeci">mp_units::quantity&lt; ned_displacement[m], mp_units::utility::cartesian_vector&lt; double &gt; &gt; position</div><div class="ttdoc">A position: the displacement from the origin beacon, a vector [m].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x1x0__beacon__position__unit_8cpp_source.xhtml#l00088">ekf_3x1x0_beacon_position_unit.cpp:88</a></div></div>
+<p class="definition">Definition at line <a class="el" href="memory_8cpp_source.xhtml#l00040">40</a> of file <a class="el" href="memory_8cpp_source.xhtml">memory.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   41</span>              {</div>
+<div class="line"><span class="lineno">   42</span>  <span class="keyword">auto</span> *to{<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *<span class="keyword">&gt;</span>(destination)};</div>
+<div class="line"><span class="lineno">   43</span>  <span class="keyword">const</span> <span class="keyword">auto</span> *from{<span class="keyword">static_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *<span class="keyword">&gt;</span>(source)};</div>
+<div class="line"><span class="lineno">   44</span> </div>
+<div class="line"><span class="lineno">   45</span>  <span class="keywordflow">for</span> (std::size_t position{0}; <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a> &lt; <a class="code hl_variable" href="namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a783f8eab232a31dd5eb09dbb0c4f8ef3">size</a>; ++<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>) {</div>
+<div class="line"><span class="lineno">   46</span>    to[<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>] = from[<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>];</div>
+<div class="line"><span class="lineno">   47</span>  }</div>
+<div class="line"><span class="lineno">   48</span> </div>
+<div class="line"><span class="lineno">   49</span>  <span class="keywordflow">return</span> destination;</div>
+<div class="line"><span class="lineno">   50</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1kalman__filter_1_1internal_xhtml_a783f8eab232a31dd5eb09dbb0c4f8ef3"><div class="ttname"><a href="namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a783f8eab232a31dd5eb09dbb0c4f8ef3">fcarouge::kalman_filter::internal::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">Size of tuple-like types.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00741">utility.hpp:741</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03_xhtml_a5ad1947e4dc188535170430e12877cba"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">fcarouge::sample::anonymous_namespace{ekf_3x1x0_beacon_position_unit.cpp}::position</a></div><div class="ttdeci">mp_units::quantity&lt; ned_displacement[m], mp_units::utility::cartesian_vector&lt; double &gt; &gt; position</div><div class="ttdoc">A position: the displacement from the origin beacon, a vector [m].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x1x0__beacon__position__unit_8cpp_source.xhtml#l00081">ekf_3x1x0_beacon_position_unit.cpp:81</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="memory_8cpp_source.xhtml#l00047">footprint_copy()</a>.</p>
+<p class="reference">References <a class="el" href="memory_8cpp_source.xhtml#l00040">footprint_copy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="memory_8cpp_source.xhtml#l00047">footprint_copy()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="memory_8cpp_source.xhtml#l00040">footprint_copy()</a>.</p>
 <div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>
@@ -216,21 +216,21 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="memory_8cpp_source.xhtml#l00059">59</a> of file <a class="el" href="memory_8cpp_source.xhtml">memory.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   59</span>                                                                            {</div>
-<div class="line"><span class="lineno">   60</span>  <span class="keyword">auto</span> *to{<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *<span class="keyword">&gt;</span>(destination)};</div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>  <span class="keywordflow">for</span> (std::size_t position{0}; <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a> &lt; <a class="code hl_variable" href="namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a783f8eab232a31dd5eb09dbb0c4f8ef3">size</a>; ++<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>) {</div>
-<div class="line"><span class="lineno">   63</span>    to[<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03.xhtml#a32b018ed013873c664745aeb37103d85">value</a>);</div>
-<div class="line"><span class="lineno">   64</span>  }</div>
-<div class="line"><span class="lineno">   65</span> </div>
-<div class="line"><span class="lineno">   66</span>  <span class="keywordflow">return</span> destination;</div>
-<div class="line"><span class="lineno">   67</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03_xhtml_a32b018ed013873c664745aeb37103d85"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03.xhtml#a32b018ed013873c664745aeb37103d85">fcarouge::test::anonymous_namespace{set_1x1x0.cpp}::value</a></div><div class="ttdeci">decltype(kalman{state{0.}, output&lt; double &gt;, estimate_uncertainty{1.}, process_uncertainty{1.}, output_uncertainty{1.}}) value</div><div class="ttdef"><b>Definition</b> <a href="q_2set__1x1x0_8cpp_source.xhtml#l00067">set_1x1x0.cpp:67</a></div></div>
+<p class="definition">Definition at line <a class="el" href="memory_8cpp_source.xhtml#l00052">52</a> of file <a class="el" href="memory_8cpp_source.xhtml">memory.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   52</span>                                                                            {</div>
+<div class="line"><span class="lineno">   53</span>  <span class="keyword">auto</span> *to{<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *<span class="keyword">&gt;</span>(destination)};</div>
+<div class="line"><span class="lineno">   54</span> </div>
+<div class="line"><span class="lineno">   55</span>  <span class="keywordflow">for</span> (std::size_t position{0}; <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a> &lt; <a class="code hl_variable" href="namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a783f8eab232a31dd5eb09dbb0c4f8ef3">size</a>; ++<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>) {</div>
+<div class="line"><span class="lineno">   56</span>    to[<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a5ad1947e4dc188535170430e12877cba">position</a>] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(<a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03.xhtml#a32b018ed013873c664745aeb37103d85">value</a>);</div>
+<div class="line"><span class="lineno">   57</span>  }</div>
+<div class="line"><span class="lineno">   58</span> </div>
+<div class="line"><span class="lineno">   59</span>  <span class="keywordflow">return</span> destination;</div>
+<div class="line"><span class="lineno">   60</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03_xhtml_a32b018ed013873c664745aeb37103d85"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03.xhtml#a32b018ed013873c664745aeb37103d85">fcarouge::test::anonymous_namespace{set_1x1x0.cpp}::value</a></div><div class="ttdeci">decltype(kalman{state{0.}, output&lt; double &gt;, estimate_uncertainty{1.}, process_uncertainty{1.}, output_uncertainty{1.}}) value</div><div class="ttdef"><b>Definition</b> <a href="q_2set__1x1x0_8cpp_source.xhtml#l00060">set_1x1x0.cpp:60</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="memory_8cpp_source.xhtml#l00059">footprint_fill()</a>.</p>
+<p class="reference">References <a class="el" href="memory_8cpp_source.xhtml#l00052">footprint_fill()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="memory_8cpp_source.xhtml#l00059">footprint_fill()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="memory_8cpp_source.xhtml#l00052">footprint_fill()</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
