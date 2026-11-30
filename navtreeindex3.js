@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a54ea817d70de516802f86f2a8c2a9fc8":[13,0,0,1,0,74],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a579d57780780de1b6fd487c35ed000b7":[13,0,0,1,0,83],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a59efe71e049d3616fccfea0ddbb788e0":[13,0,0,1,0,69],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a5a8e6f0e735b9a2538262fbe471d59ef":[13,0,0,1,0,25],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a9eba0412ce80b21d27f609212b4a5eeb":[13,0,0,2,13,16],
 "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#aaa6583ffeddac2f3aca9208dafe0c06a":[13,0,0,2,13,5],
 "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#ab13d872ff4a1a71a530b31501eddfc1c":[13,0,0,2,13,11],
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#ab8764efbaa4d4f2f1b040411fb3b5320":[13,0,0,2,13,12],
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#aef96876564422a47354e4c3b70f94d36":[13,0,0,2,13,9]
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#ab8764efbaa4d4f2f1b040411fb3b5320":[13,0,0,2,13,12]
 };

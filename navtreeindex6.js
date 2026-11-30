@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"namespacemembers_vars_c.xhtml":[13,1,2,2],
 "namespacemembers_vars_d.xhtml":[13,1,2,3],
 "namespacemembers_vars_e.xhtml":[13,1,2,4],
 "namespacemembers_vars_f.xhtml":[13,1,2,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1currency.xhtml":[15,0,0,0,5,1],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1dim__currency.xhtml":[13,0,0,2,13,0],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1dim__currency.xhtml":[15,0,0,0,5,0],
-"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1us__dollar.xhtml":[13,0,0,2,13,2],
-"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1us__dollar.xhtml":[15,0,0,0,5,2]
+"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1us__dollar.xhtml":[13,0,0,2,13,2]
 };

@@ -26,6 +26,7 @@ var index =
       [ "Decorators", "index.xhtml#decorators", null ]
     ] ],
     [ "More", "index.xhtml#more", [
+      [ "Use Cases", "index.xhtml#use-cases", null ],
       [ "Motivations", "index.xhtml#motivations", null ],
       [ "Selected Tradeoffs", "index.xhtml#selected-tradeoffs", null ],
       [ "Lessons Learned", "index.xhtml#lessons-learned", null ],

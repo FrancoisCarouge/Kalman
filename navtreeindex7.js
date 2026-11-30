@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1us__dollar.xhtml":[15,0,0,0,5,2],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1currency.xhtml":[13,0,0,2,14,1],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1currency.xhtml":[15,0,0,0,6,1],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1dim__currency.xhtml":[13,0,0,2,14,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1measurement.xhtml#a4f55407a7b83a884e1063a89231f350b":[15,0,0,1,23,3,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1model.xhtml":[13,0,0,3,145,1],
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1model.xhtml":[15,0,0,1,23,1],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1model.xhtml#a69a51a7ee841c84d04dd1cb309038666":[13,0,0,3,145,1,0],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1model.xhtml#a69a51a7ee841c84d04dd1cb309038666":[15,0,0,1,23,1,0]
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__us__ps_8cpp_03_1_1model.xhtml#a69a51a7ee841c84d04dd1cb309038666":[13,0,0,3,145,1,0]
 };

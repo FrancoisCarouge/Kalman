@@ -135,8 +135,8 @@ Benchmarks</h1>
 Embedded Footprint</h1>
 <p>The <a href="https://francoiscarouge.github.io/Kalman/footprint.xhtml">embedded footprint</a> measures the flash, RAM, and worst-case stack sizes of one filter step, one prediction and one update, for the <a href="https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark/footprint">filter configurations</a>, per update form policy and optimization level, on a bare-metal Arm Cortex-M4 target.</p>
 <p>Measure on Linux with the Arm GNU Toolchain:</p>
-<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/kalman&quot;</div>
-<div class="line">cmake -S &quot;kalman&quot; -B &quot;build&quot; --toolchain &quot;cmake/toolchain_arm_cortex_m4.cmake&quot;</div>
+<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/Kalman&quot;</div>
+<div class="line">cmake -S &quot;Kalman&quot; -B &quot;build&quot; --toolchain &quot;cmake/toolchain_arm_cortex_m4.cmake&quot;</div>
 <div class="line">cmake --build &quot;build&quot; --parallel</div>
 <div class="line">ctest --test-dir &quot;build&quot; --output-on-failure --parallel</div>
 </div><!-- fragment --><p>The tests write the measurements to <span class="tt">build/footprint/index.html</span>, and fail on any size change, larger or smaller, from its <span class="tt">footprint()</span> line in <a href="https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/footprint/CMakeLists.txt">footprint/CMakeLists.txt</a>. The criteria hold for the toolchain of the continuous integration runner, <span class="tt">gcc-arm-none-eabi</span> 14.2 on Ubuntu 26.04. To accept a change, update the line, with its reason in the commit message.</p>
@@ -158,8 +158,8 @@ Samples</h1>
 <td class="markdownTableBodyNone">RAM (B)  </td><td class="markdownTableBodyNone">Writable allocated sections of the sample's object: data, zero-initialized data.  </td></tr>
 </table>
 <p>Flash and RAM need <span class="tt">readelf</span>, found by CMake with the ELF toolchains. Measure:</p>
-<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/kalman&quot;</div>
-<div class="line">cmake -S &quot;kalman&quot; -B &quot;build&quot; -DCMAKE_BUILD_TYPE=&quot;Release&quot; -DBUILD_BENCHMARKING=ON</div>
+<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/Kalman&quot;</div>
+<div class="line">cmake -S &quot;Kalman&quot; -B &quot;build&quot; -DCMAKE_BUILD_TYPE=&quot;Release&quot; -DBUILD_BENCHMARKING=ON</div>
 <div class="line">cmake --build &quot;build&quot; --parallel</div>
 <div class="line">ctest --test-dir &quot;build&quot; --tests-regex &quot;_bench$&quot; --output-on-failure</div>
 </div><!-- fragment --><p>With a multi-configuration generator, build with <span class="tt">--config "Release"</span> and test with <span class="tt">--build-config "Release"</span>. The tests run serially, and write each sample's <span class="tt">sample/&lt;name&gt;/&lt;name&gt;_benchmark.md</span>, embedded in its documentation. Without <span class="tt">BUILD_BENCHMARKING</span>, only <span class="tt">kf_1x1x0_building_height</span> is measured, into the build tree. A new sample takes its <span class="tt">bench()</span> line, with its backends, in <a href="https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/sample/CMakeLists.txt">sample/CMakeLists.txt</a>. </p>

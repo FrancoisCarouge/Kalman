@@ -1,12 +1,13 @@
 var NAVTREEINDEX2 =
 {
 "index.xhtml#reference":[0,2],
-"index.xhtml#resources":[0,3,6],
+"index.xhtml#resources":[0,3,7],
 "index.xhtml#samples-1":[0,1],
-"index.xhtml#selected-tradeoffs":[0,3,1],
-"index.xhtml#sponsors":[0,3,9],
+"index.xhtml#selected-tradeoffs":[0,3,2],
+"index.xhtml#sponsors":[0,3,10],
 "index.xhtml#template-parameters":[0,2,6,1],
-"index.xhtml#third-party-acknowledgement":[0,3,7],
+"index.xhtml#third-party-acknowledgement":[0,3,8],
+"index.xhtml#use-cases":[0,3,0],
 "information__1x1x0_8cpp.xhtml":[16,0,3,25,13],
 "information__1x1x0_8cpp_source.xhtml":[16,0,3,25,13],
 "input__1x1x1__fail_8cpp.xhtml":[16,0,3,16,25],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a35a41ff99d9716fe5b0757e207df8e43":[13,0,0,1,0,47],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a37536dd9550790894dd0aaf5ce4f7a42":[13,0,0,1,0,52],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a4068b1c9fccd8430ba93bad285282ad2":[13,0,0,1,0,22],
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a47d07cce3203ef51579d2bdb71a96921":[13,0,0,1,0,13],
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a54ea817d70de516802f86f2a8c2a9fc8":[13,0,0,1,0,74]
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a47d07cce3203ef51579d2bdb71a96921":[13,0,0,1,0,13]
 };

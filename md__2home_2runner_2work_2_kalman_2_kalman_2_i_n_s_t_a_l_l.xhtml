@@ -119,8 +119,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md__2home_2run
 <div class="textblock"><p><a class="anchor" id="installation"></a></p>
 <p>Requires CMake ≥ 4.5 and a C++26 compiler: GCC 14+, Clang 20+ (libstdc++ 14+ or libc++), MSVC <span class="tt">/std:c++latest</span> (Visual Studio 2026), or Apple Clang (Xcode 26).</p>
 <p>Download and install the <a href="https://github.com/FrancoisCarouge/Kalman/releases">latest release package</a>. Alternatively, you may install and use the library in your projects by cloning the repository, configuring, and installing the project:</p>
-<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/kalman&quot;</div>
-<div class="line">cmake -S &quot;kalman&quot; -B &quot;build&quot;</div>
+<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/Kalman&quot;</div>
+<div class="line">cmake -S &quot;Kalman&quot; -B &quot;build&quot;</div>
 <div class="line">cmake --build &quot;build&quot; --parallel</div>
 <div class="line">sudo cmake --install &quot;build&quot;</div>
 </div><!-- fragment --><p>Only the <span class="tt">include/</span> folder is the library: <span class="tt">cmake --install</span> and the release packages deliver it, with its CMake package configuration, and nothing else. The <span class="tt">support/</span>, <span class="tt">sample/</span>, <span class="tt">test/</span>, and <span class="tt">benchmark/</span> folders are development examples and tooling, not part of the delivered library.</p>
@@ -149,8 +149,8 @@ Development Build &amp; Run</h1>
 <h2 class="doxsection"><a class="anchor" id="tests--samples"></a>
 Tests &amp; Samples</h2>
 <p>Build and run the tests and samples:</p>
-<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/kalman&quot;</div>
-<div class="line">cmake -S &quot;kalman&quot; -B &quot;build&quot;</div>
+<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/Kalman&quot;</div>
+<div class="line">cmake -S &quot;Kalman&quot; -B &quot;build&quot;</div>
 <div class="line">cmake --build &quot;build&quot; --config &quot;Debug&quot; --parallel</div>
 <div class="line">ctest --test-dir &quot;build&quot; --build-config &quot;Debug&quot; --output-on-failure --parallel</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="benchmarks-1"></a>
@@ -160,14 +160,14 @@ Benchmarks</h2>
 Installation Packages</h2>
 <h3 class="doxsection"><a class="anchor" id="linux"></a>
 Linux</h3>
-<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/kalman&quot;</div>
-<div class="line">cmake -S &quot;kalman&quot; -B &quot;build&quot;</div>
+<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/Kalman&quot;</div>
+<div class="line">cmake -S &quot;Kalman&quot; -B &quot;build&quot;</div>
 <div class="line">cmake --build &quot;build&quot; --target &quot;package&quot; --parallel</div>
 <div class="line">cmake --build &quot;build&quot; --target &quot;package_source&quot; --parallel</div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="windows"></a>
 Windows</h3>
-<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/kalman&quot;</div>
-<div class="line">cmake -S &quot;kalman&quot; -B &quot;build&quot;</div>
+<div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/Kalman&quot;</div>
+<div class="line">cmake -S &quot;Kalman&quot; -B &quot;build&quot;</div>
 <div class="line">cmake --build &quot;build&quot; --target &quot;package&quot; --parallel --config &quot;Release&quot;</div>
 <div class="line">cmake --build &quot;build&quot; --target &quot;package_source&quot; --parallel --config &quot;Release&quot;</div>
 </div><!-- fragment --> </div></div><!-- contents -->

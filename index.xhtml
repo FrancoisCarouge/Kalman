@@ -277,7 +277,8 @@ Include</h2>
 </div><!-- fragment --><p>For forward declarations only, include instead:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="kalman__forward_8hpp.xhtml">fcarouge/kalman_forward.hpp</a>&quot;</span></div>
 <div class="ttc" id="akalman__forward_8hpp_xhtml"><div class="ttname"><a href="kalman__forward_8hpp.xhtml">kalman_forward.hpp</a></div><div class="ttdoc">Authoritative forward declaration header.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="public-api"></a>
+</div><!-- fragment --><p>The library is header-only. A single-header amalgamation, <span class="tt">kalman.h</span>, is also <a href="https://francoiscarouge.github.io/Kalman/amalgamate/fcarouge/kalman.h">published</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="public-api"></a>
 Public API</h2>
 <p><img src="https://francoiscarouge.github.io/Kalman/kalman/api.svg" alt="The public API of Kalman: the named arguments and policies configuring the kalman class template, its member types, characteristics, and modifiers, the print decorator, the standard formatter, and the linear algebra backend a user supplies." style="pointer-events: none;" class="inline"/></p>
 <p>Every public class, function, type, and constant of the library at a glance, with what a linear algebra backend supplies, detailed in the reference below.</p>
@@ -451,6 +452,18 @@ Decorators</h2>
 </table>
 <h1 class="doxsection"><a class="anchor" id="more"></a>
 More</h1>
+<h2 class="doxsection"><a class="anchor" id="use-cases"></a>
+Use Cases</h2>
+<p>The library serves software that estimates a state it cannot measure directly, from noisy, indirect, or delayed measurements, one step at a time: embedded, real-time, or high-rate software whose filter dimensions and types are known at compile time and whose cost per step is fixed.</p>
+<ul>
+<li><b>Guidance, navigation, and control</b>: autopilot terrain, wind, and airspeed sensor scale estimation, beacon positioning, thermal soaring, and spacecraft rendezvous.</li>
+<li><b>Robotics</b>: attitude and inertial sensor bias estimation.</li>
+<li><b>Sensor fusion</b>: sensors of different rates, delays, and units combined into one estimate, such as a delayed camera measurement replayed at the instant it describes.</li>
+<li><b>Target tracking and computer vision</b>: range and bearing tracking, and bounding box tracking.</li>
+<li><b>Signal processing</b>: the smoothing of a noisy, constant or slowly varying measurement.</li>
+<li><b>Quantitative finance and econometrics</b>: dynamic linear regression, such as a pairs trading hedge ratio, and structural time series forecasts.</li>
+<li><b>Gain-scheduled and linear parameter varying systems</b>: prediction and update stages taking the parameters of the operating point.</li>
+</ul>
 <h2 class="doxsection"><a class="anchor" id="motivations"></a>
 Motivations</h2>
 <p>Kalman filters can be difficult to learn, use, and implement. Users often need fair algebra, domain, and software knowledge. Inadequacy leads to incorrectness, underperformance, and a big ball of mud.</p>
@@ -483,6 +496,7 @@ Lessons Learned</h2>
 <h2 class="doxsection"><a class="anchor" id="performance"></a>
 Performance</h2>
 <p>Custom specializations and implementations can outperform this library. Custom optimizations may include: using a different covariance estimation update formula; removing symmetry support; using a different matrix inversion formula; removing unused or identity model dynamics supports; implementing a generated, unrolled filter algebra expressions; or running on accelerator hardware.</p>
+<p>The prediction and update times and instructions of each sample are measured by the <a href="https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/README.md">benchmarks</a>.</p>
 <p>The <a href="https://francoiscarouge.github.io/Kalman/footprint.xhtml">embedded footprint</a> reports the flash, RAM, and worst-case stack sizes of filter configurations on a bare-metal Arm Cortex-M4 target.</p>
 <h2 class="doxsection"><a class="anchor" id="definitions"></a>
 Definitions</h2>
@@ -579,17 +593,23 @@ Resources</h2>
 Third Party Acknowledgement</h2>
 <p>The library is designed, developed, and tested with the help of third-party tools and services acknowledged and thanked here:</p>
 <ul>
+<li><a href="https://github.com/rhysd/actionlint">actionlint</a> for GitHub Actions workflow linting.</li>
 <li><a href="https://github.com/peaceiris/actions-gh-pages">actions-gh-pages</a> to upload the documentation to GitHub pages.</li>
+<li><a href="https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain">Arm GNU Toolchain</a> for bare-metal Arm cross-compilation.</li>
+<li><a href="https://github.com/python-jsonschema/check-jsonschema">check-jsonschema</a> for workflow, Dependabot, and citation file schema validation.</li>
 <li><a href="https://clang.llvm.org">Clang</a> for compilation and code sanitizers.</li>
 <li><a href="https://clang.llvm.org/docs/ClangFormat.html">clang-format</a> for code formatting.</li>
 <li><a href="https://clang.llvm.org/extra/clang-tidy/">clang-tidy</a> for static analysis.</li>
 <li><a href="https://cmake.org">CMake</a> for build automation.</li>
 <li><a href="https://cmakefmt.dev">cmakefmt</a> for pretty CMake list files.</li>
+<li><a href="https://codeql.github.com">CodeQL</a> for code scanning.</li>
+<li><a href="https://github.com/codespell-project/codespell">codespell</a> for spell checking.</li>
 <li><a href="https://scan.coverity.com/projects/francoiscarouge-kalman">Coverity Scan</a> for static analysis.</li>
 <li><a href="https://cppcheck.sourceforge.io">cppcheck</a> for static analysis.</li>
 <li><a href="https://doxygen.nl">Doxygen</a> for documentation generation.</li>
 <li><a href="https://github.com/jothepro/doxygen-awesome-css">Doxygen Awesome</a> for pretty documentation.</li>
 <li><a href="https://eigen.tuxfamily.org/">Eigen</a> for linear algebra.</li>
+<li><a href="https://fossa.com">FOSSA</a> for license scanning.</li>
 <li><a href="https://gcc.gnu.org">GCC</a> for compilation and code sanitizers.</li>
 <li><a href="https://github.com/gitleaks/gitleaks">gitleaks</a> for secret scanning.</li>
 <li><a href="https://github.com/gsl-lite/gsl-lite">gsl-lite</a> for guidelines support library.</li>
@@ -597,8 +617,10 @@ Third Party Acknowledgement</h2>
 <li><a href="https://github.com/alandefreitas/matplotplusplus">Matplot++</a> for plotting.</li>
 <li><a href="https://github.com/mpusz/mp-units">mp-units</a> the quantities and units library for C++.</li>
 <li><a href="https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist">MSVC</a> for compilation and code sanitizers.</li>
+<li><a href="https://github.com/martinus/nanobench">nanobench</a> for benchmarking.</li>
+<li><a href="https://github.com/ossf/scorecard">OpenSSF Scorecard</a> for supply-chain security assessment.</li>
 <li><a href="https://pre-commit.com">pre-commit</a> for repository hygiene hooks.</li>
-<li><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra">TypedLinearAlgebra</a> for typed linear algebra.</li>
+<li><a href="https://github.com/FrancoisCarouge/TypedLinearAlgebra">Typed Linear Algebra</a> for typed linear algebra.</li>
 <li><a href="https://valgrind.org">Valgrind</a> to check for correct memory management.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="contributors-1"></a>
