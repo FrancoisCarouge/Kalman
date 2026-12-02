@@ -241,8 +241,8 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
 [[maybe_unused]] const auto sample{[] -> int {
   const auto radius{8. * m};
   const auto angular_rate{0.2 * rad / s};
-  const auto bearing_deviation{0.26 * rad};
-  const auto range_deviation{0.3 * m};
+  const azimuth bearing_deviation{bearing(0.26 * rad)};
+  const distance range_deviation{range(0.3 * m)};
   const auto position_noise{0.03 * m};
   const auto velocity_noise{0.2 * m / s};
 
@@ -272,19 +272,19 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
       // The estimate uncertainty P:
       estimate_uncertainty{[]() -> track_covariance {
         track_covariance value;
-        value.at<0, 0>(25. * m2);
-        value.at<1, 1>(25. * m2);
-        value.at<2, 2>(1. * m2 / s2);
-        value.at<3, 3>(1. * m2 / s2);
+        value.at<0, 0>((x_position * x_position)(25. * m2));
+        value.at<1, 1>((y_position * y_position)(25. * m2));
+        value.at<2, 2>((x_velocity * x_velocity)(1. * m2 / s2));
+        value.at<3, 3>((y_velocity * y_velocity)(1. * m2 / s2));
         return value;
       }()},
       // The process uncertainty Q, whose velocity noise absorbs the turn:
       process_uncertainty{[&]() -> track_covariance {
         track_covariance value;
-        value.at<0, 0>(pow<2>(position_noise));
-        value.at<1, 1>(pow<2>(position_noise));
-        value.at<2, 2>(pow<2>(velocity_noise));
-        value.at<3, 3>(pow<2>(velocity_noise));
+        value.at<0, 0>((x_position * x_position)(pow<2>(position_noise)));
+        value.at<1, 1>((y_position * y_position)(pow<2>(position_noise)));
+        value.at<2, 2>((x_velocity * x_velocity)(pow<2>(velocity_noise)));
+        value.at<3, 3>((y_velocity * y_velocity)(pow<2>(velocity_noise)));
         return value;
       }()},
       // The output uncertainty R:
@@ -299,8 +299,8 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
       // The constant velocity model: its Jacobian F, and the transition itself.
       state_transition{[](const track &) -> track_jacobian {
         track_jacobian value{track_jacobian::matrix::Identity()};
-        value.at<0, 2>(time_step);
-        value.at<1, 3>(time_step);
+        value.at<0, 2>((x_position / x_velocity)(time_step));
+        value.at<1, 3>((y_position / y_velocity)(time_step));
         return value;
       }},
       transition{[](const track &estimate) -> track {
@@ -326,7 +326,7 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
         wrap(target.at<0>() + (bearing_deviation * noise()))};
     const distance measured_range{target.at<1>() + (range_deviation * noise())};
     crossings += static_cast<int>(abs(measured_bearing - previous_bearing) >
-                                  std::numbers::pi * rad);
+                                  bearing(std::numbers::pi * rad));
     previous_bearing = measured_bearing;
 
     filter.predict();
