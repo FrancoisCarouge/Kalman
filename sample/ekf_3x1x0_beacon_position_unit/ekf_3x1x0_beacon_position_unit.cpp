@@ -61,6 +61,14 @@ constexpr struct down
     : mp_units::quantity_spec<mp_units::isq::displacement, mp_units::subkind> {
 } down;
 //! @}
+
+//! @name The Variances
+//! @brief The squared quantities of the diagonal elements of a covariance.
+//! @{
+constexpr auto north_variance{north * north};
+constexpr auto east_variance{east * east};
+constexpr auto down_variance{down * down};
+//! @}
 } // namespace
 } // namespace fcarouge::sample
 
@@ -215,17 +223,17 @@ const auto beacon_range_jacobian{[](const position &point,
       // The estimate uncertainty P [m^2]:
       estimate_uncertainty{[]() -> covariance {
         covariance value;
-        value.at<0, 0>((north * north)(25. * m2));
-        value.at<1, 1>((east * east)(25. * m2));
-        value.at<2, 2>((down * down)(25. * m2));
+        value.at<0, 0>(25. * north_variance[m2]);
+        value.at<1, 1>(25. * east_variance[m2]);
+        value.at<2, 2>(25. * down_variance[m2]);
         return value;
       }()},
       // The process uncertainty Q [m^2]:
       process_uncertainty{[]() -> covariance {
         covariance value;
-        value.at<0, 0>((north * north)(1e-4 * m2));
-        value.at<1, 1>((east * east)(1e-4 * m2));
-        value.at<2, 2>((down * down)(1e-4 * m2));
+        value.at<0, 0>(1e-4 * north_variance[m2]);
+        value.at<1, 1>(1e-4 * east_variance[m2]);
+        value.at<2, 2>(1e-4 * down_variance[m2]);
         return value;
       }()},
       // The output uncertainty R [m^2]:
