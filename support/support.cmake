@@ -50,81 +50,80 @@ if(DEFINED CMAKE_INTERPROCEDURAL_OPTIMIZATION
   set(IPO_SUPPORTED OFF)
 endif()
 
-# Add a given sample.
+# Add a given sample benchmark.
 #
-# * NAME The name of the sample file without extension.
+# The sample is compiled unchanged into an object, measured for its compile
+# time and sizes, and into a driver, with the benchmark header included ahead,
+# measuring its filter's first prediction and update. The test writes the
+# sample's `<name>_benchmark.md` documentation: in its sample directory with
+# `BUILD_BENCHMARKING`, in the build tree otherwise. The test is named after the
+# sample: `kalman_sample_[<backend>_]<name>_bench`. The calling directory
+# provides the `nanobench` target, the benchmark `HEADER` compile option, the
+# `IGNORELIST` sanitizer option, and the `bench.cmake` script.
+#
+# * NAME The name of the sample.
 # * BACKENDS Optional list of backends to use against the sample.
-function(sample NAME)
-  set(multiValueArgs BACKENDS)
-  cmake_parse_arguments(PARSE_ARGV 0 SAMPLE "" "${oneValueArgs}"
-                        "${multiValueArgs}")
+function(bench NAME)
+  cmake_parse_arguments(PARSE_ARGV 1 BENCH "" "" "BACKENDS")
 
-  if(NOT SAMPLE_BACKENDS)
-    add_executable(kalman_sample_${NAME}_driver "${NAME}.cpp")
-    target_link_libraries(
-      kalman_sample_${NAME}_driver
-      PRIVATE kalman kalman_main kalman_options kalman_unit_mp_units)
-    separate_arguments(SAMPLE_COMMAND UNIX_COMMAND $ENV{COMMAND})
-    add_test(
-      NAME kalman_sample_${NAME}
-      COMMAND ${SAMPLE_COMMAND} $<TARGET_FILE:kalman_sample_${NAME}_driver>)
-  else()
-    foreach(BACKEND IN ITEMS ${SAMPLE_BACKENDS})
-      add_executable(kalman_sample_${BACKEND}_${NAME}_driver "${NAME}.cpp")
-      target_link_libraries(
-        kalman_sample_${BACKEND}_${NAME}_driver
-        PRIVATE kalman kalman_main kalman_options kalman_linalg_${BACKEND})
-      separate_arguments(SAMPLE_COMMAND UNIX_COMMAND $ENV{COMMAND})
-      add_test(
-        NAME kalman_sample_${BACKEND}_${NAME}
-        COMMAND
-          ${SAMPLE_COMMAND}
-          $<TARGET_FILE:kalman_sample_${BACKEND}_${NAME}_driver>)
-    endforeach()
+  if(NOT BENCH_BACKENDS)
+    set(BENCH_BACKENDS "none")
   endif()
-endfunction(sample)
 
-# Add a given run-time test.
-#
-# The test passes when its file compiles, links, and runs to completion: its
-# verifications are assertions. The test is named after the directory it is
-# declared in, its feature, and its file name.
-#
-# * NAME The name of the test file without extension.
-# * BACKENDS Optional list of backends to use against the test.
-function(pass NAME)
-  set(multiValueArgs BACKENDS)
-  cmake_parse_arguments(PARSE_ARGV 0 TEST "" "${oneValueArgs}"
-                        "${multiValueArgs}")
+  set(SOURCE "${PROJECT_SOURCE_DIR}/sample/${NAME}/${NAME}.cpp")
+  set(DOCUMENT "${CMAKE_CURRENT_BINARY_DIR}/${NAME}_benchmark.md")
+  if(BUILD_BENCHMARKING)
+    set(DOCUMENT "${PROJECT_SOURCE_DIR}/sample/${NAME}/${NAME}_benchmark.md")
+  endif()
+  list(JOIN BENCH_BACKENDS "," BACKENDS)
 
-  get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+  foreach(BACKEND IN LISTS BENCH_BACKENDS)
+    if(BACKEND STREQUAL "none")
+      set(SAMPLE kalman_sample_${NAME})
+      set(LIBRARY kalman_unit_mp_units)
+    else()
+      set(SAMPLE kalman_sample_${BACKEND}_${NAME})
+      set(LIBRARY kalman_linalg_${BACKEND})
+    endif()
 
-  if(NOT TEST_BACKENDS)
-    add_executable(kalman_${CALLER}_${NAME}_pass_driver "${NAME}.cpp")
+    add_library(${SAMPLE}_bench_object OBJECT "${SOURCE}")
     target_link_libraries(
-      kalman_${CALLER}_${NAME}_pass_driver
-      PRIVATE kalman kalman_main kalman_options kalman_unit_mp_units)
-    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
+      ${SAMPLE}_bench_object
+      PRIVATE kalman kalman_realtime kalman_options ${LIBRARY})
+
+    add_executable(${SAMPLE}_bench_driver "${SOURCE}")
+    target_compile_options(
+      ${SAMPLE}_bench_driver
+      PRIVATE ${HEADER} ${IGNORELIST})
+    target_link_libraries(
+      ${SAMPLE}_bench_driver
+      PRIVATE kalman kalman_main kalman_options ${LIBRARY} nanobench::nanobench)
+    if(IPO_SUPPORTED)
+      set_target_properties(
+        ${SAMPLE}_bench_driver
+        PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
+    endif()
+
     add_test(
-      NAME kalman_${CALLER}_${NAME}_pass
+      NAME ${SAMPLE}_bench
       COMMAND
-        ${TEST_COMMAND} $<TARGET_FILE:kalman_${CALLER}_${NAME}_pass_driver>)
-  else()
-    foreach(BACKEND IN ITEMS ${TEST_BACKENDS})
-      add_executable(kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver
-                     "${NAME}.cpp")
-      target_link_libraries(
-        kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver
-        PRIVATE kalman kalman_main kalman_options kalman_linalg_${BACKEND})
-      separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
-      add_test(
-        NAME kalman_${BACKEND}_${CALLER}_${NAME}_pass
-        COMMAND
-          ${TEST_COMMAND}
-          $<TARGET_FILE:kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver>)
-    endforeach()
-  endif()
-endfunction(pass)
+        ${CMAKE_COMMAND}
+        "-DBINARY_DIR=${CMAKE_BINARY_DIR}"
+        "-DCONFIG=$<CONFIG>"
+        "-DOBJECT_TARGET=${SAMPLE}_bench_object"
+        "-DOBJECT=$<TARGET_OBJECTS:${SAMPLE}_bench_object>"
+        "-DREADELF=${CMAKE_READELF}"
+        "-DDRIVER=$<TARGET_FILE:${SAMPLE}_bench_driver>"
+        "-DBACKEND=${BACKEND}"
+        "-DBACKENDS=${BACKENDS}"
+        "-DMEASUREMENTS=${CMAKE_CURRENT_BINARY_DIR}/${NAME}"
+        "-DCOMPILER=${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}"
+        "-DDOCUMENT=${DOCUMENT}"
+        -P
+        "${CMAKE_CURRENT_SOURCE_DIR}/bench.cmake")
+    set_tests_properties(${SAMPLE}_bench PROPERTIES RUN_SERIAL TRUE)
+  endforeach()
+endfunction(bench)
 
 # Add a given compile-time-only test.
 #
@@ -255,77 +254,78 @@ function(fail NAME)
   endif()
 endfunction(fail)
 
-# Add a given sample benchmark.
+# Add a given run-time test.
 #
-# The sample is compiled unchanged into an object, measured for its compile
-# time and sizes, and into a driver, with the benchmark header included ahead,
-# measuring its filter's first prediction and update. The test writes the
-# sample's `<name>_benchmark.md` documentation: in its sample directory with
-# `BUILD_BENCHMARKING`, in the build tree otherwise. The test is named after the
-# sample: `kalman_sample_[<backend>_]<name>_bench`. The calling directory
-# provides the `nanobench` target, the benchmark `HEADER` compile option, the
-# `IGNORELIST` sanitizer option, and the `bench.cmake` script.
+# The test passes when its file compiles, links, and runs to completion: its
+# verifications are assertions. The test is named after the directory it is
+# declared in, its feature, and its file name.
 #
-# * NAME The name of the sample.
-# * BACKENDS Optional list of backends to use against the sample.
-function(bench NAME)
-  cmake_parse_arguments(PARSE_ARGV 1 BENCH "" "" "BACKENDS")
+# * NAME The name of the test file without extension.
+# * BACKENDS Optional list of backends to use against the test.
+function(pass NAME)
+  set(multiValueArgs BACKENDS)
+  cmake_parse_arguments(PARSE_ARGV 0 TEST "" "${oneValueArgs}"
+                        "${multiValueArgs}")
 
-  if(NOT BENCH_BACKENDS)
-    set(BENCH_BACKENDS "none")
-  endif()
+  get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
 
-  set(SOURCE "${PROJECT_SOURCE_DIR}/sample/${NAME}/${NAME}.cpp")
-  set(DOCUMENT "${CMAKE_CURRENT_BINARY_DIR}/${NAME}_benchmark.md")
-  if(BUILD_BENCHMARKING)
-    set(DOCUMENT "${PROJECT_SOURCE_DIR}/sample/${NAME}/${NAME}_benchmark.md")
-  endif()
-  list(JOIN BENCH_BACKENDS "," BACKENDS)
-
-  foreach(BACKEND IN LISTS BENCH_BACKENDS)
-    if(BACKEND STREQUAL "none")
-      set(SAMPLE kalman_sample_${NAME})
-      set(LIBRARY kalman_unit_mp_units)
-    else()
-      set(SAMPLE kalman_sample_${BACKEND}_${NAME})
-      set(LIBRARY kalman_linalg_${BACKEND})
-    endif()
-
-    add_library(${SAMPLE}_bench_object OBJECT "${SOURCE}")
+  if(NOT TEST_BACKENDS)
+    add_executable(kalman_${CALLER}_${NAME}_pass_driver "${NAME}.cpp")
     target_link_libraries(
-      ${SAMPLE}_bench_object
-      PRIVATE kalman kalman_realtime kalman_options ${LIBRARY})
-
-    add_executable(${SAMPLE}_bench_driver "${SOURCE}")
-    target_compile_options(
-      ${SAMPLE}_bench_driver
-      PRIVATE ${HEADER} ${IGNORELIST})
-    target_link_libraries(
-      ${SAMPLE}_bench_driver
-      PRIVATE kalman kalman_main kalman_options ${LIBRARY} nanobench::nanobench)
-    if(IPO_SUPPORTED)
-      set_target_properties(
-        ${SAMPLE}_bench_driver
-        PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
-    endif()
-
+      kalman_${CALLER}_${NAME}_pass_driver
+      PRIVATE kalman kalman_main kalman_options kalman_unit_mp_units)
+    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
     add_test(
-      NAME ${SAMPLE}_bench
+      NAME kalman_${CALLER}_${NAME}_pass
       COMMAND
-        ${CMAKE_COMMAND}
-        "-DBINARY_DIR=${CMAKE_BINARY_DIR}"
-        "-DCONFIG=$<CONFIG>"
-        "-DOBJECT_TARGET=${SAMPLE}_bench_object"
-        "-DOBJECT=$<TARGET_OBJECTS:${SAMPLE}_bench_object>"
-        "-DREADELF=${CMAKE_READELF}"
-        "-DDRIVER=$<TARGET_FILE:${SAMPLE}_bench_driver>"
-        "-DBACKEND=${BACKEND}"
-        "-DBACKENDS=${BACKENDS}"
-        "-DMEASUREMENTS=${CMAKE_CURRENT_BINARY_DIR}/${NAME}"
-        "-DCOMPILER=${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}"
-        "-DDOCUMENT=${DOCUMENT}"
-        -P
-        "${CMAKE_CURRENT_SOURCE_DIR}/bench.cmake")
-    set_tests_properties(${SAMPLE}_bench PROPERTIES RUN_SERIAL TRUE)
-  endforeach()
-endfunction(bench)
+        ${TEST_COMMAND} $<TARGET_FILE:kalman_${CALLER}_${NAME}_pass_driver>)
+  else()
+    foreach(BACKEND IN ITEMS ${TEST_BACKENDS})
+      add_executable(kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver
+                     "${NAME}.cpp")
+      target_link_libraries(
+        kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver
+        PRIVATE kalman kalman_main kalman_options kalman_linalg_${BACKEND})
+      separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
+      add_test(
+        NAME kalman_${BACKEND}_${CALLER}_${NAME}_pass
+        COMMAND
+          ${TEST_COMMAND}
+          $<TARGET_FILE:kalman_${BACKEND}_${CALLER}_${NAME}_pass_driver>)
+    endforeach()
+  endif()
+endfunction(pass)
+
+# Add a given sample.
+#
+# * NAME The name of the sample file without extension.
+# * BACKENDS Optional list of backends to use against the sample.
+function(sample NAME)
+  set(multiValueArgs BACKENDS)
+  cmake_parse_arguments(PARSE_ARGV 0 SAMPLE "" "${oneValueArgs}"
+                        "${multiValueArgs}")
+
+  if(NOT SAMPLE_BACKENDS)
+    add_executable(kalman_sample_${NAME}_driver "${NAME}.cpp")
+    target_link_libraries(
+      kalman_sample_${NAME}_driver
+      PRIVATE kalman kalman_main kalman_options kalman_unit_mp_units)
+    separate_arguments(SAMPLE_COMMAND UNIX_COMMAND $ENV{COMMAND})
+    add_test(
+      NAME kalman_sample_${NAME}
+      COMMAND ${SAMPLE_COMMAND} $<TARGET_FILE:kalman_sample_${NAME}_driver>)
+  else()
+    foreach(BACKEND IN ITEMS ${SAMPLE_BACKENDS})
+      add_executable(kalman_sample_${BACKEND}_${NAME}_driver "${NAME}.cpp")
+      target_link_libraries(
+        kalman_sample_${BACKEND}_${NAME}_driver
+        PRIVATE kalman kalman_main kalman_options kalman_linalg_${BACKEND})
+      separate_arguments(SAMPLE_COMMAND UNIX_COMMAND $ENV{COMMAND})
+      add_test(
+        NAME kalman_sample_${BACKEND}_${NAME}
+        COMMAND
+          ${SAMPLE_COMMAND}
+          $<TARGET_FILE:kalman_sample_${BACKEND}_${NAME}_driver>)
+    endforeach()
+  endif()
+endfunction(sample)
