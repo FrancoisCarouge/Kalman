@@ -102,6 +102,14 @@ constexpr struct sideslip
                               mp_units::subkind> {
 } sideslip;
 //! @}
+
+//! @name The Variances
+//! @brief The squared quantities of the diagonal elements of a covariance.
+//! @{
+constexpr auto north_velocity_variance{north_velocity * north_velocity};
+constexpr auto east_velocity_variance{east_velocity * east_velocity};
+constexpr auto airspeed_scale_variance{airspeed_scale * airspeed_scale};
+//! @}
 } // namespace
 } // namespace fcarouge::sample
 
@@ -359,21 +367,17 @@ const auto observation_jacobian{[](const air_data &estimate,
       // The estimate uncertainty P:
       estimate_uncertainty{[]() -> air_data_covariance {
         air_data_covariance value;
-        value.at<0, 0>((north_velocity * north_velocity)(25. * m2 / s2));
-        value.at<1, 1>((east_velocity * east_velocity)(25. * m2 / s2));
-        value.at<2, 2>(
-            (airspeed_scale * airspeed_scale)(0.1 * 0.1 * mp_units::one));
+        value.at<0, 0>(25. * north_velocity_variance[m2 / s2]);
+        value.at<1, 1>(25. * east_velocity_variance[m2 / s2]);
+        value.at<2, 2>(0.1 * 0.1 * airspeed_scale_variance[mp_units::one]);
         return value;
       }()},
       // The process uncertainty Q, of the random walks over a step:
       process_uncertainty{[&]() -> air_data_covariance {
         air_data_covariance value;
-        value.at<0, 0>(
-            (north_velocity * north_velocity)(wind_diffusion * time_step));
-        value.at<1, 1>(
-            (east_velocity * east_velocity)(wind_diffusion * time_step));
-        value.at<2, 2>(
-            (airspeed_scale * airspeed_scale)(scale_diffusion * time_step));
+        value.at<0, 0>(north_velocity_variance(wind_diffusion * time_step));
+        value.at<1, 1>(east_velocity_variance(wind_diffusion * time_step));
+        value.at<2, 2>(airspeed_scale_variance(scale_diffusion * time_step));
         return value;
       }()},
       // The output uncertainty R:
@@ -450,8 +454,8 @@ const auto observation_jacobian{[](const air_data &estimate,
   // The wind and the scale factor are found, the spikes rejected, whatever the
   // seed of the noise. At five standard deviations, a consistent update is
   // rejected about once in three hundred runs.
-  assert(abs(filter.x().at<0>() - wind_north) < north_velocity(0.25 * m / s) &&
-         abs(filter.x().at<1>() - wind_east) < east_velocity(0.25 * m / s) &&
+  assert(abs(filter.x().at<0>() - wind_north) < 0.25 * north_velocity[m / s] &&
+         abs(filter.x().at<1>() - wind_east) < 0.25 * east_velocity[m / s] &&
          "The wind is found within a quarter of a meter per second.");
   assert(abs(filter.x().at<2>() - scale) <
              0.01 * airspeed_scale[mp_units::one] &&

@@ -105,6 +105,20 @@ constexpr struct body_velocity
     : mp_units::quantity_spec<mp_units::isq::velocity> {
 } body_velocity;
 //! @}
+
+//! @name The Variances
+//! @brief The squared quantities of the diagonal elements of a covariance.
+//! @{
+constexpr auto north_angle_variance{north_angle * north_angle};
+constexpr auto east_angle_variance{east_angle * east_angle};
+constexpr auto down_angle_variance{down_angle * down_angle};
+constexpr auto north_velocity_variance{north_velocity * north_velocity};
+constexpr auto east_velocity_variance{east_velocity * east_velocity};
+constexpr auto down_velocity_variance{down_velocity * down_velocity};
+constexpr auto roll_rate_variance{roll_rate * roll_rate};
+constexpr auto pitch_rate_variance{pitch_rate * pitch_rate};
+constexpr auto yaw_rate_variance{yaw_rate * yaw_rate};
+//! @}
 } // namespace
 } // namespace fcarouge::sample
 
@@ -371,15 +385,15 @@ const auto state_transition_of{
       // The estimate uncertainty P:
       estimate_uncertainty{[]() -> error_state_covariance {
         error_state_covariance value;
-        value.at<0, 0>((north_angle * north_angle)(0.01 * rad2));
-        value.at<1, 1>((east_angle * east_angle)(0.01 * rad2));
-        value.at<2, 2>((down_angle * down_angle)(0.01 * rad2));
-        value.at<3, 3>((north_velocity * north_velocity)(0.01 * m2 / s2));
-        value.at<4, 4>((east_velocity * east_velocity)(0.01 * m2 / s2));
-        value.at<5, 5>((down_velocity * down_velocity)(0.01 * m2 / s2));
-        value.at<6, 6>((roll_rate * roll_rate)(0.0025 * rad2 / s2));
-        value.at<7, 7>((pitch_rate * pitch_rate)(0.0025 * rad2 / s2));
-        value.at<8, 8>((yaw_rate * yaw_rate)(0.0025 * rad2 / s2));
+        value.at<0, 0>(0.01 * north_angle_variance[rad2]);
+        value.at<1, 1>(0.01 * east_angle_variance[rad2]);
+        value.at<2, 2>(0.01 * down_angle_variance[rad2]);
+        value.at<3, 3>(0.01 * north_velocity_variance[m2 / s2]);
+        value.at<4, 4>(0.01 * east_velocity_variance[m2 / s2]);
+        value.at<5, 5>(0.01 * down_velocity_variance[m2 / s2]);
+        value.at<6, 6>(0.0025 * roll_rate_variance[rad2 / s2]);
+        value.at<7, 7>(0.0025 * pitch_rate_variance[rad2 / s2]);
+        value.at<8, 8>(0.0025 * yaw_rate_variance[rad2 / s2]);
         return value;
       }()},
       // The process uncertainty Q, of the sensor noises over a step:
@@ -387,24 +401,24 @@ const auto state_transition_of{
         const auto attitude_variance{pow<2>(gyroscope_noise * time_step)};
         const auto velocity_variance{pow<2>(accelerometer_noise * time_step)};
         error_state_covariance value;
-        value.at<0, 0>((north_angle * north_angle)(attitude_variance));
-        value.at<1, 1>((east_angle * east_angle)(attitude_variance));
-        value.at<2, 2>((down_angle * down_angle)(attitude_variance));
-        value.at<3, 3>((north_velocity * north_velocity)(velocity_variance));
-        value.at<4, 4>((east_velocity * east_velocity)(velocity_variance));
-        value.at<5, 5>((down_velocity * down_velocity)(velocity_variance));
-        value.at<6, 6>((roll_rate * roll_rate)(pow<2>(bias_noise)));
-        value.at<7, 7>((pitch_rate * pitch_rate)(pow<2>(bias_noise)));
-        value.at<8, 8>((yaw_rate * yaw_rate)(pow<2>(bias_noise)));
+        value.at<0, 0>(north_angle_variance(attitude_variance));
+        value.at<1, 1>(east_angle_variance(attitude_variance));
+        value.at<2, 2>(down_angle_variance(attitude_variance));
+        value.at<3, 3>(north_velocity_variance(velocity_variance));
+        value.at<4, 4>(east_velocity_variance(velocity_variance));
+        value.at<5, 5>(down_velocity_variance(velocity_variance));
+        value.at<6, 6>(roll_rate_variance(pow<2>(bias_noise)));
+        value.at<7, 7>(pitch_rate_variance(pow<2>(bias_noise)));
+        value.at<8, 8>(yaw_rate_variance(pow<2>(bias_noise)));
         return value;
       }()},
       // The output uncertainty R:
       output_uncertainty{[]() -> error_measurement_covariance {
         error_measurement_covariance value;
-        value.at<0, 0>((north_velocity * north_velocity)(0.01 * m2 / s2));
-        value.at<1, 1>((east_velocity * east_velocity)(0.01 * m2 / s2));
-        value.at<2, 2>((down_velocity * down_velocity)(0.01 * m2 / s2));
-        value.at<3, 3>((down_angle * down_angle)(0.0025 * rad2));
+        value.at<0, 0>(0.01 * north_velocity_variance[m2 / s2]);
+        value.at<1, 1>(0.01 * east_velocity_variance[m2 / s2]);
+        value.at<2, 2>(0.01 * down_velocity_variance[m2 / s2]);
+        value.at<3, 3>(0.0025 * down_angle_variance[rad2]);
         return value;
       }()},
       // The output model H selects the observed errors:
@@ -485,7 +499,7 @@ const auto state_transition_of{
   assert((bias - true_bias).numerical_value_in(rad / s).norm() < 0.001 &&
          "The gyroscope bias is found within a milliradian per second.");
   assert(abs(wrap(heading_of(body_to_ned) - heading_of(true_body_to_ned))) <
-             down_angle(0.01 * rad) &&
+             0.01 * down_angle[rad] &&
          "The heading is found within ten milliradians.");
 
   return 0;
