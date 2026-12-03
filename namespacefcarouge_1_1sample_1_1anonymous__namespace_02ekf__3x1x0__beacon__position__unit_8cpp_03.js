@@ -14,8 +14,11 @@ var namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__po
     [ "beacon_range", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a4e3e8a60311676cc915a2da556155549", null ],
     [ "beacon_range_jacobian", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#af049f946fb56501b198f2066b0a7238d", null ],
     [ "down", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#ae1c20cf1a309f0dd554ef724ec0c2b62", null ],
+    [ "down_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#aa0bcf4ab1467ea4faf8ffa9e61d5e90b", null ],
     [ "east", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a7c8f9919c8c1c64d8d201f357986601f", null ],
+    [ "east_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#ab80aceed4d901dad4fec68e7b0fdde97", null ],
     [ "ned_displacement", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#aca0e1d3504f2fc7acf1ad5f0fe2ca7a2", null ],
     [ "north", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a03797e7550ba4e64abe278a1af12fedb", null ],
+    [ "north_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a896bf438125e01e0b9379e84ddac77b1", null ],
     [ "sample", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a1c7c62b5d19ef49424f592d6194e90ee", null ]
 ];

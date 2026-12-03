@@ -215,6 +215,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>range</div>
 <div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::distance, mp_units::subkind&gt; {</div>
 <div class="line">} range;</div>
+<div class="line"></div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> x_position_variance{x_position * x_position};</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> y_position_variance{y_position * y_position};</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> x_velocity_variance{x_velocity * x_velocity};</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> y_velocity_variance{y_velocity * y_velocity};</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>mp_units::quantity;</div>
 <div class="line"><span class="keyword">using </span>mp_units::si::unit_symbols::m;</div>
@@ -279,8 +284,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">[[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> sample{[] -&gt; <span class="keywordtype">int</span> {</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> radius{8. * m};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> angular_rate{0.2 * rad / s};</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> bearing_deviation{0.26 * rad};</div>
-<div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> range_deviation{0.3 * m};</div>
+<div class="line">  <span class="keyword">const</span> azimuth bearing_deviation{0.26 * bearing[rad]};</div>
+<div class="line">  <span class="keyword">const</span> distance range_deviation{0.3 * range[m]};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> position_noise{0.03 * m};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keyword">auto</span> velocity_noise{0.2 * m / s};</div>
 <div class="line"> </div>
@@ -310,19 +315,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">      <span class="comment">// The estimate uncertainty P:</span></div>
 <div class="line">      estimate_uncertainty{[]() -&gt; track_covariance {</div>
 <div class="line">        track_covariance value;</div>
-<div class="line">        value.at&lt;0, 0&gt;(25. * m2);</div>
-<div class="line">        value.at&lt;1, 1&gt;(25. * m2);</div>
-<div class="line">        value.at&lt;2, 2&gt;(1. * m2 / s2);</div>
-<div class="line">        value.at&lt;3, 3&gt;(1. * m2 / s2);</div>
+<div class="line">        value.at&lt;0, 0&gt;(25. * x_position_variance[m2]);</div>
+<div class="line">        value.at&lt;1, 1&gt;(25. * y_position_variance[m2]);</div>
+<div class="line">        value.at&lt;2, 2&gt;(1. * x_velocity_variance[m2 / s2]);</div>
+<div class="line">        value.at&lt;3, 3&gt;(1. * y_velocity_variance[m2 / s2]);</div>
 <div class="line">        <span class="keywordflow">return</span> value;</div>
 <div class="line">      }()},</div>
 <div class="line">      <span class="comment">// The process uncertainty Q, whose velocity noise absorbs the turn:</span></div>
 <div class="line">      process_uncertainty{[&amp;]() -&gt; track_covariance {</div>
 <div class="line">        track_covariance value;</div>
-<div class="line">        value.at&lt;0, 0&gt;(pow&lt;2&gt;(position_noise));</div>
-<div class="line">        value.at&lt;1, 1&gt;(pow&lt;2&gt;(position_noise));</div>
-<div class="line">        value.at&lt;2, 2&gt;(pow&lt;2&gt;(velocity_noise));</div>
-<div class="line">        value.at&lt;3, 3&gt;(pow&lt;2&gt;(velocity_noise));</div>
+<div class="line">        value.at&lt;0, 0&gt;(x_position_variance(pow&lt;2&gt;(position_noise)));</div>
+<div class="line">        value.at&lt;1, 1&gt;(y_position_variance(pow&lt;2&gt;(position_noise)));</div>
+<div class="line">        value.at&lt;2, 2&gt;(x_velocity_variance(pow&lt;2&gt;(velocity_noise)));</div>
+<div class="line">        value.at&lt;3, 3&gt;(y_velocity_variance(pow&lt;2&gt;(velocity_noise)));</div>
 <div class="line">        <span class="keywordflow">return</span> value;</div>
 <div class="line">      }()},</div>
 <div class="line">      <span class="comment">// The output uncertainty R:</span></div>
@@ -337,8 +342,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">      <span class="comment">// The constant velocity model: its Jacobian F, and the transition itself.</span></div>
 <div class="line">      state_transition{[](<span class="keyword">const</span> track &amp;) -&gt; track_jacobian {</div>
 <div class="line">        track_jacobian value{track_jacobian::matrix::Identity()};</div>
-<div class="line">        value.at&lt;0, 2&gt;(time_step);</div>
-<div class="line">        value.at&lt;1, 3&gt;(time_step);</div>
+<div class="line">        value.at&lt;0, 2&gt;((x_position / x_velocity)(time_step));</div>
+<div class="line">        value.at&lt;1, 3&gt;((y_position / y_velocity)(time_step));</div>
 <div class="line">        <span class="keywordflow">return</span> value;</div>
 <div class="line">      }},</div>
 <div class="line">      transition{[](<span class="keyword">const</span> track &amp;estimate) -&gt; track {</div>
@@ -364,7 +369,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">        wrap(target.at&lt;0&gt;() + (bearing_deviation * noise()))};</div>
 <div class="line">    <span class="keyword">const</span> distance measured_range{target.at&lt;1&gt;() + (range_deviation * noise())};</div>
 <div class="line">    crossings += <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(abs(measured_bearing - previous_bearing) &gt;</div>
-<div class="line">                                  std::numbers::pi * rad);</div>
+<div class="line">                                  std::numbers::pi * bearing[rad]);</div>
 <div class="line">    previous_bearing = measured_bearing;</div>
 <div class="line"> </div>
 <div class="line">    filter.<a id="a2" name="a2"></a><a class="code hl_function" href="classfcarouge_1_1sample_1_1internal_1_1benchmarker.xhtml#ae0f84492f4e032d1f7302a9dbbfbc6dd">predict</a>();</div>

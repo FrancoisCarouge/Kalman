@@ -190,6 +190,12 @@ Variables</h2></td></tr>
 <tr class="memitem:a160226e3e856f5b8a799d3d792b7e9eb" id="r_a160226e3e856f5b8a799d3d792b7e9eb"><td class="memItemLeft">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::indicated_airspeed&#160;</td><td class="memItemRight"><a class="el" href="#a160226e3e856f5b8a799d3d792b7e9eb">indicated_airspeed</a></td></tr>
 <tr class="memitem:ad761f1342135c258387ffcba84bd35c7" id="r_ad761f1342135c258387ffcba84bd35c7"><td class="memItemLeft">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::airspeed_scale&#160;</td><td class="memItemRight"><a class="el" href="#ad761f1342135c258387ffcba84bd35c7">airspeed_scale</a></td></tr>
 <tr class="memitem:a86096cf2c0bd8b99747a1f7acc7b990b" id="r_a86096cf2c0bd8b99747a1f7acc7b990b"><td class="memItemLeft">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::sideslip&#160;</td><td class="memItemRight"><a class="el" href="#a86096cf2c0bd8b99747a1f7acc7b990b">sideslip</a></td></tr>
+<tr id="var-members-3" class="groupHeader"><td colspan="2"><div class="groupHeader">The Variances</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>The squared quantities of the diagonal elements of a covariance. </p>
+</div></td></tr>
+<tr class="memitem:a1b1211aafd35f5e923ab75e7a0456d75" id="r_a1b1211aafd35f5e923ab75e7a0456d75"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1b1211aafd35f5e923ab75e7a0456d75">north_velocity_variance</a> {<a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity.xhtml">north_velocity</a> * <a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity.xhtml">north_velocity</a>}</td></tr>
+<tr class="memitem:ae26796ec4d1b1d933b34102d6edbbabe" id="r_ae26796ec4d1b1d933b34102d6edbbabe"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae26796ec4d1b1d933b34102d6edbbabe">east_velocity_variance</a> {<a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity.xhtml">east_velocity</a> * <a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity.xhtml">east_velocity</a>}</td></tr>
+<tr class="memitem:aaa7b760ab2fcadf31fc097d0bd3d97a7" id="r_aaa7b760ab2fcadf31fc097d0bd3d97a7"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aaa7b760ab2fcadf31fc097d0bd3d97a7">airspeed_scale_variance</a> {<a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1airspeed__scale.xhtml">airspeed_scale</a> * <a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1airspeed__scale.xhtml">airspeed_scale</a>}</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a6840e4d96390b5cde50d762141fc371d" name="a6840e4d96390b5cde50d762141fc371d"></a>
@@ -205,14 +211,14 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"><a class="code hl_typedef" href="#a6ce268d45fd12416ca5fd4679d4b45ed">vector</a>&lt;quantity&lt;<a class="code hl_struct" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity.xhtml">north_velocity</a>[m / s]&gt;,</div>
 <div class="line">                       quantity&lt;<a class="code hl_struct" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity.xhtml">east_velocity</a>[m / s]&gt;, <a class="code hl_typedef" href="#ac7707cdfb8147a97f687782c5be5f92d">scale_factor</a>&gt;</div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a6ce268d45fd12416ca5fd4679d4b45ed"><div class="ttname"><a href="#a6ce268d45fd12416ca5fd4679d4b45ed">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::vector</a></div><div class="ttdeci">column_vector&lt; double, Types... &gt; vector</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00140">ekf_3x2x0_wind_airspeed_scale_unit.cpp:140</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ac7707cdfb8147a97f687782c5be5f92d"><div class="ttname"><a href="#ac7707cdfb8147a97f687782c5be5f92d">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::scale_factor</a></div><div class="ttdeci">quantity&lt; airspeed_scale[mp_units::one]&gt; scale_factor</div><div class="ttdoc">The scale factor of the airspeed sensor [1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00138">ekf_3x2x0_wind_airspeed_scale_unit.cpp:138</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a6ce268d45fd12416ca5fd4679d4b45ed"><div class="ttname"><a href="#a6ce268d45fd12416ca5fd4679d4b45ed">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::vector</a></div><div class="ttdeci">column_vector&lt; double, Types... &gt; vector</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00148">ekf_3x2x0_wind_airspeed_scale_unit.cpp:148</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ac7707cdfb8147a97f687782c5be5f92d"><div class="ttname"><a href="#ac7707cdfb8147a97f687782c5be5f92d">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::scale_factor</a></div><div class="ttdeci">quantity&lt; airspeed_scale[mp_units::one]&gt; scale_factor</div><div class="ttdoc">The scale factor of the airspeed sensor [1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00146">ekf_3x2x0_wind_airspeed_scale_unit.cpp:146</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::east_velocity</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00062">ekf_3x2x0_wind_airspeed_scale_unit.cpp:63</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::north_velocity</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00059">ekf_3x2x0_wind_airspeed_scale_unit.cpp:60</a></div></div>
 </div><!-- fragment -->
 <p>The air data, the state X: the wind, by its north and east components [m.s^-1], and the scale factor of the airspeed sensor [1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00143">143</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00151">151</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -232,7 +238,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>A covariance of the air data, such as the estimate uncertainty P: the element of a row and a column is the product of the air data elements they index. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00163">163</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00171">171</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -250,7 +256,7 @@ Variables</h2></td></tr>
 
 <p>The true airspeed, the magnitude of the air velocity [m.s^-1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00136">136</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00144">144</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -268,7 +274,7 @@ Variables</h2></td></tr>
 
 <p>The heading: the angle of the aircraft's nose about the down axis, from the north [rad]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00134">134</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00142">142</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -289,7 +295,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>The reading, the output Z: the indicated airspeed [m.s^-1] and the sideslip [1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00147">147</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00155">155</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -309,7 +315,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>A covariance of the reading, such as the output uncertainty R: the element of a row and a column is the product of the reading elements they index. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00168">168</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00176">176</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -329,7 +335,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>The derivatives of the reading by the air data, the output model H. The element of a row and a column is the product of the reading element of the row by the reciprocal of the air data element of the column. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00158">158</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00166">166</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -352,7 +358,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>The reciprocals of the air data elements: the column indexes of a derivative by the air data. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00151">151</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00159">159</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -370,7 +376,7 @@ Variables</h2></td></tr>
 
 <p>The scale factor of the airspeed sensor [1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00138">138</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00146">146</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -388,7 +394,7 @@ Variables</h2></td></tr>
 
 <p>A speed, the quantity common to the velocities of all axes [m.s^-1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00131">131</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00139">139</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -406,7 +412,7 @@ template&lt;typename... Types&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00140">140</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00148">148</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -427,7 +433,7 @@ template&lt;typename... Types&gt; </div>
 </div><!-- fragment -->
 <p>A velocity in the north, east, and down frame, a vector [m.s^-1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00127">127</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00135">135</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -448,13 +454,13 @@ template&lt;typename... Types&gt; </div>
 <div class="line">      <span class="keywordflow">return</span> ground - <a class="code hl_typedef" href="#afde8cb5bc99837ad49ea014766330ed2">velocity</a>{estimate.at&lt;0&gt;(), estimate.at&lt;1&gt;(),</div>
 <div class="line">                               <a class="code hl_struct" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1down__velocity.xhtml">down_velocity</a>(0. * m / s)};</div>
 <div class="line">    }}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a6840e4d96390b5cde50d762141fc371d"><div class="ttname"><a href="#a6840e4d96390b5cde50d762141fc371d">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::air_data</a></div><div class="ttdeci">vector&lt; quantity&lt; north_velocity[m/s]&gt;, quantity&lt; east_velocity[m/s]&gt;, scale_factor &gt; air_data</div><div class="ttdoc">The air data, the state X: the wind, by its north and east components [m.s^-1], and the scale factor ...</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00143">ekf_3x2x0_wind_airspeed_scale_unit.cpp:143</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_afde8cb5bc99837ad49ea014766330ed2"><div class="ttname"><a href="#afde8cb5bc99837ad49ea014766330ed2">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::velocity</a></div><div class="ttdeci">quantity&lt; ned_velocity[m/s], mp_units::utility::cartesian_vector&lt; double &gt; &gt; velocity</div><div class="ttdoc">A velocity in the north, east, and down frame, a vector [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00127">ekf_3x2x0_wind_airspeed_scale_unit.cpp:127</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a6840e4d96390b5cde50d762141fc371d"><div class="ttname"><a href="#a6840e4d96390b5cde50d762141fc371d">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::air_data</a></div><div class="ttdeci">vector&lt; quantity&lt; north_velocity[m/s]&gt;, quantity&lt; east_velocity[m/s]&gt;, scale_factor &gt; air_data</div><div class="ttdoc">The air data, the state X: the wind, by its north and east components [m.s^-1], and the scale factor ...</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00151">ekf_3x2x0_wind_airspeed_scale_unit.cpp:151</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_afde8cb5bc99837ad49ea014766330ed2"><div class="ttname"><a href="#afde8cb5bc99837ad49ea014766330ed2">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::velocity</a></div><div class="ttdeci">quantity&lt; ned_velocity[m/s], mp_units::utility::cartesian_vector&lt; double &gt; &gt; velocity</div><div class="ttdoc">A velocity in the north, east, and down frame, a vector [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00135">ekf_3x2x0_wind_airspeed_scale_unit.cpp:135</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1down__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1down__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::down_velocity</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00065">ekf_3x2x0_wind_airspeed_scale_unit.cpp:66</a></div></div>
 </div><!-- fragment -->
 <p>The air velocity of the aircraft: its ground velocity less the wind. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00172">172</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00180">180</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -469,6 +475,30 @@ template&lt;typename... Types&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa7b760ab2fcadf31fc097d0bd3d97a7" name="aaa7b760ab2fcadf31fc097d0bd3d97a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa7b760ab2fcadf31fc097d0bd3d97a7">&#9670;&#160;</a></span>airspeed_scale_variance</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::airspeed_scale_variance {<a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1airspeed__scale.xhtml">airspeed_scale</a> * <a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1airspeed__scale.xhtml">airspeed_scale</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00111">111</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -497,6 +527,30 @@ template&lt;typename... Types&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae26796ec4d1b1d933b34102d6edbbabe" name="ae26796ec4d1b1d933b34102d6edbbabe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae26796ec4d1b1d933b34102d6edbbabe">&#9670;&#160;</a></span>east_velocity_variance</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::east_velocity_variance {<a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity.xhtml">east_velocity</a> * <a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1east__velocity.xhtml">east_velocity</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00110">110</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -556,6 +610,30 @@ template&lt;typename... Types&gt; </div>
 
 </div>
 </div>
+<a id="a1b1211aafd35f5e923ab75e7a0456d75" name="a1b1211aafd35f5e923ab75e7a0456d75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b1211aafd35f5e923ab75e7a0456d75">&#9670;&#160;</a></span>north_velocity_variance</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::north_velocity_variance {<a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity.xhtml">north_velocity</a> * <a class="el" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1north__velocity.xhtml">north_velocity</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00109">109</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a89ced7f2eb095ee1a67c962c1256060e" name="a89ced7f2eb095ee1a67c962c1256060e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a89ced7f2eb095ee1a67c962c1256060e">&#9670;&#160;</a></span>observation_jacobian</h2>
 
@@ -596,12 +674,12 @@ template&lt;typename... Types&gt; </div>
 <div class="line">}}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03_xhtml_a03797e7550ba4e64abe278a1af12fedb"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a03797e7550ba4e64abe278a1af12fedb">fcarouge::sample::anonymous_namespace{ekf_3x1x0_beacon_position_unit.cpp}::north</a></div><div class="ttdeci">fcarouge::sample::anonymous_namespace{ekf_3x1x0_beacon_position_unit.cpp}::north north</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03_xhtml_a7c8f9919c8c1c64d8d201f357986601f"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x1x0__beacon__position__unit_8cpp_03.xhtml#a7c8f9919c8c1c64d8d201f357986601f">fcarouge::sample::anonymous_namespace{ekf_3x1x0_beacon_position_unit.cpp}::east</a></div><div class="ttdeci">fcarouge::sample::anonymous_namespace{ekf_3x1x0_beacon_position_unit.cpp}::east east</div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a6c06979b54868adaf32e3a5db1dc27a1"><div class="ttname"><a href="#a6c06979b54868adaf32e3a5db1dc27a1">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::heading</a></div><div class="ttdeci">quantity&lt; mp_units::isq::angular_measure[rad]&gt; heading</div><div class="ttdoc">The heading: the angle of the aircraft&#39;s nose about the down axis, from the north [rad].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00134">ekf_3x2x0_wind_airspeed_scale_unit.cpp:134</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a90075ce7a8a460de83889e43224c71b4"><div class="ttname"><a href="#a90075ce7a8a460de83889e43224c71b4">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::speed</a></div><div class="ttdeci">quantity&lt; mp_units::isq::speed[m/s]&gt; speed</div><div class="ttdoc">A speed, the quantity common to the velocities of all axes [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00131">ekf_3x2x0_wind_airspeed_scale_unit.cpp:131</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ab6bcd270762340a8369e138f7e517a5d"><div class="ttname"><a href="#ab6bcd270762340a8369e138f7e517a5d">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::to_body</a></div><div class="ttdeci">const auto to_body</div><div class="ttdoc">The horizontal air velocity rotated by the heading into the body frame.</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00192">ekf_3x2x0_wind_airspeed_scale_unit.cpp:192</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ad6b434a07e6f86863ab84fff1c6760cf"><div class="ttname"><a href="#ad6b434a07e6f86863ab84fff1c6760cf">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::air_velocity_of</a></div><div class="ttdeci">const auto air_velocity_of</div><div class="ttdoc">The air velocity of the aircraft: its ground velocity less the wind.</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00172">ekf_3x2x0_wind_airspeed_scale_unit.cpp:172</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_adf4581e32083e5436fa184c583c1c4c9"><div class="ttname"><a href="#adf4581e32083e5436fa184c583c1c4c9">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::airspeed</a></div><div class="ttdeci">quantity&lt; true_airspeed[m/s]&gt; airspeed</div><div class="ttdoc">The true airspeed, the magnitude of the air velocity [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00136">ekf_3x2x0_wind_airspeed_scale_unit.cpp:136</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_af3969e57fffc77c2391e81ccf0edcc21"><div class="ttname"><a href="#af3969e57fffc77c2391e81ccf0edcc21">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::reading_jacobian</a></div><div class="ttdeci">matrix&lt; double, reading::row_indexes, reciprocal_air_data &gt; reading_jacobian</div><div class="ttdoc">The derivatives of the reading by the air data, the output model H. The element of a row and a column...</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00158">ekf_3x2x0_wind_airspeed_scale_unit.cpp:158</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a6c06979b54868adaf32e3a5db1dc27a1"><div class="ttname"><a href="#a6c06979b54868adaf32e3a5db1dc27a1">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::heading</a></div><div class="ttdeci">quantity&lt; mp_units::isq::angular_measure[rad]&gt; heading</div><div class="ttdoc">The heading: the angle of the aircraft&#39;s nose about the down axis, from the north [rad].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00142">ekf_3x2x0_wind_airspeed_scale_unit.cpp:142</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a90075ce7a8a460de83889e43224c71b4"><div class="ttname"><a href="#a90075ce7a8a460de83889e43224c71b4">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::speed</a></div><div class="ttdeci">quantity&lt; mp_units::isq::speed[m/s]&gt; speed</div><div class="ttdoc">A speed, the quantity common to the velocities of all axes [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00139">ekf_3x2x0_wind_airspeed_scale_unit.cpp:139</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ab6bcd270762340a8369e138f7e517a5d"><div class="ttname"><a href="#ab6bcd270762340a8369e138f7e517a5d">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::to_body</a></div><div class="ttdeci">const auto to_body</div><div class="ttdoc">The horizontal air velocity rotated by the heading into the body frame.</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00200">ekf_3x2x0_wind_airspeed_scale_unit.cpp:200</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ad6b434a07e6f86863ab84fff1c6760cf"><div class="ttname"><a href="#ad6b434a07e6f86863ab84fff1c6760cf">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::air_velocity_of</a></div><div class="ttdeci">const auto air_velocity_of</div><div class="ttdoc">The air velocity of the aircraft: its ground velocity less the wind.</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00180">ekf_3x2x0_wind_airspeed_scale_unit.cpp:180</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_adf4581e32083e5436fa184c583c1c4c9"><div class="ttname"><a href="#adf4581e32083e5436fa184c583c1c4c9">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::airspeed</a></div><div class="ttdeci">quantity&lt; true_airspeed[m/s]&gt; airspeed</div><div class="ttdoc">The true airspeed, the magnitude of the air velocity [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00144">ekf_3x2x0_wind_airspeed_scale_unit.cpp:144</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_af3969e57fffc77c2391e81ccf0edcc21"><div class="ttname"><a href="#af3969e57fffc77c2391e81ccf0edcc21">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::reading_jacobian</a></div><div class="ttdeci">matrix&lt; double, reading::row_indexes, reciprocal_air_data &gt; reading_jacobian</div><div class="ttdoc">The derivatives of the reading by the air data, the output model H. The element of a row and a column...</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00166">ekf_3x2x0_wind_airspeed_scale_unit.cpp:166</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03_xhtml_a32b018ed013873c664745aeb37103d85"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03.xhtml#a32b018ed013873c664745aeb37103d85">fcarouge::test::anonymous_namespace{set_1x1x0.cpp}::value</a></div><div class="ttdeci">decltype(kalman{state{0.}, output&lt; double &gt;, estimate_uncertainty{1.}, process_uncertainty{1.}, output_uncertainty{1.}}) value</div><div class="ttdef"><b>Definition</b> <a href="q_2set__1x1x0_8cpp_source.xhtml#l00060">set_1x1x0.cpp:60</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1sideslip_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1sideslip.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::sideslip</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00099">ekf_3x2x0_wind_airspeed_scale_unit.cpp:102</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1true__airspeed_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1true__airspeed.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::true_airspeed</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00089">ekf_3x2x0_wind_airspeed_scale_unit.cpp:89</a></div></div>
@@ -609,7 +687,7 @@ template&lt;typename... Types&gt; </div>
 <p>The output model H = ∂h/∂X: the derivative of the observation by the state, evaluated at the estimate. </p>
 <p>The derivative of the airspeed by the scale is the true airspeed. The derivatives of the airspeed by the wind are the opposite of the scale times the unit vector of the air velocity. The derivatives of the sideslip by the wind combine the body velocities, as the rotation into the body frame does. The ratios of the speeds are restated as the derivatives. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00224">224</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00232">232</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -631,11 +709,11 @@ template&lt;typename... Types&gt; </div>
 <div class="line">  <span class="keyword">const</span> body_air_velocity body{<a class="code hl_variable" href="#ab6bcd270762340a8369e138f7e517a5d">to_body</a>(air, nose)};</div>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_typedef" href="#a79368b9b40d26838bd8251e8f9a629f2">reading</a>{estimate.at&lt;2&gt;() * true_speed, body.right / body.forward};</div>
 <div class="line">}}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a79368b9b40d26838bd8251e8f9a629f2"><div class="ttname"><a href="#a79368b9b40d26838bd8251e8f9a629f2">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::reading</a></div><div class="ttdeci">vector&lt; quantity&lt; indicated_airspeed[m/s]&gt;, quantity&lt; sideslip[mp_units::one]&gt; &gt; reading</div><div class="ttdoc">The reading, the output Z: the indicated airspeed [m.s^-1] and the sideslip [1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00147">ekf_3x2x0_wind_airspeed_scale_unit.cpp:147</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_a79368b9b40d26838bd8251e8f9a629f2"><div class="ttname"><a href="#a79368b9b40d26838bd8251e8f9a629f2">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::reading</a></div><div class="ttdeci">vector&lt; quantity&lt; indicated_airspeed[m/s]&gt;, quantity&lt; sideslip[mp_units::one]&gt; &gt; reading</div><div class="ttdoc">The reading, the output Z: the indicated airspeed [m.s^-1] and the sideslip [1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00155">ekf_3x2x0_wind_airspeed_scale_unit.cpp:155</a></div></div>
 </div><!-- fragment -->
 <p>The observation h(X): the airspeed sensor reads the scale times the true airspeed, the magnitude of the air velocity, and the sideslip is the right air velocity over the forward one. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00208">208</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00216">216</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -665,7 +743,7 @@ template&lt;typename... Types&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00324">324</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00332">332</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>
@@ -706,14 +784,14 @@ template&lt;typename... Types&gt; </div>
 <div class="line">              .right = <a class="code hl_struct" href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1right__velocity.xhtml">right_velocity</a>(</div>
 <div class="line">                  <a class="code hl_typedef" href="#a90075ce7a8a460de83889e43224c71b4">speed</a>{(-sine * along_north) + (cosine * along_east)})};</div>
 <div class="line">    }}</div>
-<div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1body__air__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1body__air__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::body_air_velocity</a></div><div class="ttdoc">The air velocity in the body frame, ahead of the nose and to its right.</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00180">ekf_3x2x0_wind_airspeed_scale_unit.cpp:180</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1body__air__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1body__air__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::body_air_velocity</a></div><div class="ttdoc">The air velocity in the body frame, ahead of the nose and to its right.</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00188">ekf_3x2x0_wind_airspeed_scale_unit.cpp:188</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1forward__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1forward__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::forward_velocity</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00073">ekf_3x2x0_wind_airspeed_scale_unit.cpp:74</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1right__velocity_xhtml"><div class="ttname"><a href="structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_1_1right__velocity.xhtml">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::right_velocity</a></div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00076">ekf_3x2x0_wind_airspeed_scale_unit.cpp:77</a></div></div>
 </div><!-- fragment -->
 <p>The horizontal air velocity rotated by the heading into the body frame. </p>
 <p>The rotation pairs the components of different axes: the forward velocity sums the north and the east velocities, weighted by the cosine and the sine of the heading. Each component is restated as a speed, their common quantity, whose rotated sums are restated as the body velocities. </p>
 
-<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00192">192</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00200">200</a> of file <a class="el" href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml">ekf_3x2x0_wind_airspeed_scale_unit.cpp</a>.</p>
 
 </div>
 </div>

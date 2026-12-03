@@ -32,7 +32,11 @@ var namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bea
     [ "time_step", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#af09ca0380f346f675a3158f55b2d47f7", null ],
     [ "wrap", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a6ad0f2eda08453404e5ceb39d324f01d", null ],
     [ "x_position", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#aed2f2da8fd276b4fe71743f10c464049", null ],
+    [ "x_position_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a37c84783181c478b63c8b57a022cd482", null ],
     [ "x_velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a453b10992b8d24e493413a13f60974e0", null ],
+    [ "x_velocity_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#aa0b9119268e47b03fcd2c2800832d68f", null ],
     [ "y_position", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#ac0aac4c8b971c38693b88c6f1fd94ca0", null ],
-    [ "y_velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a8ac0f8774c3b75837ee4a1e452e5cc10", null ]
+    [ "y_position_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#aec140369dcac069abab9dc5b62a4803c", null ],
+    [ "y_velocity", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a8ac0f8774c3b75837ee4a1e452e5cc10", null ],
+    [ "y_velocity_variance", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#afc4574769bb7a4039c626063f2365679", null ]
 ];
