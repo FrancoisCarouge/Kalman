@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_1x2x0_terr
 <div class="line">}};</div>
 <div class="line"></div>
 <div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> range_jacobian{[](<span class="keyword">const</span> tilt_angle &amp;tilt) -&gt; range_derivative {</div>
-<div class="line">  <span class="keywordflow">return</span> -1. / mp_units::si::cos(tilt);</div>
+<div class="line">  <span class="keywordflow">return</span> range_derivative{-1. / mp_units::si::cos(tilt)};</div>
 <div class="line">}};</div>
 <div class="line"></div>
 <div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> predict_flow{[](<span class="keyword">const</span> altitude &amp;terrain, <span class="keyword">const</span> altitude &amp;vehicle,</div>
