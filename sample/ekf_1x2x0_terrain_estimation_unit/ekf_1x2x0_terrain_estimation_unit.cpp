@@ -122,7 +122,7 @@ const auto predict_range{[](const altitude &terrain, const altitude &vehicle,
 //! @details A rising terrain shortens the range: the derivative is the negative
 //! reciprocal of the cosine of the tilt, the quantity length per altitude.
 const auto range_jacobian{[](const tilt_angle &tilt) -> range_derivative {
-  return -1. / mp_units::si::cos(tilt);
+  return range_derivative{-1. / mp_units::si::cos(tilt)};
 }};
 
 //! @brief The predicted flow rate: the ground seen along the sensor's axis
