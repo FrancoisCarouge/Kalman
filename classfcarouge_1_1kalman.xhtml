@@ -202,6 +202,7 @@ class fcarouge::kalman&lt; Filter &gt;</div><p>A generic Kalman filter. </p>
 <p>The Kalman filter is a Bayesian filter that uses multivariate Gaussians, a recursive state estimator, a linear quadratic estimator (LQE), and an Infinite Impulse Response (IIR) filter. It is a control theory tool applicable to signal estimation, sensor fusion, or data assimilation problems. The filter is applicable for unimodal and uncorrelated uncertainties. The filter assumes white noise, propagation and measurement functions are differentiable, and that the uncertainty stays centered on the state estimate. The filter is the optimal linear filter under assumptions. The filter updates estimates by multiplying Gaussians and predicts estimates by adding Gaussians. Designing a filter is as much art as science. Design the state $X$, $P$, the process $F$, $Q$, the measurement $Z$, $R$, the measurement function $H$, and if the system has control inputs $U$, $G$.</p>
 <p>This library supports various simple and extended filters. The implementation is independent from linear algebra backends. Arbitrary parameters can be added to the prediction and update stages to participate in gain-scheduling or linear parameter varying (LPV) systems. The default filter type is a generalized, customizable, and extended filter. The default type parameters implement a one-state, one-output, and double-precision floating-point type filter. The default update equation uses the Joseph form. Optional policies declared with the filter select another update form or condition the estimate uncertainty, at compile-time. Examples illustrate various usages and implementation tradeoffs. A standard formatter specialization is included for representation of the filter states. Filters with <span class="tt">state <a class="el" href="#abd0df3cfd310885a7034af121d78938e" title="Read, write the estimated state column vector X.">x</a> output <a class="el" href="#abd0df3cfd310885a7034af121d78938e" title="Read, write the estimated state column vector X.">x</a> input</span> dimensions as 1x1x1 and 1x1x0 (no input) are supported through vanilla C++. Higher dimension filters require a linear algebra backend. Customization points and type injections allow for implementation tradeoffs.</p>
 <p>A member function participates in overload resolution only when the filter accepts its arguments, so that generic code may test a call in a <span class="tt">requires</span>-expression rather than meet a compilation error. A characteristic is set from values that direct-list-initialize it, without narrowing, through a modifiable filter; a callable characteristic may also be replaced by a callable of its configured type. The prediction and the update take the arguments of their declared types followed by values that direct-list-initialize the input and the output, respectively. A backend whose constructors accept arguments they cannot use is outside this guarantee: its errors are reported when the call is compiled.</p>
+<p>The complexities are of a state of <span class="tt">n</span> elements, an output of <span class="tt">m</span>, and an input of <span class="tt"><a class="el" href="#ac34568e6e97f8aff39b46f61609cb083" title="Read, write the estimated covariance matrix P.">p</a></span>, for a linear algebra backend storing every element and evaluating eagerly. Each <span class="tt">@complexity</span> states the time, then the space beyond the filter, and excludes the cost of the declared functions, such as the transition and observation functions and their Jacobians.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Filter</td><td>Exposition only. The deduced internal filter template parameter. Class template argument deduction (CTAD) figures out the filter type based on the declared configuration. See deduction guide. The internal implementation, filtering strategies, and presence of members vary based on the constructed, configured, declared, or deduced filter.</td></tr>
@@ -226,7 +227,7 @@ class fcarouge::kalman&lt; Filter &gt;</div><p>A generic Kalman filter. </p>
 <p class="enddd">Can we implement Temporal Parallelization of Bayesian Smoothers, Simo Sarkka, Senior Member, IEEE, Angel F. Garc ıa-Fernandez, <a href="https://arxiv.org/pdf/1905.13002.pdf">https://arxiv.org/pdf/1905.13002.pdf</a> ? GPU implementation? Parallel implementation? </p>
 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.xhtml#l00139">139</a> of file <a class="el" href="kalman_8hpp_source.xhtml">kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.xhtml#l00146">146</a> of file <a class="el" href="kalman_8hpp_source.xhtml">kalman.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a518164aa9a4befbf0d200a655acea208" name="a518164aa9a4befbf0d200a655acea208"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a518164aa9a4befbf0d200a655acea208">&#9670;&#160;</a></span>kalman() <span class="overload">[1/3]</span></h2>
@@ -260,14 +261,14 @@ requires requires(Arguments... declarations) { { kf::deducer&lt;Filter&gt;(decla
 <p>Constructs a Kalman filter from its declared configuration. </p>
 <p>Participates in overload resolution only if the arguments declare the configuration of this filter type.</p>
 <dl class="section see"><dt>See also</dt><dd>Deduction guide for details.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00047">47</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   48</span>    : <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::deducer&lt;Filter&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...)} {}</div>
-<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml"><div class="ttname"><a href="classfcarouge_1_1kalman.xhtml">fcarouge::kalman</a></div><div class="ttdoc">A generic Kalman filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00139">kalman.hpp:139</a></div></div>
-<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_af6ca44cd2bb7fa8b3b260b2d09143103"><div class="ttname"><a href="#af6ca44cd2bb7fa8b3b260b2d09143103">fcarouge::kalman::filter</a></div><div class="ttdeci">Filter filter</div><div class="ttdoc">Encapsulates the implementation details of the filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00553">kalman.hpp:553</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml"><div class="ttname"><a href="classfcarouge_1_1kalman.xhtml">fcarouge::kalman</a></div><div class="ttdoc">A generic Kalman filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00146">kalman.hpp:146</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_af6ca44cd2bb7fa8b3b260b2d09143103"><div class="ttname"><a href="#af6ca44cd2bb7fa8b3b260b2d09143103">fcarouge::kalman::filter</a></div><div class="ttdeci">Filter filter</div><div class="ttdoc">Encapsulates the implementation details of the filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00592">kalman.hpp:592</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00553">filter</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00592">filter</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a3ecfe7687f433f55a2269ce4332a19a4">kalman()</a>, <a class="el" href="#aea38ec45d4b4f93a279727a42a95156f">kalman()</a>, <a class="el" href="#ad24f22825fd0587efd168e8c307d70c9">operator=()</a>, and <a class="el" href="#ac10982b357e8a659fdbdc5ba8108fde1">operator=()</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -312,7 +313,7 @@ template&lt;typename Filter&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics. Constant space. </dd></dl>
 
 <p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00047">kalman()</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -357,7 +358,7 @@ template&lt;typename Filter&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, constant for a backend moving its storage by pointer. Constant space. </dd></dl>
 
 <p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00047">kalman()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -395,7 +396,7 @@ template&lt;typename Filter&gt; </div>
 </div><div class="memdoc">
 
 <p>Destructs the Kalman filter. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant, or linear in the count of elements of the characteristics for an element type with a destructor. Constant space. </dd></dl>
 
 <p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00146">f()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00188">g()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00167">h()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00209">k()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00091">p()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00247">predict()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00104">q()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00125">r()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00234">s()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00078">u()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00051">x()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00221">y()</a>, and <a class="el" href="kalman_8tpp_source.xhtml#l00065">z()</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -449,7 +450,7 @@ Filter::state_transition, decltype(values)...&gt; || kf::replaces&lt;decltype(se
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00146">146</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  154</span>{</div>
@@ -523,7 +524,7 @@ Filter::input_control, decltype(values)...&gt; || kf::replaces&lt;decltype(self)
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00188">188</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  196</span>{</div>
@@ -598,7 +599,7 @@ Filter::output_model, decltype(values)...&gt; || kf::replaces&lt;decltype(self),
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00167">167</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  175</span>{</div>
@@ -670,7 +671,7 @@ requires ( kf::has_gain&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), typ
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00209">209</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  213</span>{</div>
@@ -732,7 +733,7 @@ template&lt;typename Filter&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The reference value of this implicit object filter parameter, i.e. <span class="tt">*this</span>.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics. Constant space. </dd></dl>
 
 <p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00047">kalman()</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -778,7 +779,7 @@ template&lt;typename Filter&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The reference value of this implicit object filter parameter, i.e. <span class="tt">*this</span>.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, constant for a backend moving its storage by pointer. Constant space. </dd></dl>
 
 <p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00047">kalman()</a>.</p>
 <div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -829,7 +830,7 @@ requires (kf::has_estimate_uncertainty&lt;Filter&gt; &amp;&amp; kf::sets&lt;decl
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00091">91</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   96</span>{</div>
@@ -895,14 +896,14 @@ requires (kf::has_prediction_argument&lt;Filter, Position&gt;)</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The prediction argument corresponding to the Nth position of the parameter pack of the tuple <span class="tt">PredictionTypes</span> class template type.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant time and space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00260">260</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  260</span>                              {</div>
 <div class="line"><span class="lineno">  261</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">std::get&lt;Position&gt;</a>(<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.prediction_arguments);</div>
 <div class="line"><span class="lineno">  262</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00553">filter</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00592">filter</a>.</p>
 
 </div>
 </div>
@@ -940,6 +941,7 @@ requires requires(Filter &amp;implementation) { implementation.predict(arguments
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Complexity</dt><dd>Cubic in <span class="tt">n</span>, of the propagation <span class="tt">F.P.Fᵀ</span> of the estimate uncertainty, quadratic in <span class="tt">n</span> without a state transition matrix, plus the product <span class="tt">G.U</span> of the input, linear in <span class="tt">n</span> times <span class="tt"><a class="el" href="#ac34568e6e97f8aff39b46f61609cb083" title="Read, write the estimated covariance matrix P.">p</a></span>. Conditioning adds the symmetrization, quadratic in <span class="tt">n</span>, and the floors, linear in <span class="tt">n</span>. Space quadratic in <span class="tt">n</span>, of the intermediate products.</dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000007">Todo</a></b></dt><dd><p class="startdd">Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
 <p class="enddd">Can the parameter pack of <span class="tt">PredictionTypes</span> be explicit in the method declaration for user clarity? </p>
 </dd></dl>
@@ -1005,7 +1007,7 @@ PredictionTypes &amp;...)</span>, of the type configured at construction.</td></
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00104">104</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  112</span>{</div>
@@ -1080,7 +1082,7 @@ const UpdateTypes &amp;...)</span>, of the type configured at construction.</td>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00125">125</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  133</span>{</div>
@@ -1152,7 +1154,7 @@ requires (kf::has_innovation_uncertainty&lt;Filter&gt; &amp;&amp; kf::sets&lt;de
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00234">234</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  239</span>{</div>
@@ -1219,7 +1221,7 @@ requires ( kf::has_input&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), ty
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00078">78</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   83</span>{</div>
@@ -1285,14 +1287,14 @@ requires (kf::has_update_argument&lt;Filter, Position&gt;)</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The update argument corresponding to the Nth position of the parameter pack of the tuple <span class="tt">UpdateTypes</span> class template type.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant time and space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00278">278</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  278</span>                             {</div>
 <div class="line"><span class="lineno">  279</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">std::get&lt;Position&gt;</a>(<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.update_arguments);</div>
 <div class="line"><span class="lineno">  280</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00553">filter</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00592">filter</a>.</p>
 
 </div>
 </div>
@@ -1330,6 +1332,7 @@ requires requires(Filter &amp;implementation) { implementation.update(arguments.
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Complexity</dt><dd>The innovation uncertainty <span class="tt">S = H.P.Hᵀ + R</span>, and the gain <span class="tt">K = P.Hᵀ.S⁻¹</span> solved from it, cost <span class="tt">O(n²m + nm² + m³)</span>. The update of the estimate uncertainty costs <span class="tt">O(n³)</span> in the Joseph and simple forms, <span class="tt">O(n²)</span> for a scalar output, <span class="tt">O(n²m + nm²)</span> in the symmetric form, and <span class="tt">O(n³ + m³ + n²m + nm²)</span> in the information form. Conditioning adds the symmetrization, quadratic in <span class="tt">n</span>, and the floors, linear in <span class="tt">n</span>. Space <span class="tt">O(n² + m² + nm)</span>, of the intermediate products.</dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000008">Todo</a></b></dt><dd><p class="startdd">Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
 <p class="enddd">Can the parameter pack of <span class="tt">UpdateTypes</span> be explicit in the method declaration for user clarity? </p>
 </dd></dl>
@@ -1392,7 +1395,7 @@ requires ( kf::has_state&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), ty
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000001">Todo</a></b></dt><dd>A conditional no_discard would be nice here. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00051">51</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
@@ -1452,7 +1455,7 @@ requires (kf::has_innovation&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self)
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00221">221</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  226</span>{</div>
@@ -1519,7 +1522,7 @@ requires ( kf::has_output&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), t
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Constant. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Constant to read, linear in the count of elements of the characteristic to write. Constant space. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00065">65</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   70</span>{</div>
@@ -1573,7 +1576,7 @@ template&lt;typename Filter&gt; </div>
 <p>Encapsulates the implementation details of the filter. </p>
 <p>Optionally exposes a variety of members and methods according to the selected implementation. </p>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.xhtml#l00553">553</a> of file <a class="el" href="kalman_8hpp_source.xhtml">kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.xhtml#l00592">592</a> of file <a class="el" href="kalman_8hpp_source.xhtml">kalman.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00047">kalman()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00260">predict()</a>, and <a class="el" href="kalman_8tpp_source.xhtml#l00278">update()</a>.</p>
 
