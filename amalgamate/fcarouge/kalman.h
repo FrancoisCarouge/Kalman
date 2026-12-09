@@ -35,6 +35,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_HPP
 
 //! @file
+//!
 //! @brief The Kalman filter class and library top-level header.
 //!
 //! @details Provides the library public definitions of filters, algorithms,
@@ -5074,6 +5075,7 @@ using deduce_filter = filter_deduction<Arguments...>::type;
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_FORMAT_HPP
 
 //! @file
+//!
 //! @brief Formatting support for the Kalman filter.
 //!
 //! @note The standard `<format>` library is not part of the freestanding
@@ -5085,6 +5087,7 @@ using deduce_filter = filter_deduction<Arguments...>::type;
 #define FCAROUGE_KALMAN_FORWARD_HPP
 
 //! @file
+//!
 //! @brief Authoritative forward declaration header.
 //!
 //! @details Use this authoritative header to forward declare the types of this
@@ -5606,6 +5609,12 @@ namespace kf = kalman_filter::internal;
 //! whose constructors accept arguments they cannot use is outside this
 //! guarantee: its errors are reported when the call is compiled.
 //!
+//! The complexities are of a state of `n` elements, an output of `m`, and an
+//! input of `p`, for a linear algebra backend storing every element and
+//! evaluating eagerly. Each `@complexity` states the time, then the space
+//! beyond the filter, and excludes the cost of the declared functions, such as
+//! the transition and observation functions and their Jacobians.
+//!
 //! @tparam Filter Exposition only. The deduced internal filter template
 //! parameter. Class template argument deduction (CTAD) figures out the filter
 //! type based on the declared configuration. See deduction guide. The internal
@@ -5655,7 +5664,8 @@ public:
   //!
   //! @see Deduction guide for details.
   //!
-  //! @complexity Constant.
+  //! @complexity Linear in the count of elements of the characteristics.
+  //! Constant space.
   template <typename... Arguments>
     requires requires(Arguments... declarations) {
       { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
@@ -5671,7 +5681,8 @@ public:
   //! @param other Another filter to be used as source to initialize the
   //! elements of the filter with.
   //!
-  //! @complexity Constant.
+  //! @complexity Linear in the count of elements of the characteristics.
+  //! Constant space.
   constexpr kalman(const kalman &other) = default;
 
   //! @brief Move constructs a filter.
@@ -5683,7 +5694,8 @@ public:
   //! @param other Another filter to be used as source to initialize the
   //! elements of the filter with.
   //!
-  //! @complexity Constant.
+  //! @complexity Linear in the count of elements of the characteristics,
+  //! constant for a backend moving its storage by pointer. Constant space.
   constexpr kalman(kalman &&other) noexcept = default;
 
   //! @brief Copy assignment operator.
@@ -5698,7 +5710,8 @@ public:
   //! @return The reference value of this implicit object filter parameter,
   //! i.e. `*this`.
   //!
-  //! @complexity Constant.
+  //! @complexity Linear in the count of elements of the characteristics.
+  //! Constant space.
   constexpr auto operator=(const kalman &other) -> kalman & = default;
 
   //! @brief Move assignment operator.
@@ -5714,12 +5727,14 @@ public:
   //! @return The reference value of this implicit object filter parameter,
   //! i.e. `*this`.
   //!
-  //! @complexity Constant.
+  //! @complexity Linear in the count of elements of the characteristics,
+  //! constant for a backend moving its storage by pointer. Constant space.
   constexpr auto operator=(kalman &&other) noexcept -> kalman & = default;
 
   //! @brief Destructs the Kalman filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant, or linear in the count of elements of the
+  //! characteristics for an element type with a destructor. Constant space.
   constexpr ~kalman() = default;
   //! @}
 
@@ -5736,7 +5751,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) x(this auto &&self, const auto &...values)
     requires(
         kf::has_state<Filter> &&
@@ -5752,7 +5768,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) z(this auto &&self, const auto &...values)
     requires(
         kf::has_output<Filter> &&
@@ -5768,7 +5785,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) u(this auto &&self, const auto &...values)
     requires(
         kf::has_input<Filter> &&
@@ -5784,7 +5802,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) p(this auto &&self, const auto &...values)
     requires(kf::has_estimate_uncertainty<Filter> &&
              kf::sets<decltype(self), typename Filter::estimate_uncertainty,
@@ -5802,7 +5821,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) q(this auto &&self, const auto &...values)
     requires(
         kf::has_process_uncertainty<Filter> &&
@@ -5824,7 +5844,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) r(this auto &&self, const auto &...values)
     requires(
         kf::has_output_uncertainty<Filter> &&
@@ -5852,7 +5873,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) f(this auto &&self, const auto &...values)
     requires(kf::has_state_transition<Filter> &&
              (sizeof...(values) == 0 ||
@@ -5878,7 +5900,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) h(this auto &&self, const auto &...values)
     requires(
         kf::has_output_model<Filter> &&
@@ -5901,7 +5924,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) g(this auto &&self, const auto &...values)
     requires(
         kf::has_input_control<Filter> &&
@@ -5921,7 +5945,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) k(this auto &&self, const auto &...values)
     requires(
         kf::has_gain<Filter> &&
@@ -5937,7 +5962,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) y(this auto &&self, const auto &...values)
     requires(kf::has_innovation<Filter> &&
              kf::sets<decltype(self), typename Filter::innovation,
@@ -5953,7 +5979,8 @@ public:
   //! valid for the lifetime of the filter and reflecting its later changes, or
   //! the moved characteristic for an rvalue filter.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant to read, linear in the count of elements of the
+  //! characteristic to write. Constant space.
   constexpr decltype(auto) s(this auto &&self, const auto &...values)
     requires(kf::has_innovation_uncertainty<Filter> &&
              kf::sets<decltype(self), typename Filter::innovation_uncertainty,
@@ -5984,6 +6011,12 @@ public:
   //! the `Input` template type. The prediction types are explicitly defined
   //! with the class definition.
   //!
+  //! @complexity Cubic in `n`, of the propagation `F.P.Fᵀ` of the estimate
+  //! uncertainty, quadratic in `n` without a state transition matrix, plus the
+  //! product `G.U` of the input, linear in `n` times `p`. Conditioning adds the
+  //! symmetrization, quadratic in `n`, and the floors, linear in `n`. Space
+  //! quadratic in `n`, of the intermediate products.
+  //!
   //! @todo Consider if returning the state column vector X would be preferable?
   //! Or fluent interface? Would be compatible with an ES-EKF implementation?
   //! @todo Can the parameter pack of `PredictionTypes` be explicit in the
@@ -6004,7 +6037,7 @@ public:
   //! @return The prediction argument corresponding to the Nth position of the
   //! parameter pack of the tuple `PredictionTypes` class template type.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant time and space.
   template <std::size_t Position>
     requires(kf::has_prediction_argument<Filter, Position>)
   constexpr auto predict() const;
@@ -6022,6 +6055,14 @@ public:
   //! update matrices. The observation parameter pack types convertible to
   //! the `Output` template type. The update types are explicitly
   //! defined with the class definition.
+  //!
+  //! @complexity The innovation uncertainty `S = H.P.Hᵀ + R`, and the gain
+  //! `K = P.Hᵀ.S⁻¹` solved from it, cost `O(n²m + nm² + m³)`. The update of
+  //! the estimate uncertainty costs `O(n³)` in the Joseph and simple forms,
+  //! `O(n²)` for a scalar output, `O(n²m + nm²)` in the symmetric form, and
+  //! `O(n³ + m³ + n²m + nm²)` in the information form. Conditioning adds the
+  //! symmetrization, quadratic in `n`, and the floors, linear in `n`. Space
+  //! `O(n² + m² + nm)`, of the intermediate products.
   //!
   //! @todo Consider if returning the state column vector X would be preferable?
   //! Or fluent interface? Would be compatible with an ES-EKF implementation?
@@ -6043,7 +6084,7 @@ public:
   //! @return The update argument corresponding to the Nth position of the
   //! parameter pack of the tuple `UpdateTypes` class template type.
   //!
-  //! @complexity Constant.
+  //! @complexity Constant time and space.
   template <std::size_t Position>
     requires(kf::has_update_argument<Filter, Position>)
   constexpr auto update() const;
@@ -6118,6 +6159,9 @@ using kf::input_control;
 //! quadratic rather than a cubic cost in the state dimension for a scalar
 //! output. The default update form: declaring it explicitly is the default
 //! filter, of the same type. Incompatible with another update form.
+//!
+//! @complexity `O(n³)` per update, `O(n²)` for a scalar output. Space
+//! quadratic in `n`.
 using kf::joseph_form;
 
 //! @brief Simple update form policy for filter declaration support.
@@ -6126,6 +6170,9 @@ using kf::joseph_form;
 //! form. Valid for the optimal gain only, which the filter computes. Rounding
 //! loses the symmetry of the estimate uncertainty and may lose its positive
 //! semi-definiteness. Incompatible with another update form.
+//!
+//! @complexity `O(n³)` per update, `O(n²)` for a scalar output. Space
+//! quadratic in `n`.
 using kf::simple_form;
 
 //! @brief Symmetric update form policy for filter declaration support.
@@ -6135,6 +6182,8 @@ using kf::simple_form;
 //! optimal gain only, which the filter computes. Subtracting nearly equal
 //! matrices of a precise output may lose the positive semi-definiteness of the
 //! estimate uncertainty. Incompatible with another update form.
+//!
+//! @complexity `O(n²m + nm²)` per update. Space `O(n² + nm)`.
 using kf::symmetric_form;
 
 //! @brief Information update form policy for filter declaration support.
@@ -6144,6 +6193,8 @@ using kf::symmetric_form;
 //! output-sized matrices: cheaper only for outputs much larger than the state.
 //! Requires invertible estimate and output uncertainties: the default null
 //! output uncertainty is not. Incompatible with another update form.
+//!
+//! @complexity `O(n³ + m³ + n²m + nm²)` per update. Space `O(n² + m² + nm)`.
 using kf::information_form;
 
 //! @brief Symmetrization conditioning policy for filter declaration support.
@@ -6153,6 +6204,9 @@ using kf::information_form;
 //! rounding, not its positive semi-definiteness. A scalar estimate uncertainty
 //! is symmetric: the policy does nothing. Compatible with every update form and
 //! with the floors: its diagonal is unchanged, so their order does not matter.
+//!
+//! @complexity Quadratic in `n` per update and prediction. Space quadratic in
+//! `n`.
 using kf::symmetrize;
 
 //! @brief Floors conditioning policy for filter declaration support.
@@ -6167,6 +6221,9 @@ using kf::symmetrize;
 //! a modelling decision rather than a numerical repair. A variance raised alone
 //! keeps its correlations, which may lose the positive semi-definiteness of the
 //! estimate uncertainty.
+//!
+//! @complexity Linear in `n` per update and prediction, of the floors. Constant
+//! space.
 using kf::floors;
 
 //! @brief Compile-time constant of a value for filter declaration support.
@@ -6215,6 +6272,9 @@ kalman(Arguments... arguments) -> kalman<kf::deduce_filter<Arguments...>>;
 //! @note The decorator takes ownership of the decorated filter: decorate the
 //! filter declaration, or an explicitly moved filter. An lvalue filter operand,
 //! `const` or not, is rejected.
+//!
+//! @complexity Linear in the count of elements of the characteristics per
+//! printed activity, plus the output. Constant space beyond the output.
 inline constexpr printer print;
 
 //! @}
