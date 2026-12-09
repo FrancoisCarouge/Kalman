@@ -1,5 +1,31 @@
 # Benchmarks
 
+## Dimensions
+
+The [dimension benchmarks](https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark/dimension) measure the prediction and update times of the general filter, per backend, over a grid of state, input, and output dimensions, with [nanobench](https://github.com/martinus/nanobench): the prediction of a state of each dimension with an input of each dimension and one output, and the update of a state of each dimension with an output of each dimension and no input. Their surfaces show how a filter scales with its dimensions and, compared to the committed measurements, regressions.
+
+![Eigen Predict Dimensions](https://raw.githubusercontent.com/FrancoisCarouge/Kalman/master/benchmark/dimension/eigen_predict.svg)
+
+![Eigen Update Dimensions](https://raw.githubusercontent.com/FrancoisCarouge/Kalman/master/benchmark/dimension/eigen_update.svg)
+
+| Column | Measure |
+| --- | --- |
+| `state`, `input` or `output` | The dimensions of the filter. |
+| `time (ns)` | Median time per call. |
+| `error (%)` | Median absolute percentage error of the time. |
+| `instructions` | Median instructions per call, where the hardware performance counters are available, `-` otherwise. |
+
+One driver per state dimension sweeps the input and output dimensions. Measure, with a limited parallelism, each of the larger drivers taking about 4 GB of memory to compile:
+
+```shell
+git clone --depth 1 "https://github.com/FrancoisCarouge/Kalman"
+cmake -S "Kalman" -B "build" -DCMAKE_BUILD_TYPE="Release" -DBUILD_BENCHMARKING=ON
+cmake --build "build" --parallel 4
+ctest --test-dir "build" --tests-regex "_dimension_.*_bench$" --output-on-failure
+```
+
+The tests run serially, and write each backend's `dimension/<backend>_<method>.csv` measurements and, with [gnuplot](http://www.gnuplot.info), their `dimension/<backend>_<method>.svg` surfaces. Without `BUILD_BENCHMARKING`, only the dimensions one and two are measured, into the build tree.
+
 ## Embedded Footprint
 
 The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtml) measures the flash, RAM, and worst-case stack sizes of one filter step, one prediction and one update, for the [filter configurations](https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark/footprint), per update form policy and optimization level, on a bare-metal Arm Cortex-M4 target.
