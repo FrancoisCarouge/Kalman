@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_EIGEN_HPP
 
 //! @file
+//!
 //! @brief Kalman filter adaptation of the Eigen3 linear algebra facade.
 //!
 //! @details Specializes the filter's linear algebra customization points for

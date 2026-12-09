@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_TYPED_LINEAR_ALGEBRA_HPP
 
 //! @file
+//!
 //! @brief Kalman filter adaptation of the typed linear algebra.
 //!
 //! @details Specializes the filter's linear algebra customization points for

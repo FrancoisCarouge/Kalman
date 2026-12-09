@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_MP_UNITS_HPP
 
 //! @file
+//!
 //! @brief Kalman filter adaptation of the mp-units quantities and units.
 //!
 //! @details Supporting quantities, values, and functions. The units, quantity

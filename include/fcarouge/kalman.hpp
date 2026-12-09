@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_HPP
 
 //! @file
+//!
 //! @brief The Kalman filter class and library top-level header.
 //!
 //! @details Provides the library public definitions of filters, algorithms,

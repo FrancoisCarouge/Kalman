@@ -47,6 +47,7 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::sample {
 namespace {
 //! @name The North, East, and Down Frame
+//!
 //! @brief The vector quantities of the local frame. Each axis is a quantity
 //! kind of its own: a north component is never added to, nor substituted for,
 //! an east component.
@@ -82,6 +83,7 @@ constexpr struct ned_acceleration
 //! @}
 
 //! @name The Body Frame
+//!
 //! @brief The vector quantities of the camera's forward, right, and down
 //! axes, about which it rolls, pitches, and yaws.
 //! @{
@@ -107,6 +109,7 @@ constexpr struct body_velocity
 //! @}
 
 //! @name The Variances
+//!
 //! @brief The squared quantities of the diagonal elements of a covariance.
 //! @{
 constexpr auto north_angle_variance{north_angle * north_angle};

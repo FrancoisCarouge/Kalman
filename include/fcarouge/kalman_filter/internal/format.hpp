@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_FORMAT_HPP
 
 //! @file
+//!
 //! @brief Formatting support for the Kalman filter.
 //!
 //! @note The standard `<format>` library is not part of the freestanding

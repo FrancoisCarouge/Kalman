@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_MP_UNITS_HPP
 
 //! @file
+//!
 //! @brief Quantities and units facade for mp-units third party implementation.
 //!
 //! @details Supporting quantities, values, and functions.

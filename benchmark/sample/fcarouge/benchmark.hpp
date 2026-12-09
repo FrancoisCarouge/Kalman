@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Benchmark of a sample's filter.
 //!
 //! @details Included ahead of the unchanged sample, its `kalman` shadows the

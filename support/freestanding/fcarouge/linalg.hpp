@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_LINALG_HPP
 
 //! @file
+//!
 //! @brief Scalar type linear algebra with a freestanding implementation.
 //!
 //! @details A fixed-size, row-major matrix storage over a standard array,

@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_LINALG_HPP
 
 //! @file
+//!
 //! @brief Scalar type linear algebra with Eigen implementation.
 
 #include "fcarouge/eigen.hpp"
