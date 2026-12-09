@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_REALTIME_HPP
 
 //! @file
+//!
 //! @brief Opt-out of the real-time verification.
 
 namespace fcarouge {

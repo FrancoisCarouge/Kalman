@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Verifies the single-header amalgamation is a functional drop-in
 //! replacement for the multi-file headers.
 

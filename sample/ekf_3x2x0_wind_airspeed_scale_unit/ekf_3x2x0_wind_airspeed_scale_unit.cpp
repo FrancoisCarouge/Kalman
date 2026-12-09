@@ -53,6 +53,7 @@ constexpr struct ned_velocity
 } ned_velocity;
 
 //! @name The Axes of the North, East, and Down Frame
+//!
 //! @brief Each axis is a quantity kind of its own: a north velocity is never
 //! added to, nor substituted for, an east velocity.
 //! @{
@@ -68,6 +69,7 @@ constexpr struct down_velocity
 //! @}
 
 //! @name The Axes of the Body Frame
+//!
 //! @brief The air velocity ahead of the aircraft's nose and to its right.
 //! @{
 constexpr struct forward_velocity
@@ -79,6 +81,7 @@ constexpr struct right_velocity
 //! @}
 
 //! @name The Air Data
+//!
 //! @brief The true airspeed is the magnitude of the air velocity, the
 //! indicated airspeed its reading by the airspeed sensor. Their ratio is the
 //! scale factor of the sensor. The sideslip is the ratio of the right air
@@ -104,6 +107,7 @@ constexpr struct sideslip
 //! @}
 
 //! @name The Variances
+//!
 //! @brief The squared quantities of the diagonal elements of a covariance.
 //! @{
 constexpr auto north_velocity_variance{north_velocity * north_velocity};

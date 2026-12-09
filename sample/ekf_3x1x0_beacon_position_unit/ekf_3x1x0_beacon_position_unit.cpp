@@ -48,6 +48,7 @@ constexpr struct ned_displacement
 } ned_displacement;
 
 //! @name The Axes of the North, East, and Down Frame
+//!
 //! @brief Each axis is a quantity kind of its own: a north displacement is
 //! never added to, nor substituted for, an east displacement.
 //! @{
@@ -63,6 +64,7 @@ constexpr struct down
 //! @}
 
 //! @name The Variances
+//!
 //! @brief The squared quantities of the diagonal elements of a covariance.
 //! @{
 constexpr auto north_variance{north * north};

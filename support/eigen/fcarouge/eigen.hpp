@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_EIGEN_HPP
 
 //! @file
+//!
 //! @brief Linear algebra facade for Eigen3 third party implementation.
 //!
 //! @details Supporting matrix and vectors.

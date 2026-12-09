@@ -46,6 +46,7 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::sample {
 namespace {
 //! @name The Axes of the Sensor Frame
+//!
 //! @brief Each axis is a quantity kind of its own: an x position is never added
 //! to, nor substituted for, a y position. A velocity is the position of its
 //! axis by a duration, so that a velocity over a time step is a position of the
@@ -66,6 +67,7 @@ constexpr struct y_velocity
 //! @}
 
 //! @name The Polar Coordinates of the Target
+//!
 //! @brief The bearing, the angle from the x axis toward the y axis, and the
 //! range, the distance from the sensor.
 //! @{
@@ -79,6 +81,7 @@ constexpr struct range
 //! @}
 
 //! @name The Variances
+//!
 //! @brief The squared quantities of the diagonal elements of a covariance.
 //! @{
 constexpr auto x_position_variance{x_position * x_position};

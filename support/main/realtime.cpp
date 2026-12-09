@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief Real-time verification of the tests, samples, and benchmarks.
 //!
 //! @details Built with the real-time sanitizer (`-fsanitize=realtime`), every

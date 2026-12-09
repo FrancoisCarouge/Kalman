@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FORWARD_HPP
 
 //! @file
+//!
 //! @brief Authoritative forward declaration header.
 //!
 //! @details Use this authoritative header to forward declare the types of this
