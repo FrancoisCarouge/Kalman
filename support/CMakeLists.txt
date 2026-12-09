@@ -40,6 +40,8 @@ if(NOT BUILD_TESTING)
   return()
 endif()
 
+add_subdirectory("armadillo")
+add_subdirectory("armadilloxed")
 add_subdirectory("eigen")
 add_subdirectory("eigexed")
 add_subdirectory("freestanding")

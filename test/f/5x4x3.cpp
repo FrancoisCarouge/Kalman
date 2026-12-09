@@ -50,17 +50,11 @@ template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
 
   assert(filter.f() == i5x5);
 
-  {
-    const matrix<5, 5> f{z5x5};
-    filter.f(f);
-    assert(filter.f() == z5x5);
-  }
+  filter.f(z5x5);
+  assert(filter.f() == z5x5);
 
-  {
-    const matrix<5, 5> f{i5x5};
-    filter.f(f);
-    assert(filter.f() == i5x5);
-  }
+  filter.f(i5x5);
+  assert(filter.f() == i5x5);
 
   return 0;
 }()};
