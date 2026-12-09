@@ -269,8 +269,8 @@ The characteristics are optionally present according to the filter configuration
 
 | Modifier | Definition |
 | --- | --- |
-| `predict` | Produces estimates of the state variables and uncertainties. |
-| `update` | Updates the estimates with the outcome of a measurement. |
+| `predict` | Produces estimates of the state variables and uncertainties. Cubic in the state size, of the propagation of the estimate uncertainty. |
+| `update` | Updates the estimates with the outcome of a measurement. Cubic in the state and output sizes, depending on the update form policy. |
 
 The prediction and the update take the arguments of their declared types followed by values that direct-list-initialize the input and the output, respectively.
 
