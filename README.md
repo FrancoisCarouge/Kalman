@@ -375,9 +375,9 @@ Custom specializations and implementations can outperform this library. Custom o
 
 The prediction and update times and instructions of each sample are measured by the [benchmarks](https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/README.md).
 
-The prediction and update times over the state, input, and output dimensions are measured by the [dimension benchmarks](https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/README.md#dimensions).
+The prediction and update times of forms of filter, per backend, over the state, output, and input dimensions are measured by the [dimension benchmarks](https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/README.md#dimensions).
 
-![Eigen Update Dimensions](https://raw.githubusercontent.com/FrancoisCarouge/Kalman/master/benchmark/dimension/eigen_update.svg)
+![Eigen Linear Filter Dimensions](https://raw.githubusercontent.com/FrancoisCarouge/Kalman/master/benchmark/dimension/eigen_kf.svg)
 
 The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtml) reports the flash, RAM, and worst-case stack sizes of filter configurations on a bare-metal Arm Cortex-M4 target.
 
