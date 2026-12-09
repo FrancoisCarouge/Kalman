@@ -31,24 +31,33 @@
 # For more information, please refer to <https://unlicense.org>
 
 
-# The time surface of a filter method over the state and swept dimensions,
-# given the `data`, `output`, `method`, `backend`, `axis`, and `platform`.
+# The time surfaces of the prediction and update of a form of filter over the
+# state and swept dimensions, given the `data`, `output`, `form`, `backend`,
+# `axis`, and `platform`.
 
-set terminal svg enhanced background rgb "white" size 800,600
+set terminal svg enhanced background rgb "white" size 1200,520
 set datafile separator ","
 set output output
-set title sprintf("{/:Bold Benchmark %s %s Dimensions}\n%s", backend, method, platform)
 set grid
 set grid ztics
 set xlabel "State (count)"
 set ylabel sprintf("%s (count)", axis)
 set zlabel "Time (ns)" rotate by 90
 set ticslevel 0
-set xtics 1
-set ytics 1
+set xtics 2
+set ytics 2
 set view 60,330,1,1
 set pm3d
 set hidden3d
 set key noautotitle
+unset colorbox
 
+set multiplot layout 1,2 title sprintf("{/:Bold Benchmark %s %s Dimensions}\n%s", backend, form, platform)
+
+set title "Predict"
 splot data using 1:2:3 with lines
+
+set title "Update"
+splot data using 1:2:6 with lines
+
+unset multiplot

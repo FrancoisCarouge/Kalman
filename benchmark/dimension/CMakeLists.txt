@@ -33,15 +33,21 @@ if(NOT BUILD_TESTING OR CMAKE_CROSSCOMPILING)
   return()
 endif()
 
-# The swept dimensions of the state, input, and output, and the directory of the
-# measurements and plots.
+# The swept dimensions of the state, and of the output and input, and the
+# directory of the measurements and plots.
+set(STATES 2)
 set(SIZES 1 2)
 set(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 if(BUILD_BENCHMARKING)
-  set(SIZES 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16)
+  set(STATES 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16)
+  set(SIZES ${STATES})
   set(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
 list(JOIN SIZES "," LIST)
+
+# The forms of filter, in the order of the driver's `forms`.
+set(FORMS "kf" "ekf" "kf_arguments" "kf_callables")
+list(JOIN FORMS "," FORM_LIST)
 
 # The standard library ignored by the integer sanitizer, when enabled.
 set(IGNORELIST "")
@@ -54,26 +60,35 @@ endif()
 
 find_program(GNUPLOT gnuplot)
 
-foreach(BACKEND IN ITEMS "eigen")
+foreach(BACKEND IN ITEMS "armadilloxed" "eigen" "eigexed" "mp_units_eigen")
   set(DRIVERS "")
-  foreach(STATE IN LISTS SIZES)
-    set(DRIVER kalman_dimension_${BACKEND}_${STATE}_bench_driver)
-    add_executable(${DRIVER} "dimension.cpp")
-    target_compile_definitions(
-      ${DRIVER}
-      PRIVATE "KALMAN_STATE_SIZE=${STATE}" "KALMAN_SIZES=${LIST}")
-    target_compile_options(${DRIVER} PRIVATE ${IGNORELIST})
-    target_link_libraries(
-      ${DRIVER}
-      PRIVATE
-        kalman kalman_main kalman_options kalman_linalg_${BACKEND}
-        nanobench::nanobench)
-    if(IPO_SUPPORTED)
-      set_target_properties(
+  set(INDEX 0)
+  foreach(FORM IN LISTS FORMS)
+    foreach(STATE IN LISTS STATES)
+      set(DRIVER kalman_dimension_${BACKEND}_${FORM}_${STATE}_bench_driver)
+      add_executable(${DRIVER} "dimension.cpp")
+      target_compile_definitions(
         ${DRIVER}
-        PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
-    endif()
-    list(APPEND DRIVERS "$<TARGET_FILE:${DRIVER}>")
+        PRIVATE
+          "KALMAN_FORM=${INDEX}" "KALMAN_STATE_SIZE=${STATE}"
+          "KALMAN_SIZES=${LIST}")
+      if(BACKEND MATCHES "^mp_units")
+        target_compile_definitions(${DRIVER} PRIVATE "KALMAN_QUANTITY")
+      endif()
+      target_compile_options(${DRIVER} PRIVATE ${IGNORELIST})
+      target_link_libraries(
+        ${DRIVER}
+        PRIVATE
+          kalman kalman_main kalman_options kalman_linalg_${BACKEND}
+          nanobench::nanobench)
+      if(IPO_SUPPORTED)
+        set_target_properties(
+          ${DRIVER}
+          PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
+      endif()
+      list(APPEND DRIVERS "$<TARGET_FILE:${DRIVER}>")
+    endforeach()
+    math(EXPR INDEX "${INDEX} + 1")
   endforeach()
   list(JOIN DRIVERS "," DRIVERS)
 
@@ -83,6 +98,7 @@ foreach(BACKEND IN ITEMS "eigen")
       ${CMAKE_COMMAND}
       "-DDRIVERS=${DRIVERS}"
       "-DBACKEND=${BACKEND}"
+      "-DFORMS=${FORM_LIST}"
       "-DDATA=${DIRECTORY}/${BACKEND}"
       "-DGNUPLOT=${GNUPLOT}"
       "-DPLOT=${CMAKE_CURRENT_SOURCE_DIR}/dimension.plt"

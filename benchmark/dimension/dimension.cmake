@@ -29,8 +29,8 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
-# Measure the filter prediction and update of one backend over the swept
-# dimensions, write the measurements, and plot their time surfaces.
+# Measure the prediction and update of each form of filter of one backend over
+# the swept dimensions, write the measurements, and plot their time surfaces.
 
 cmake_host_system_information(RESULT PROCESSOR QUERY PROCESSOR_DESCRIPTION)
 string(STRIP "${PROCESSOR}" PROCESSOR)
@@ -40,13 +40,18 @@ if(CONFIG)
 endif()
 string(APPEND PLATFORM " on ${PROCESSOR}")
 
-# A block per state dimension, the grid gnuplot draws as a surface.
-foreach(METHOD IN ITEMS predict update)
-  set(${METHOD}_DATA "# ${PLATFORM}\n")
+string(REPLACE "," ";" FORMS "${FORMS}")
+foreach(FORM IN LISTS FORMS)
+  set(${FORM}_DATA
+      "# ${PLATFORM}\n"
+      "# state,size,predict time (ns),predict error (%),predict instructions,"
+      "update time (ns),update error (%),update instructions\n")
+  string(JOIN "" ${FORM}_DATA ${${FORM}_DATA})
 endforeach()
-string(APPEND predict_DATA "# state,input,time (ns),error (%),instructions\n")
-string(APPEND update_DATA "# state,output,time (ns),error (%),instructions\n")
 
+# A block per state dimension, the grid gnuplot draws as a surface, a row per
+# swept dimension, its prediction measured ahead of its update.
+set(NUMBER "([0-9.]+) ([0-9.]+) ([0-9]+|-)")
 string(REPLACE "," ";" DRIVERS "${DRIVERS}")
 foreach(DRIVER IN LISTS DRIVERS)
   execute_process(
@@ -54,33 +59,37 @@ foreach(DRIVER IN LISTS DRIVERS)
     OUTPUT_VARIABLE OUTPUT
     COMMAND_ERROR_IS_FATAL ANY)
   string(REPLACE "\n" ";" LINES "${OUTPUT}")
-  foreach(METHOD IN ITEMS predict update)
-    string(APPEND ${METHOD}_DATA "\n")
-  endforeach()
+  set(BLOCK TRUE)
   foreach(LINE IN LISTS LINES)
-    if(LINE MATCHES
-       "^(predict|update) ([0-9]+) ([0-9]+) ([0-9.]+) ([0-9.]+) ([0-9]+|-)$")
+    if(LINE MATCHES "^predict ([a-z_]+) ([0-9]+) ([0-9]+) ${NUMBER}$")
+      set(PREDICTION
+          "${CMAKE_MATCH_3},${CMAKE_MATCH_4},${CMAKE_MATCH_5},${CMAKE_MATCH_6}")
+    elseif(LINE MATCHES "^update ([a-z_]+) ([0-9]+) ([0-9]+) ${NUMBER}$")
+      if(BLOCK)
+        string(APPEND ${CMAKE_MATCH_1}_DATA "\n")
+        set(BLOCK FALSE)
+      endif()
       string(
         APPEND ${CMAKE_MATCH_1}_DATA
-        "${CMAKE_MATCH_2},${CMAKE_MATCH_3},${CMAKE_MATCH_4},${CMAKE_MATCH_5},${CMAKE_MATCH_6}\n"
+        "${CMAKE_MATCH_2},${PREDICTION},${CMAKE_MATCH_4},${CMAKE_MATCH_5},${CMAKE_MATCH_6}\n"
       )
     endif()
   endforeach()
 endforeach()
 
-foreach(METHOD IN ITEMS predict update)
-  file(WRITE "${DATA}_${METHOD}.csv" "${${METHOD}_DATA}")
-endforeach()
+foreach(FORM IN LISTS FORMS)
+  file(WRITE "${DATA}_${FORM}.csv" "${${FORM}_DATA}")
 
-if(GNUPLOT)
-  set(METHODS "predict" "update")
-  set(AXES "Input" "Output")
-  foreach(METHOD AXIS IN ZIP_LISTS METHODS AXES)
+  if(GNUPLOT)
+    set(AXIS "Output and input")
+    if(FORM STREQUAL "ekf")
+      set(AXIS "Output")
+    endif()
     execute_process(
       COMMAND
         "${GNUPLOT}" -e
-        "data='${DATA}_${METHOD}.csv'; output='${DATA}_${METHOD}.svg'; method='${METHOD}'; backend='${BACKEND}'; axis='${AXIS}'; platform='${PLATFORM}'"
+        "data='${DATA}_${FORM}.csv'; output='${DATA}_${FORM}.svg'; form='${FORM}'; backend='${BACKEND}'; axis='${AXIS}'; platform='${PLATFORM}'"
         "${PLOT}"
       COMMAND_ERROR_IS_FATAL ANY)
-  endforeach()
-endif()
+  endif()
+endforeach()
