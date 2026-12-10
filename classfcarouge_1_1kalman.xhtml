@@ -209,7 +209,7 @@ class fcarouge::kalman&lt; Filter &gt;</div><p>A generic Kalman filter. </p>
   </table>
   </dd>
 </dl>
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000003">Todo</a></b></dt><dd><p class="startdd">Make this class usable in constant expressions. </p>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000002">Todo</a></b></dt><dd><p class="startdd">Make this class usable in constant expressions. </p>
 <p class="interdd">Is this filter restricted to Newton's equations of motion? That is only a discretized continuous-time kinematic filter? How about non-Newtonian systems? </p>
 <p class="interdd">Would we want to support smoothers? </p>
 <p class="interdd">Prepare support for larger dataset recording for graphing, metrics of large test data to facilitate tuning. </p>
@@ -1333,7 +1333,7 @@ requires requires(Filter &amp;implementation) { implementation.update(arguments.
   </dd>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>The innovation uncertainty <span class="tt">S = H.P.Hᵀ + R</span>, and the gain <span class="tt">K = P.Hᵀ.S⁻¹</span> solved from it, cost <span class="tt">O(n²m + nm² + m³)</span>. The update of the estimate uncertainty costs <span class="tt">O(n³)</span> in the Joseph and simple forms, <span class="tt">O(n²)</span> for a scalar output, <span class="tt">O(n²m + nm²)</span> in the symmetric form, and <span class="tt">O(n³ + m³ + n²m + nm²)</span> in the information form. Conditioning adds the symmetrization, quadratic in <span class="tt">n</span>, <span class="tt">O(n²)</span>, and the floors, linear in <span class="tt">n</span>, <span class="tt">O(n)</span>. Space <span class="tt">O(n² + m² + nm)</span>, of the intermediate products.</dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000009">Todo</a></b></dt><dd><p class="startdd">Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000008">Todo</a></b></dt><dd><p class="startdd">Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
 <p class="enddd">Can the parameter pack of <span class="tt">UpdateTypes</span> be explicit in the method declaration for user clarity? </p>
 </dd></dl>
 
