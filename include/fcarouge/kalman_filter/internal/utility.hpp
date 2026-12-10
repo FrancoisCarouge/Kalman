@@ -492,6 +492,9 @@ template <typename Type, std::size_t Size> struct tupler {
 };
 
 //! @brief An alias for making a tuple of the same type.
+//!
+//! @details Not `std::tuple_cat` of a `std::array`: libstdc++ nests one
+//! template instantiation per element, exceeding the depth limit near 900.
 template <typename Type, std::size_t Size>
 using tuple_n_type = typename tupler<Type, Size>::type;
 
