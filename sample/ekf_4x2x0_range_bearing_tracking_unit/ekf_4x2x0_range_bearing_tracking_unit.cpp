@@ -53,10 +53,12 @@ namespace {
 //! same axis.
 //! @{
 constexpr struct x_position
-    : mp_units::quantity_spec<mp_units::isq::displacement, mp_units::subkind> {
+    : mp_units::quantity_spec<mp_units::isq::displacement,
+                              mp_units::strict_kind> {
 } x_position;
 constexpr struct y_position
-    : mp_units::quantity_spec<mp_units::isq::displacement, mp_units::subkind> {
+    : mp_units::quantity_spec<mp_units::isq::displacement,
+                              mp_units::strict_kind> {
 } y_position;
 constexpr struct x_velocity
     : mp_units::quantity_spec<x_position / mp_units::isq::duration> {
@@ -73,10 +75,10 @@ constexpr struct y_velocity
 //! @{
 constexpr struct bearing
     : mp_units::quantity_spec<mp_units::isq::angular_measure,
-                              mp_units::subkind> {
+                              mp_units::strict_kind> {
 } bearing;
 constexpr struct range
-    : mp_units::quantity_spec<mp_units::isq::distance, mp_units::subkind> {
+    : mp_units::quantity_spec<mp_units::isq::distance, mp_units::strict_kind> {
 } range;
 //! @}
 
