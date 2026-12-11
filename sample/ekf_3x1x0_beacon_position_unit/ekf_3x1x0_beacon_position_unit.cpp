@@ -52,14 +52,14 @@ constexpr struct ned_displacement
 //! @brief Each axis is a quantity kind of its own: a north displacement is
 //! never added to, nor substituted for, an east displacement.
 //! @{
-constexpr struct north
-    : mp_units::quantity_spec<mp_units::isq::displacement, mp_units::subkind> {
+constexpr struct north : mp_units::quantity_spec<mp_units::isq::displacement,
+                                                 mp_units::strict_kind> {
 } north;
-constexpr struct east
-    : mp_units::quantity_spec<mp_units::isq::displacement, mp_units::subkind> {
+constexpr struct east : mp_units::quantity_spec<mp_units::isq::displacement,
+                                                mp_units::strict_kind> {
 } east;
-constexpr struct down
-    : mp_units::quantity_spec<mp_units::isq::displacement, mp_units::subkind> {
+constexpr struct down : mp_units::quantity_spec<mp_units::isq::displacement,
+                                                mp_units::strict_kind> {
 } down;
 //! @}
 
