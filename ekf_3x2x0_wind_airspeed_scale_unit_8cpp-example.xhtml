@@ -208,20 +208,20 @@ Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation with Applica
 <div class="line">} ned_velocity;</div>
 <div class="line"></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>north_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} north_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>east_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} east_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>down_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} down_velocity;</div>
 <div class="line"></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>forward_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} forward_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>right_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} right_velocity;</div>
 <div class="line"></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>true_airspeed : mp_units::quantity_spec&lt;mp_units::isq::speed&gt; {</div>
@@ -232,12 +232,12 @@ Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation with Applica
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>airspeed_scale</div>
 <div class="line">    : mp_units::quantity_spec&lt;mp_units::dimensionless,</div>
 <div class="line">                              indicated_airspeed / true_airspeed,</div>
-<div class="line">                              mp_units::subkind&gt; {</div>
+<div class="line">                              mp_units::strict_kind&gt; {</div>
 <div class="line">} airspeed_scale;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>sideslip</div>
 <div class="line">    : mp_units::quantity_spec&lt;mp_units::dimensionless,</div>
 <div class="line">                              right_velocity / forward_velocity,</div>
-<div class="line">                              mp_units::subkind&gt; {</div>
+<div class="line">                              mp_units::strict_kind&gt; {</div>
 <div class="line">} sideslip;</div>
 <div class="line"></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> north_velocity_variance{north_velocity * north_velocity};</div>
@@ -528,7 +528,7 @@ Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation with Applica
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_af3969e57fffc77c2391e81ccf0edcc21"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03.xhtml#af3969e57fffc77c2391e81ccf0edcc21">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::reading_jacobian</a></div><div class="ttdeci">matrix&lt; double, reading::row_indexes, reciprocal_air_data &gt; reading_jacobian</div><div class="ttdoc">The derivatives of the reading by the air data, the output model H. The element of a row and a column...</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00170">ekf_3x2x0_wind_airspeed_scale_unit.cpp:170</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_afde8cb5bc99837ad49ea014766330ed2"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03.xhtml#afde8cb5bc99837ad49ea014766330ed2">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::velocity</a></div><div class="ttdeci">quantity&lt; ned_velocity[m/s], mp_units::utility::cartesian_vector&lt; double &gt; &gt; velocity</div><div class="ttdoc">A velocity in the north, east, and down frame, a vector [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00139">ekf_3x2x0_wind_airspeed_scale_unit.cpp:139</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x1x0__thermal__soaring_8cpp_03_xhtml_a531900581ead210eade89bdd8c34ca00"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x1x0__thermal__soaring_8cpp_03.xhtml#a531900581ead210eade89bdd8c34ca00">fcarouge::sample::anonymous_namespace{ekf_4x1x0_thermal_soaring.cpp}::state</a></div><div class="ttdeci">fcarouge::state&lt; vector&lt; 4 &gt; &gt; state</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x1x0__thermal__soaring_8cpp_source.xhtml#l00042">ekf_4x1x0_thermal_soaring.cpp:42</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_xhtml_af09ca0380f346f675a3158f55b2d47f7"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#af09ca0380f346f675a3158f55b2d47f7">fcarouge::sample::anonymous_namespace{ekf_4x2x0_range_bearing_tracking_unit.cpp}::time_step</a></div><div class="ttdeci">constexpr auto time_step</div><div class="ttdoc">The period of the sensor.</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x2x0__range__bearing__tracking__unit_8cpp_source.xhtml#l00157">ekf_4x2x0_range_bearing_tracking_unit.cpp:157</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_xhtml_af09ca0380f346f675a3158f55b2d47f7"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#af09ca0380f346f675a3158f55b2d47f7">fcarouge::sample::anonymous_namespace{ekf_4x2x0_range_bearing_tracking_unit.cpp}::time_step</a></div><div class="ttdeci">constexpr auto time_step</div><div class="ttdoc">The period of the sensor.</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x2x0__range__bearing__tracking__unit_8cpp_source.xhtml#l00159">ekf_4x2x0_range_bearing_tracking_unit.cpp:159</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sample.xhtml">fcarouge::sample</a></div><div class="ttdoc">Examples, tutorials, demonstrators of the library.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00048">benchmark.hpp:48</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_xhtml_a812162088bdd54dc49ac257ce6cb4fb8"><div class="ttname"><a href="namespacefcarouge_1_1sample.xhtml#a812162088bdd54dc49ac257ce6cb4fb8">fcarouge::sample::opt_out</a></div><div class="ttdeci">const not_realtime opt_out</div><div class="ttdoc">Benchmark measuring and printing is not real-time safe by design.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00050">benchmark.hpp:50</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03_xhtml_a32b018ed013873c664745aeb37103d85"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02set__1x1x0_8cpp_03.xhtml#a32b018ed013873c664745aeb37103d85">fcarouge::test::anonymous_namespace{set_1x1x0.cpp}::value</a></div><div class="ttdeci">decltype(kalman{state{0.}, output&lt; double &gt;, estimate_uncertainty{1.}, process_uncertainty{1.}, output_uncertainty{1.}}) value</div><div class="ttdef"><b>Definition</b> <a href="q_2set__1x1x0_8cpp_source.xhtml#l00060">set_1x1x0.cpp:60</a></div></div>

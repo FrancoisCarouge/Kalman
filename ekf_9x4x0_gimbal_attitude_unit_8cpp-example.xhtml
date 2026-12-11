@@ -204,25 +204,25 @@ Joan Solà, Quaternion Kinematics for the Error-State Kalman Filter, 2017, <a hr
 <div class="line">                              mp_units::quantity_tensor_order::vector&gt; {</div>
 <div class="line">} ned_rotation;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>north_angle</div>
-<div class="line">    : mp_units::quantity_spec&lt;ned_rotation, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;ned_rotation, mp_units::strict_kind&gt; {</div>
 <div class="line">} north_angle;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>east_angle</div>
-<div class="line">    : mp_units::quantity_spec&lt;ned_rotation, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;ned_rotation, mp_units::strict_kind&gt; {</div>
 <div class="line">} east_angle;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>down_angle</div>
-<div class="line">    : mp_units::quantity_spec&lt;ned_rotation, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;ned_rotation, mp_units::strict_kind&gt; {</div>
 <div class="line">} down_angle;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>ned_velocity</div>
 <div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity&gt; {</div>
 <div class="line">} ned_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>north_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} north_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>east_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} east_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>down_velocity</div>
-<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} down_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>ned_acceleration</div>
 <div class="line">    : mp_units::quantity_spec&lt;ned_velocity / mp_units::isq::duration&gt; {</div>
@@ -236,13 +236,13 @@ Joan Solà, Quaternion Kinematics for the Error-State Kalman Filter, 2017, <a hr
 <div class="line">    : mp_units::quantity_spec&lt;body_rotation / mp_units::isq::duration&gt; {</div>
 <div class="line">} body_angular_velocity;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>roll_rate</div>
-<div class="line">    : mp_units::quantity_spec&lt;body_angular_velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;body_angular_velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} roll_rate;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>pitch_rate</div>
-<div class="line">    : mp_units::quantity_spec&lt;body_angular_velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;body_angular_velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} pitch_rate;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>yaw_rate</div>
-<div class="line">    : mp_units::quantity_spec&lt;body_angular_velocity, mp_units::subkind&gt; {</div>
+<div class="line">    : mp_units::quantity_spec&lt;body_angular_velocity, mp_units::strict_kind&gt; {</div>
 <div class="line">} yaw_rate;</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">struct </span>body_velocity</div>
 <div class="line">    : mp_units::quantity_spec&lt;mp_units::isq::velocity&gt; {</div>
@@ -567,8 +567,8 @@ Joan Solà, Quaternion Kinematics for the Error-State Kalman Filter, 2017, <a hr
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_ae26796ec4d1b1d933b34102d6edbbabe"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03.xhtml#ae26796ec4d1b1d933b34102d6edbbabe">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::east_velocity_variance</a></div><div class="ttdeci">constexpr auto east_velocity_variance</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00114">ekf_3x2x0_wind_airspeed_scale_unit.cpp:114</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03_xhtml_afde8cb5bc99837ad49ea014766330ed2"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__3x2x0__wind__airspeed__scale__unit_8cpp_03.xhtml#afde8cb5bc99837ad49ea014766330ed2">fcarouge::sample::anonymous_namespace{ekf_3x2x0_wind_airspeed_scale_unit.cpp}::velocity</a></div><div class="ttdeci">quantity&lt; ned_velocity[m/s], mp_units::utility::cartesian_vector&lt; double &gt; &gt; velocity</div><div class="ttdoc">A velocity in the north, east, and down frame, a vector [m.s^-1].</div><div class="ttdef"><b>Definition</b> <a href="ekf__3x2x0__wind__airspeed__scale__unit_8cpp_source.xhtml#l00139">ekf_3x2x0_wind_airspeed_scale_unit.cpp:139</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x1x0__thermal__soaring_8cpp_03_xhtml_a531900581ead210eade89bdd8c34ca00"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x1x0__thermal__soaring_8cpp_03.xhtml#a531900581ead210eade89bdd8c34ca00">fcarouge::sample::anonymous_namespace{ekf_4x1x0_thermal_soaring.cpp}::state</a></div><div class="ttdeci">fcarouge::state&lt; vector&lt; 4 &gt; &gt; state</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x1x0__thermal__soaring_8cpp_source.xhtml#l00042">ekf_4x1x0_thermal_soaring.cpp:42</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_xhtml_a6ad0f2eda08453404e5ceb39d324f01d"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a6ad0f2eda08453404e5ceb39d324f01d">fcarouge::sample::anonymous_namespace{ekf_4x2x0_range_bearing_tracking_unit.cpp}::wrap</a></div><div class="ttdeci">const auto wrap</div><div class="ttdoc">A bearing wrapped within a half turn: [-π, π] rad.</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x2x0__range__bearing__tracking__unit_8cpp_source.xhtml#l00160">ekf_4x2x0_range_bearing_tracking_unit.cpp:160</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_xhtml_af09ca0380f346f675a3158f55b2d47f7"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#af09ca0380f346f675a3158f55b2d47f7">fcarouge::sample::anonymous_namespace{ekf_4x2x0_range_bearing_tracking_unit.cpp}::time_step</a></div><div class="ttdeci">constexpr auto time_step</div><div class="ttdoc">The period of the sensor.</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x2x0__range__bearing__tracking__unit_8cpp_source.xhtml#l00157">ekf_4x2x0_range_bearing_tracking_unit.cpp:157</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_xhtml_a6ad0f2eda08453404e5ceb39d324f01d"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#a6ad0f2eda08453404e5ceb39d324f01d">fcarouge::sample::anonymous_namespace{ekf_4x2x0_range_bearing_tracking_unit.cpp}::wrap</a></div><div class="ttdeci">const auto wrap</div><div class="ttdoc">A bearing wrapped within a half turn: [-π, π] rad.</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x2x0__range__bearing__tracking__unit_8cpp_source.xhtml#l00162">ekf_4x2x0_range_bearing_tracking_unit.cpp:162</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_xhtml_af09ca0380f346f675a3158f55b2d47f7"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03.xhtml#af09ca0380f346f675a3158f55b2d47f7">fcarouge::sample::anonymous_namespace{ekf_4x2x0_range_bearing_tracking_unit.cpp}::time_step</a></div><div class="ttdeci">constexpr auto time_step</div><div class="ttdoc">The period of the sensor.</div><div class="ttdef"><b>Definition</b> <a href="ekf__4x2x0__range__bearing__tracking__unit_8cpp_source.xhtml#l00159">ekf_4x2x0_range_bearing_tracking_unit.cpp:159</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_xhtml_a0152b5be5f115035ab36b6ef7c61fa9d"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03.xhtml#a0152b5be5f115035ab36b6ef7c61fa9d">fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::down_angle</a></div><div class="ttdeci">fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::down_angle down_angle</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_xhtml_a0c343d4d6aa7624c92325a18c836295e"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03.xhtml#a0c343d4d6aa7624c92325a18c836295e">fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::state_transition_of</a></div><div class="ttdeci">const auto state_transition_of</div><div class="ttdoc">The state transition F of the errors over a step: the propagation of the errors through the integrati...</div><div class="ttdef"><b>Definition</b> <a href="ekf__9x4x0__gimbal__attitude__unit_8cpp_source.xhtml#l00291">ekf_9x4x0_gimbal_attitude_unit.cpp:291</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_xhtml_a0c421d9a489608df9389108f61518d0d"><div class="ttname"><a href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03.xhtml#a0c421d9a489608df9389108f61518d0d">fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::rotate_body</a></div><div class="ttdeci">const auto rotate_body</div><div class="ttdoc">The attitude after a rotation of the body, in the body frame.</div><div class="ttdef"><b>Definition</b> <a href="ekf__9x4x0__gimbal__attitude__unit_8cpp_source.xhtml#l00241">ekf_9x4x0_gimbal_attitude_unit.cpp:241</a></div></div>
