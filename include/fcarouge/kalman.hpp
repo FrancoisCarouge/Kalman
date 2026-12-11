@@ -104,7 +104,11 @@ namespace kf = kalman_filter::internal;
 //! input of `p`, for a linear algebra backend storing every element and
 //! evaluating eagerly. Each `@complexity` states the time, then the space
 //! beyond the filter, and excludes the cost of the declared functions, such as
-//! the transition and observation functions and their Jacobians.
+//! the transition and observation functions and their Jacobians. At compile
+//! time, as measured on Clang, the filter instantiates a count of templates
+//! that does not grow with the sizes beyond the backend's own: its update and
+//! prediction cost the compile time of the backend's operations they compose,
+//! which a backend of typed matrices documents.
 //!
 //! @tparam Filter Exposition only. The deduced internal filter template
 //! parameter. Class template argument deduction (CTAD) figures out the filter
@@ -156,7 +160,10 @@ public:
   //! @see Deduction guide for details.
   //!
   //! @complexity Linear in the count of elements of the characteristics,
-  //! `O(n² + m² + nm + np)`. Constant space, `O(1)`.
+  //! `O(n² + m² + nm + np)`. Constant space, `O(1)`. At compile time, that of
+  //! the backend's construction of the characteristics: constant over Eigen,
+  //! linear in their count of elements over TypedLinearAlgebra's typed
+  //! matrices, `O(n² + m² + nm + np)` template instantiations.
   template <typename... Arguments>
     requires requires(Arguments... declarations) {
       { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
