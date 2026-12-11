@@ -209,7 +209,7 @@ Also documented in the [fcarouge/kalman.hpp](https://github.com/FrancoisCarouge/
 
 ```cpp
 template <typename Filter>
-class kalman final : public kf::conditional_member_types<Filter>
+class kalman : public kf::conditional_member_types<Filter>
 ```
 
 #### Template Parameters
