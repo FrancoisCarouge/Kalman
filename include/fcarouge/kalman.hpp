@@ -158,10 +158,9 @@ public:
   //! @complexity Linear in the count of elements of the characteristics,
   //! `O(n² + m² + nm + np)`. Constant space, `O(1)`.
   template <typename... Arguments>
-    requires(not(std::same_as<Arguments, kalman> || ...)) &&
-            requires(Arguments... declarations) {
-              { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
-            }
+    requires requires(Arguments... declarations) {
+      { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
+    }
   constexpr kalman(Arguments... arguments);
 
   //! @brief Copy constructs a filter.
