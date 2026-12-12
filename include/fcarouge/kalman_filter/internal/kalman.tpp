@@ -41,10 +41,9 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge {
 template <typename Filter>
 template <typename... Arguments>
-  requires(not(std::same_as<Arguments, kalman<Filter>> || ...)) &&
-          requires(Arguments... declarations) {
-            { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
-          }
+  requires requires(Arguments... declarations) {
+    { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
+  }
 constexpr kalman<Filter>::kalman(Arguments... arguments)
     : filter{kf::deducer<Filter>(arguments...)} {}
 
