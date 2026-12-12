@@ -194,6 +194,7 @@ Filters with `state x output x input` dimensions as 1x1x1 and 1x1x0 (no input) a
 
 | Integration | Example Backend |
 | --- | --- |
+| Armadillo + TypedLinearAlgebra | [Example backend: `support/armadilloxed`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/armadilloxed). |
 | Built-in Types | No backend needed. |
 | Eigen | [Example backend: `support/eigen`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/eigen). |
 | Eigen + TypedLinearAlgebra | [Example backend: `support/eigexed`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/eigexed). |
