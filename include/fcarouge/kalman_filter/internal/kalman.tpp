@@ -32,7 +32,6 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_KALMAN_FILTER_INTERNAL_KALMAN_TPP
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_KALMAN_TPP
 
-#include <concepts>
 #include <cstddef>
 #include <tuple>
 #include <type_traits>
@@ -41,9 +40,7 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge {
 template <typename Filter>
 template <typename... Arguments>
-  requires requires(Arguments... declarations) {
-    { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
-  }
+  requires kf::declares<Filter, Arguments...>
 constexpr kalman<Filter>::kalman(Arguments... arguments)
     : filter{kf::deducer<Filter>(arguments...)} {}
 

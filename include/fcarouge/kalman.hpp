@@ -48,7 +48,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "kalman_filter/internal/utility.hpp"
 #include "kalman_forward.hpp"
 
-#include <concepts>
 #include <cstddef>
 
 #if __STDC_HOSTED__
@@ -175,9 +174,7 @@ public:
   //! linear in their count of elements over TypedLinearAlgebra's typed
   //! matrices, `O(n² + m² + nm + np)` template instantiations.
   template <typename... Arguments>
-    requires requires(Arguments... declarations) {
-      { kf::deducer<Filter>(declarations...) } -> std::same_as<Filter>;
-    }
+    requires kf::declares<Filter, Arguments...>
   constexpr kalman(Arguments... arguments);
 
   //! @brief Copy constructs a filter.

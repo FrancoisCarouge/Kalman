@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_KALMAN_FILTER_INTERNAL_FACTORY_HPP
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_FACTORY_HPP
 
+#include "fcarouge/kalman_forward.hpp"
 #include "policy.hpp"
 #include "type.hpp"
 #include "x_z_p_q_r.hpp"
@@ -1154,6 +1155,19 @@ template <typename Filter = void> struct filter_deducer {
 };
 
 template <typename Filter> inline constexpr filter_deducer<Filter> deducer{};
+
+// The arguments declare the configuration of the filter. A filter is not a
+// declaration: excluding it first leaves its copy and move to the special
+// member functions, without deducing a filter from itself, which some compilers
+// reject as a constraint depending on itself. Naming the constraint lets the
+// out-of-line constructor definition match its declaration on every compiler.
+template <typename Filter, typename... Arguments>
+concept declares = (not(std::same_as<Arguments, kalman<Filter>> || ...)) &&
+                   requires(Arguments... declarations) {
+                     {
+                       deducer<Filter>(declarations...)
+                     } -> std::same_as<Filter>;
+                   };
 
 // The arithmetic type of a declaration, void otherwise.
 template <typename Argument> struct arithmetic_of : std::type_identity<void> {};
