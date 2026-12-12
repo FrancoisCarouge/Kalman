@@ -47,10 +47,10 @@ namespace fcarouge {
 namespace kalman_filter::internal {
 // Each member is constrained on the decorated filter's member it hides, so that
 // a decorated filter accepts the calls the filter accepts, and only those.
-template <typename Filter> class printer : public Filter {
+template <typename Filter> class printed : public Filter {
 public:
-  constexpr explicit printer(Filter &&filter);
-  constexpr ~printer();
+  constexpr explicit printed(Filter &&filter);
+  constexpr ~printed();
   constexpr decltype(auto) x(this auto &&self, const auto &...values)
     requires requires {
       std::forward<decltype(self)>(self).Filter::x(values...);
@@ -116,19 +116,19 @@ public:
 };
 
 template <typename Filter>
-constexpr printer<Filter>::printer(Filter &&filter)
+constexpr printed<Filter>::printed(Filter &&filter)
     : Filter{std::forward<Filter>(filter)} {
   const Filter &base{*this};
   std::println(R"({{"event": "construction", "filter":{}}})", base);
 }
 
-template <typename Filter> constexpr printer<Filter>::~printer() {
+template <typename Filter> constexpr printed<Filter>::~printed() {
   const Filter &base{*this};
   std::println(R"({{"event": "destruction", "filter":{}}})", base);
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::x(this auto &&self,
+constexpr decltype(auto) printed<Filter>::x(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::x(values...); }
 {
@@ -141,7 +141,7 @@ constexpr decltype(auto) printer<Filter>::x(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::z(this auto &&self,
+constexpr decltype(auto) printed<Filter>::z(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::z(values...); }
 {
@@ -154,7 +154,7 @@ constexpr decltype(auto) printer<Filter>::z(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::u(this auto &&self,
+constexpr decltype(auto) printed<Filter>::u(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::u(values...); }
 {
@@ -167,7 +167,7 @@ constexpr decltype(auto) printer<Filter>::u(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::p(this auto &&self,
+constexpr decltype(auto) printed<Filter>::p(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::p(values...); }
 {
@@ -180,7 +180,7 @@ constexpr decltype(auto) printer<Filter>::p(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::q(this auto &&self,
+constexpr decltype(auto) printed<Filter>::q(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::q(values...); }
 {
@@ -193,7 +193,7 @@ constexpr decltype(auto) printer<Filter>::q(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::r(this auto &&self,
+constexpr decltype(auto) printed<Filter>::r(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::r(values...); }
 {
@@ -206,7 +206,7 @@ constexpr decltype(auto) printer<Filter>::r(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::f(this auto &&self,
+constexpr decltype(auto) printed<Filter>::f(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::f(values...); }
 {
@@ -219,7 +219,7 @@ constexpr decltype(auto) printer<Filter>::f(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::h(this auto &&self,
+constexpr decltype(auto) printed<Filter>::h(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::h(values...); }
 {
@@ -232,7 +232,7 @@ constexpr decltype(auto) printer<Filter>::h(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::g(this auto &&self,
+constexpr decltype(auto) printed<Filter>::g(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::g(values...); }
 {
@@ -245,7 +245,7 @@ constexpr decltype(auto) printer<Filter>::g(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::k(this auto &&self,
+constexpr decltype(auto) printed<Filter>::k(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::k(values...); }
 {
@@ -258,7 +258,7 @@ constexpr decltype(auto) printer<Filter>::k(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::y(this auto &&self,
+constexpr decltype(auto) printed<Filter>::y(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::y(values...); }
 {
@@ -271,7 +271,7 @@ constexpr decltype(auto) printer<Filter>::y(this auto &&self,
 }
 
 template <typename Filter>
-constexpr decltype(auto) printer<Filter>::s(this auto &&self,
+constexpr decltype(auto) printed<Filter>::s(this auto &&self,
                                             const auto &...values)
   requires requires { std::forward<decltype(self)>(self).Filter::s(values...); }
 {
@@ -284,7 +284,7 @@ constexpr decltype(auto) printer<Filter>::s(this auto &&self,
 }
 
 template <typename Filter>
-constexpr void printer<Filter>::predict(const auto &...arguments)
+constexpr void printed<Filter>::predict(const auto &...arguments)
   requires requires(Filter &decorated) { decorated.predict(arguments...); }
 {
   Filter::predict(arguments...);
@@ -300,7 +300,7 @@ template <std::size_t Position>
   }
 [[nodiscard("The returned prediction argument is unexpectedly "
             "discarded.")]] constexpr auto
-printer<Filter>::predict() const {
+printed<Filter>::predict() const {
   const Filter &base{*this};
   std::println(R"({{"event": "predict_{}", "filter":{}}})", Position, base);
 
@@ -308,7 +308,7 @@ printer<Filter>::predict() const {
 }
 
 template <typename Filter>
-constexpr void printer<Filter>::update(const auto &...arguments)
+constexpr void printed<Filter>::update(const auto &...arguments)
   requires requires(Filter &decorated) { decorated.update(arguments...); }
 {
   Filter::update(arguments...);
@@ -324,25 +324,29 @@ template <std::size_t Position>
   }
 [[nodiscard("The returned update argument is unexpectedly "
             "discarded.")]] constexpr auto
-printer<Filter>::update() const {
+printed<Filter>::update() const {
   const Filter &base{*this};
   std::println(R"({{"event": "update_{}", "filter":{}}})", Position, base);
 
   return Filter::template update<Position>();
 }
-} // namespace kalman_filter::internal
 
+// The type of the `print` decorator.
 struct printer {};
 
-//! @note The decorated filter is a prvalue or an xvalue: an lvalue operand
-//! deduces a reference type that the printer cannot derive from, and is
-//! rejected at the pipe expression rather than in the class template.
+inline constexpr printer print;
+
+// Found by argument-dependent lookup through the decorator's type. The
+// decorated filter is a prvalue or an xvalue: an lvalue operand deduces a
+// reference type that `printed` cannot derive from, and is rejected at the
+// pipe expression rather than in the class template.
 template <typename Filter>
   requires(std::is_class_v<Filter>)
 [[nodiscard]] constexpr auto
 operator|(Filter &&filter, [[maybe_unused]] const printer &decorator) {
-  return kalman_filter::internal::printer<Filter>{std::forward<Filter>(filter)};
+  return printed<Filter>{std::forward<Filter>(filter)};
 }
+} // namespace kalman_filter::internal
 } // namespace fcarouge
 
 #endif // __STDC_HOSTED__

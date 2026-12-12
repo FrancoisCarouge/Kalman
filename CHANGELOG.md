@@ -8,6 +8,10 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 
 - Requires CMake 4.5, up from 4.3.
 
+### Removed
+
+- The public `printer` type of the `print` decorator, and its `operator|`, are internal: `kalman{...} | print` is unchanged.
+
 ## [0.6.0] - 2026-11-27
 
 ### Added

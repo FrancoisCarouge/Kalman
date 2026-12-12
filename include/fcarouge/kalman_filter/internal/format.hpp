@@ -49,7 +49,6 @@ For more information, please refer to <https://unlicense.org> */
 #include <format>
 #include <tuple>
 
-//! @brief Specialization of the standard formatter for the Kalman filters.
 template <typename Filter, typename Char>
 struct std::formatter<fcarouge::kalman<Filter>, Char> {
   static constexpr auto
@@ -169,11 +168,9 @@ struct std::formatter<fcarouge::kalman<Filter>, Char> {
   }
 };
 
-//! @brief Specialization of the standard formatter for the decorated filters.
-//!
-//! @details A decorated filter is formatted as the filter it decorates.
+// A decorated filter is formatted as the filter it decorates.
 template <typename Filter, typename Char>
-struct std::formatter<fcarouge::kalman_filter::internal::printer<Filter>, Char>
+struct std::formatter<fcarouge::kalman_filter::internal::printed<Filter>, Char>
     : std::formatter<Filter, Char> {};
 
 #endif // __STDC_HOSTED__

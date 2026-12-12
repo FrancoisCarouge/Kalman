@@ -44,13 +44,16 @@ For more information, please refer to <https://unlicense.org> */
 //! a hosted implementation.
 
 #include "kalman_filter/internal/factory.hpp"
-#include "kalman_filter/internal/format.hpp"
 #include "kalman_filter/internal/print.hpp"
 #include "kalman_filter/internal/utility.hpp"
 #include "kalman_forward.hpp"
 
 #include <concepts>
 #include <cstddef>
+
+#if __STDC_HOSTED__
+#include <format>
+#endif
 
 namespace fcarouge {
 namespace kf = kalman_filter::internal;
@@ -88,6 +91,13 @@ namespace kf = kalman_filter::internal;
 //! supported through vanilla C++. Higher dimension filters require a linear
 //! algebra backend. Customization points and type injections allow for
 //! implementation tradeoffs.
+//!
+//! The member types are those of the characteristics the filter has: always
+//! `state`, `output`, `estimate_uncertainty`, `process_uncertainty`,
+//! `output_uncertainty`, `state_transition`, `gain`, `innovation`, and
+//! `innovation_uncertainty`; `input` for a filter with an input;
+//! `input_control` for a filter with an input control; and `output_model` for a
+//! filter with an output model.
 //!
 //! A member function participates in overload resolution only when the filter
 //! accepts its arguments, so that generic code may test a call in a
@@ -607,49 +617,92 @@ private:
 
 //! @brief State type wrapper for filter declaration support.
 //!
+//! @details Declared from a value of the filter's state type, `state{value}`,
+//! or from its elements, `state{1., 2.}`, of a single element type.
+//!
 //! @todo Use alias from internal when Clang supports CTAD for alias?
 using kf::state;
 
 //! @brief Estimate uncertainty type wrapper for filter declaration support.
+//!
+//! @details Declared from a value, or a callable computing it, of the filter's
+//! characteristic type, `{value}`, or from its rows, each a braced list of
+//! elements of the same count, `{{1., 0.}, {0., 1.}}`.
 using kf::estimate_uncertainty;
 
 //! @brief Output uncertainty type wrapper for filter declaration support.
+//!
+//! @details Declared from a value, or a callable computing it, of the filter's
+//! characteristic type, `{value}`, or from its rows, each a braced list of
+//! elements of the same count, `{{1., 0.}, {0., 1.}}`.
 using kf::output_uncertainty;
 
 //! @brief Process uncertainty type wrapper for filter declaration support.
+//!
+//! @details Declared from a value, or a callable computing it, of the filter's
+//! characteristic type, `{value}`, or from its rows, each a braced list of
+//! elements of the same count, `{{1., 0.}, {0., 1.}}`.
 using kf::process_uncertainty;
 
 //! @brief Input value wrapper for filter declaration support.
+//!
+//! @details Declares the type of the input, `input<Type>`.
 using kf::input;
 
 //! @brief Input type wrapper for filter declaration support.
 using kf::input_t;
 
 //! @brief Output value wrapper for filter declaration support.
+//!
+//! @details Declares the type of the output, `output<Type>`.
 using kf::output;
 
 //! @brief Output type wrapper for filter declaration support.
 using kf::output_t;
 
 //! @brief Output model type wrapper for filter declaration support.
+//!
+//! @details Declared from a value, or a callable computing it, of the filter's
+//! characteristic type, `{value}`, or from its rows, each a braced list of
+//! elements of the same count, `{{1., 0.}, {0., 1.}}`.
 using kf::output_model;
 
 //! @brief Transition function type wrapper for filter declaration support.
+//!
+//! @details Declared from a callable of the state and the prediction
+//! arguments returning the predicted state, `transition{function}`.
 using kf::transition;
 
 //! @brief Observation function type wrapper for filter declaration support.
+//!
+//! @details Declared from a callable of the state and the update arguments
+//! returning the output the state predicts, `observation{function}`.
 using kf::observation;
 
 //! @brief Update types wrapper for filter declaration support.
+//!
+//! @details Declares the types of the update arguments following the output,
+//! `update_types<Types...>`.
 using kf::update_types;
 
 //! @brief Prediction types wrapper for filter declaration support.
+//!
+//! @details Declares the types of the prediction arguments following the
+//! input, `prediction_types<Types...>`.
 using kf::prediction_types;
 
 //! @brief State transition types wrapper for filter declaration support.
+//!
+//! @details Declared from a value, or a callable computing it, of the filter's
+//! characteristic type, `{value}`, or from its rows, each a braced list of
+//! elements of the same count, `{{1., 0.}, {0., 1.}}`.
 using kf::state_transition;
 
 //! @brief Input control types wrapper for filter declaration support.
+//!
+//! @details Declared from a value, or a callable computing it, of the filter's
+//! characteristic type, `{value}`, or from its rows, each a braced list of
+//! elements of the same count, `{{1., 0.}, {0., 1.}}`.
 using kf::input_control;
 
 //! @brief Joseph update form policy for filter declaration support.
@@ -765,26 +818,43 @@ kalman(Arguments... arguments) -> kalman<kf::deduce_filter<Arguments...>>;
 //! @name Decorators
 //! @{
 
-//! @brief Filter decorator to print activities to the standard output.
+//! @brief Filter decorator to print activities to the standard output:
+//! `kalman{...} | print`.
 //!
 //! @details Pipe decorator to filter declaration to print out its activities:
 //! construction, destruction, updates, predictions, and characteristic changes.
-//! Prints with default formatting. Takes no parameters.
+//! Prints with default formatting. Takes no parameters. The decorated filter
+//! has the members of the filter it decorates, and is formatted as the filter
+//! it decorates.
 //!
 //! @note The decorator takes ownership of the decorated filter: decorate the
 //! filter declaration, or an explicitly moved filter. An lvalue filter operand,
-//! `const` or not, is rejected.
+//! `const` or not, is rejected at the pipe expression.
 //!
-//! @complexity Linear in the count of elements of the characteristics per
-//! printed activity, `O(n² + m² + nm + np)`, plus the output. Constant space
-//! beyond the output, `O(1)`.
-inline constexpr printer print;
+//! @complexity Linear in the count of elements of the characteristics, of the
+//! move of the filter, `O(n² + m² + nm + np)`, to decorate, and per printed
+//! activity, plus the output. Constant space beyond the output, `O(1)`.
+using kf::print;
 
 //! @}
 #endif // __STDC_HOSTED__
 
 } // namespace fcarouge
 
+#include "kalman_filter/internal/format.hpp"
 #include "kalman_filter/internal/kalman.tpp"
+
+#if __STDC_HOSTED__
+//! @name Adapters
+//! @{
+
+//! @brief Specialization of the standard formatter for the Kalman filters.
+//!
+//! @details Formats the characteristics the filter has, as a JSON object.
+template <typename Filter, typename Char>
+struct std::formatter<fcarouge::kalman<Filter>, Char>;
+
+//! @}
+#endif // __STDC_HOSTED__
 
 #endif // FCAROUGE_KALMAN_HPP
