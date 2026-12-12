@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1ned__acceleration.xhtml":[15,0,0,0,4,8],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1ned__rotation.xhtml":[13,0,0,2,6,0],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1ned__rotation.xhtml":[15,0,0,0,4,0],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1ned__velocity.xhtml":[13,0,0,2,6,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__ps_8cpp_03_1_1propagation.xhtml#aefceebf55226b6cc959fd9e8fa430cac":[15,0,0,1,21,2,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1measurement.xhtml":[13,0,0,3,144,1],
 "structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1measurement.xhtml":[15,0,0,1,22,1],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1measurement.xhtml#aa1204e8fdbd9512cece95b00f5ca09da":[13,0,0,3,144,1,0],
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1measurement.xhtml#aa1204e8fdbd9512cece95b00f5ca09da":[15,0,0,1,22,1,0]
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1measurement.xhtml#aa1204e8fdbd9512cece95b00f5ca09da":[13,0,0,3,144,1,0]
 };

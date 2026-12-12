@@ -29,7 +29,7 @@ var searchData=
   ['regression_26',['regression',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a611dba75758a28d99aa04a54ac721d66',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}']]],
   ['regression_5fcovariance_27',['regression_covariance',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a061c6e0a338aa7420e24314bb1759eb7',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}']]],
   ['regressor_28',['regressor',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#aef96876564422a47354e4c3b70f94d36',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}']]],
-  ['removed_29',['Removed',['../md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed',1,'']]],
+  ['removed_29',['Removed',['../md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed',1,'Removed'],['../md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed-1',1,'Removed']]],
   ['repack_30',['repack',['../namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a651b7b063d496faeaad8f0894b151f1c',1,'fcarouge::kalman_filter::internal']]],
   ['reporting_20a_20vulnerability_31',['Reporting a Vulnerability',['../md__2home_2runner_2work_2_kalman_2_kalman_2_s_e_c_u_r_i_t_y.xhtml#reporting-a-vulnerability',1,'']]],
   ['reporting_20bugs_32',['Reporting Bugs',['../md__2home_2runner_2work_2_kalman_2_kalman_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs',1,'']]],

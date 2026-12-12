@@ -135,7 +135,8 @@ var NAVTREEINDEX2 =
 "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-1":[1,2,3],
 "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-2":[1,4,0],
 "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-3":[1,6,3],
-"md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed":[1,1,2],
+"md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed":[1,0,1],
+"md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed-1":[1,1,2],
 "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased":[1,0],
 "md__2home_2runner_2work_2_kalman_2_kalman_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml":[2],
 "md__2home_2runner_2work_2_kalman_2_kalman_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#attribution":[2,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a30f2040f6fff602de4ad88e29134a55e":[13,0,0,1,0,68],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a35a41ff99d9716fe5b0757e207df8e43":[13,0,0,1,0,47],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a37536dd9550790894dd0aaf5ce4f7a42":[13,0,0,1,0,52],
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a4068b1c9fccd8430ba93bad285282ad2":[13,0,0,1,0,22],
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a47d07cce3203ef51579d2bdb71a96921":[13,0,0,1,0,13]
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a4068b1c9fccd8430ba93bad285282ad2":[13,0,0,1,0,22]
 };

@@ -28,12 +28,13 @@ var NAVTREE =
     [ "François Carouge / Kalman", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml", [
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.6.0...HEAD\">Unreleased</a>", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased", [
-        [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ]
+        [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ],
+        [ "Removed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.5.3...0.6.0\">0.6.0</a> - 2026-11-27", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md060---2026-11-27", [
         [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ],
-        [ "Removed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ],
+        [ "Removed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed-1", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build", null ],
         [ "Fixed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed", null ]
       ] ],
@@ -148,13 +149,13 @@ var NAVTREEINDEX =
 "1x1_8cpp.xhtml",
 "copy__1x1x0_8cpp_source.xhtml",
 "index.xhtml#reference",
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a54ea817d70de516802f86f2a8c2a9fc8",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__liquid__temperature__unit_8cpp_03.xhtml#af5d3efb6a4be7ef5de692fad607a1d45",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__unit__2x2x0_8cpp_03.xhtml",
-"namespacemembers_type_f.xhtml",
-"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1ned__rotation.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1model.xhtml",
-"x__z__p__q__r__hh__f__oo_8cpp.xhtml"
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a47d07cce3203ef51579d2bdb71a96921",
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__liquid__temperature__unit_8cpp_03.xhtml#aeec09a32d99113d1d7ae908e0362d277",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml#ac3e0b3d2045b1e0dab6f70d1fdef65bc",
+"namespacemembers_type_e.xhtml",
+"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1ned__acceleration.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__us_8cpp_03_1_1measurement.xhtml#aa1204e8fdbd9512cece95b00f5ca09da",
+"x__z__p__q__r__h__f_8hpp_source.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
