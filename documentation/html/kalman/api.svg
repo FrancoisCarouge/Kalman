@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 840 1422" width="840" height="1422" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
   <title id="title">The public API of Kalman</title>
-  <desc id="description">The public API of the fcarouge namespace. Named arguments configure the kalman class template, whose filter type is deduced at compile time, and policies select its update form and its conditioning. The class exposes conditional member types, the characteristics x, z, u, p, q, r, f, h, g, k, y, and s, each read, set, or replaced by a callable, and the predict and update modifiers. The print decorator inherits and decorates a filter, a standard formatter specialization formats it, and a user supplied linear algebra backend provides the matrix types beyond scalar filters.</desc>
+  <desc id="description">The public API of the fcarouge namespace. Named arguments configure the kalman class template, whose filter type is deduced at compile time, and policies select its update form and its conditioning. The class exposes conditional member types, the characteristics x, z, u, p, q, r, f, h, g, k, y, and s, each read, set, or replaced by a callable, and the predict and update modifiers. The print decorator inherits and decorates a filter, an adapter supports the standard library: the formatter, and a user supplied linear algebra backend provides the matrix types beyond scalar filters.</desc>
   <style>
     @media (prefers-color-scheme: dark) {
       .card { fill: #0d1117; stroke: #3d444d; }
@@ -202,15 +202,16 @@
   <text class="muted" x="254" y="1147" font-size="12" fill="#59636e">takes ownership</text>
   <line class="rule" x1="32" y1="1160" x2="432" y2="1160" stroke="#d1d9e0"/>
   <text class="muted" x="44" y="1179" font-size="12" fill="#59636e">Forwards each member, printing the filter activity.</text>
-  <rect class="layer" x="448" y="1064" width="400" height="146" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <rect class="layer" x="448" y="1064" width="400" height="128" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="448" y1="1110" x2="848" y2="1110" stroke="#d1d9e0"/>
-  <text class="muted" x="460" y="1083" font-size="11" fill="#59636e">«specialization» hosted only</text>
-  <text class="ink" x="460" y="1103" font-size="14" font-weight="700" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">std::formatter&lt;kalman&lt;Filter&gt;, Char&gt;</text>
-  <text class="ink" x="460" y="1129" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">parse(parse_context)</text>
-  <text class="ink" x="460" y="1147" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">format(filter, format_context)</text>
-  <text class="ink" x="460" y="1165" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">std::format("{}", filter)</text>
-  <line class="rule" x1="448" y1="1178" x2="848" y2="1178" stroke="#d1d9e0"/>
-  <text class="muted" x="460" y="1197" font-size="12" fill="#59636e">Its characteristics: {"f": 1, "k": 1, "p": 1, ...}</text>
+  <text class="muted" x="460" y="1083" font-size="11" fill="#59636e">«standard library support»</text>
+  <text class="ink" x="460" y="1103" font-size="15" font-weight="600" fill="#1f2328">Adapters</text>
+  <text class="ink" x="460" y="1129" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">std::formatter&lt;kalman&lt;Filter&gt;, Char&gt;</text>
+  <text class="muted" x="752" y="1129" font-size="12" fill="#59636e">hosted only</text>
+  <text class="ink" x="460" y="1147" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">std::format("{}", filter)</text>
+  <text class="muted" x="752" y="1147" font-size="12" fill="#59636e">a JSON object</text>
+  <line class="rule" x1="448" y1="1160" x2="848" y2="1160" stroke="#d1d9e0"/>
+  <text class="muted" x="460" y="1179" font-size="12" fill="#59636e">Its characteristics: {"f": 1, "k": 1, "p": 1, ...}</text>
   <rect class="layer" x="32" y="1262" width="816" height="158" rx="6" fill="#f6f8fa" stroke="#d1d9e0" stroke-dasharray="4 3"/>
   <line class="rule" x1="32" y1="1308" x2="848" y2="1308" stroke="#d1d9e0"/>
   <text class="muted" x="44" y="1281" font-size="11" fill="#59636e">«user supplied» see support/ for examples</text>
@@ -242,7 +243,7 @@
   <text class="muted" x="244" y="1042" font-size="12" fill="#59636e">inherits, decorates</text>
   <path class="link" d="M648 1064 L648 1021" fill="none" stroke="#59636e" stroke-width="1.5" stroke-dasharray="5 4"/>
   <path class="head" d="M648 1012 L652.5 1021 L643.5 1021 Z" fill="#59636e"/>
-  <text class="muted" x="660" y="1042" font-size="12" fill="#59636e">formats</text>
+  <text class="muted" x="660" y="1042" font-size="12" fill="#59636e">adapts</text>
   <path class="link" d="M440 1262 L440 1021" fill="none" stroke="#59636e" stroke-width="1.5" stroke-dasharray="5 4"/>
   <path class="head" d="M440 1012 L444.5 1021 L435.5 1021 Z" fill="#59636e"/>
   <text class="muted" x="452" y="1240" font-size="12" fill="#59636e">provides the matrix types</text>
