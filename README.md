@@ -180,7 +180,7 @@ The library is header-only. A single-header amalgamation, `kalman.h`, is also [p
 
 ### Public API
 
-![The public API of Kalman: the named arguments and policies configuring the kalman class template, its member types, characteristics, and modifiers, the print decorator, the standard formatter, and the linear algebra backend a user supplies.](https://francoiscarouge.github.io/Kalman/kalman/api.svg)
+![The public API of Kalman: the named arguments and policies configuring the kalman class template, its member types, characteristics, and modifiers, the print decorator, the formatter adapting it to the standard library, and the linear algebra backend a user supplies.](https://francoiscarouge.github.io/Kalman/kalman/api.svg)
 
 Every public class, function, type, and constant of the library at a glance, with what a linear algebra backend supplies, detailed in the reference below.
 
@@ -293,6 +293,12 @@ kalman constant{state{0., 0.}, output<double>, floors{cw<0.1>, cw<0.2>}};
 | `floors{σ...}` | Keeps each state variance at least *σ²* after each update and prediction, one standard deviation *σ* per state in its units: a runtime value, or a compile-time constant `cw<σ>` without storage. Useful when a variance would otherwise collapse, an overconfident filter ignoring new outputs, for example under model errors or for weakly observable states. |
 
 Without an update form policy, the filter updates the estimate uncertainty in the Joseph form: declaring `joseph_form` is the default filter, of the same type. The update forms agree in exact arithmetic since the filter computes the optimal gain: they trade numerical robustness for cost. A filter declares at most one update form, one symmetrization, and one floors. The symmetrization keeps the diagonal of the estimate uncertainty, which the floors change alone: their order does not matter.
+
+### Adapters
+
+| Adapter | Definition |
+| --- | --- |
+| `std::formatter` | See [Format](#format). |
 
 ### Format
 
