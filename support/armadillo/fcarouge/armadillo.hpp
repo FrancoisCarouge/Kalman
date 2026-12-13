@@ -112,7 +112,7 @@ using column_vector = typename arma::Mat<Type>::template fixed<Row, 1>;
 //! @warning The coefficients must be invertible: a singular matrix divides by a
 //! zero pivot.
 template <typename Coefficients, typename Solution>
-inline void solve_transposed(Coefficients &coefficients, Solution &solution) {
+inline void solve_in_place(Coefficients &coefficients, Solution &solution) {
   using element = typename Coefficients::elem_type;
   const arma::uword size{coefficients.n_rows};
   const arma::uword count{solution.n_cols};
@@ -220,7 +220,7 @@ template <typename Lhs, typename Rhs>
     fcarouge::armadillo::matrix<element, Rhs::n_rows, Lhs::n_rows> solution{
         lhs.t()};
 
-    fcarouge::armadillo::solve_transposed(coefficients, solution);
+    fcarouge::armadillo::solve_in_place(coefficients, solution);
 
     return fcarouge::armadillo::matrix<element, Lhs::n_rows, Rhs::n_rows>{
         solution.t()};
@@ -228,7 +228,7 @@ template <typename Lhs, typename Rhs>
     arma::Mat<element> coefficients{rhs.t()};
     arma::Mat<element> solution{lhs.t()};
 
-    fcarouge::armadillo::solve_transposed(coefficients, solution);
+    fcarouge::armadillo::solve_in_place(coefficients, solution);
 
     return arma::Mat<element>{solution.t()};
   }
