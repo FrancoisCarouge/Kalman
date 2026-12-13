@@ -194,6 +194,7 @@ Filters with `state x output x input` dimensions as 1x1x1 and 1x1x0 (no input) a
 
 | Integration | Example Backend |
 | --- | --- |
+| Armadillo + TypedLinearAlgebra | [Example backend: `support/armadilloxed`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/armadilloxed). |
 | Built-in Types | No backend needed. |
 | Eigen | [Example backend: `support/eigen`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/eigen). |
 | Eigen + TypedLinearAlgebra | [Example backend: `support/eigexed`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/eigexed). |
@@ -373,6 +374,10 @@ Safe physical linear algebra not only includes types and units safety, but also 
 Custom specializations and implementations can outperform this library. Custom optimizations may include: using a different covariance estimation update formula; removing symmetry support; using a different matrix inversion formula; removing unused or identity model dynamics supports; implementing a generated, unrolled filter algebra expressions; or running on accelerator hardware.
 
 The prediction and update times and instructions of each sample are measured by the [benchmarks](https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/README.md).
+
+The prediction and update times of forms of filter, per backend, over the state, output, and input dimensions are measured by the [dimension benchmarks](https://github.com/FrancoisCarouge/Kalman/blob/master/benchmark/README.md#dimensions).
+
+![Eigen Linear Filter Dimensions](https://raw.githubusercontent.com/FrancoisCarouge/Kalman/master/benchmark/dimension/eigen_kf.svg)
 
 The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtml) reports the flash, RAM, and worst-case stack sizes of filter configurations on a bare-metal Arm Cortex-M4 target.
 

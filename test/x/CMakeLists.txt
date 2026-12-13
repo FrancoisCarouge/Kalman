@@ -30,9 +30,9 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("set_1x1x0")
-build("set_2x1x0" BACKENDS "eigen" "eigexed")
+build("set_2x1x0" BACKENDS "eigen" "eigexed" "armadilloxed")
 build("set_unit_2x1x0" BACKENDS "mp_units_eigen")
 pass("1x1x1")
-pass("5x4x3" BACKENDS "eigen" "eigexed")
+pass("5x4x3" BACKENDS "eigen" "eigexed" "armadilloxed")
 pass("kelvin_unit_2x1x0" BACKENDS "mp_units_eigen")
-pass("values_5x4x0" BACKENDS "eigen" "eigexed")
+pass("values_5x4x0" BACKENDS "eigen" "eigexed" "armadilloxed")

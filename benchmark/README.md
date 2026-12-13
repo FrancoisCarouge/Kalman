@@ -1,5 +1,45 @@
 # Benchmarks
 
+## Dimensions
+
+The [dimension benchmarks](https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark/dimension) measure the prediction and update times of four forms of filter, per backend, over a grid of state dimensions and of output dimensions, the input of the dimension of the output where the form has one, with [nanobench](https://github.com/martinus/nanobench). Their surfaces show how a filter scales with its dimensions and, compared to the committed measurements, regressions.
+
+| Form | Filter |
+| --- | --- |
+| `kf` | The linear filter with an input, `x_z_u_p_q_r_h_f_g`. |
+| `ekf` | The extended filter of callable process uncertainty, output model, state transition, transition, and observation, `x_z_p_qq_r_hh_ff_tt_oo`. |
+| `kf_arguments` | The linear filter with an input and a time step argument to its prediction and update, `x_z_u_p_q_r_h_f_g_us_ps`. |
+| `kf_callables` | The linear filter with an input, and callable process uncertainty, state transition, and input control, `x_z_u_p_qq_r_ff_gg`. |
+
+| Backend | Linear algebra |
+| --- | --- |
+| `armadilloxed` | Armadillo, typed. |
+| `eigen` | Eigen. |
+| `eigexed` | Eigen, typed. |
+| `mp_units_eigen` | Eigen, typed with mp-units length quantities. |
+
+![Eigen Linear Filter Dimensions](https://raw.githubusercontent.com/FrancoisCarouge/Kalman/master/benchmark/dimension/eigen_kf.svg)
+
+Each backend's `dimension/<backend>_<form>.csv` holds a row per state and output dimension:
+
+| Column | Measure |
+| --- | --- |
+| `state`, `size` | The dimensions of the state, and of the output and input. |
+| `time (ns)` | Median time per call, of the prediction then of the update. |
+| `error (%)` | Median absolute percentage error of the time. |
+| `instructions` | Median instructions per call, where the hardware performance counters are available, `-` otherwise. |
+
+One driver per backend, form, and state dimension sweeps the output and input dimensions. Measure, with a limited parallelism, each of the larger drivers taking gigabytes of memory to compile:
+
+```shell
+git clone --depth 1 "https://github.com/FrancoisCarouge/Kalman"
+cmake -S "Kalman" -B "build" -DCMAKE_BUILD_TYPE="Release" -DBUILD_BENCHMARKING=ON
+cmake --build "build" --parallel 4
+ctest --test-dir "build" --tests-regex "_dimension_.*_bench$" --output-on-failure
+```
+
+The tests run serially, and write each backend's measurements and, with [gnuplot](http://www.gnuplot.info), their `dimension/<backend>_<form>.svg` surfaces. Without `BUILD_BENCHMARKING`, only the state dimension two and the output and input dimensions one and two are measured, into the build tree.
+
 ## Embedded Footprint
 
 The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtml) measures the flash, RAM, and worst-case stack sizes of one filter step, one prediction and one update, for the [filter configurations](https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark/footprint), per update form policy and optimization level, on a bare-metal Arm Cortex-M4 target.
