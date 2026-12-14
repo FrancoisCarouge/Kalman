@@ -36,6 +36,10 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @brief Indexed-based linear algebra with mp-units with a compile-time
 //! sparsity pattern implementation.
+//!
+//! @details There is no `matrix` nor vector alias without a sparsity pattern,
+//! which would store every element: name the pattern of each matrix and vector,
+//! `sparse::dense` included.
 
 #include "fcarouge/sparse.hpp"
 #include "fcarouge/typed_linear_algebra.hpp"
@@ -46,30 +50,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/mp_units.hpp"
 
 #include <mp-units/framework/customization_points.h>
-
-#include <tuple>
-
-namespace fcarouge {
-//! @brief Quantity matrix with mp-units, without structural zeros.
-template <typename Representation, typename RowIndexes, typename ColumnIndexes>
-using matrix =
-    typed_sparse_matrix<Representation,
-                        sparse::dense<std::tuple_size_v<RowIndexes>,
-                                      std::tuple_size_v<ColumnIndexes>>,
-                        RowIndexes, ColumnIndexes>;
-
-//! @brief Quantity column vector with mp-units, without structural zeros.
-template <typename Representation, typename... Types>
-using column_vector =
-    typed_sparse_column_vector<Representation,
-                               sparse::dense<sizeof...(Types), 1>, Types...>;
-
-//! @brief Quantity row vector with mp-units, without structural zeros.
-template <typename Representation, typename... Types>
-using row_vector =
-    typed_sparse_row_vector<Representation, sparse::dense<1, sizeof...(Types)>,
-                            Types...>;
-} // namespace fcarouge
 
 // The fcarouge::typed_matrix does not expose the `value_type`/`element_type`
 // names the library detects automatically, so map its underlying type

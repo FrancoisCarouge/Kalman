@@ -36,8 +36,10 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-template <auto Size> using vector = column_vector<double, Size>;
-template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
+template <auto Size>
+using vector = typed_sparse_matrix<double, sparse::dense<Size, 1>>;
+template <auto Row, auto Column>
+using matrix = typed_sparse_matrix<double, sparse::dense<Row, Column>>;
 using transition_matrix =
     typed_sparse_matrix<double, sparse::upper_triangular<2>>;
 using observation_matrix =

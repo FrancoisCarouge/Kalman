@@ -39,7 +39,8 @@ namespace fcarouge::test {
 namespace {
 using literals::operator""_o;
 
-template <auto Size> using vector = column_vector<double, Size>;
+template <auto Size>
+using vector = typed_sparse_matrix<double, sparse::dense<Size, 1>>;
 using transition_matrix =
     typed_sparse_matrix<double, sparse::upper_triangular<2>>;
 using observation_matrix =

@@ -36,6 +36,9 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
+template <auto Row, auto Column>
+using matrix = typed_sparse_matrix<double, sparse::dense<Row, Column>>;
+
 //! @test Verifies the division by a rectangular denominator, from which the
 //! filter deduces the types of its characteristics, solves `X * rhs = lhs`.
 [[maybe_unused]] const auto test{[] -> int {
@@ -44,20 +47,20 @@ namespace {
   }};
 
   // A denominator of more rows than columns: the quotient of two vectors.
-  const column_vector<double, 3> numerator{1., 2., 3.};
-  const column_vector<double, 2> vector{1., 1.};
-  const matrix<double, 3, 2> tall{numerator / vector};
-  const column_vector<double, 3> tall_product{tall * vector};
+  const matrix<3, 1> numerator{1., 2., 3.};
+  const matrix<2, 1> vector{1., 1.};
+  const matrix<3, 2> tall{numerator / vector};
+  const matrix<3, 1> tall_product{tall * vector};
 
   assert(near(tall_product(0), 1.));
   assert(near(tall_product(1), 2.));
   assert(near(tall_product(2), 3.));
 
   // A denominator of fewer rows than columns.
-  const matrix<double, 2, 2> proportional{{2., 4.}, {3., 6.}};
-  const row_vector<double, 2> row{1., 2.};
-  const column_vector<double, 2> wide{proportional / row};
-  const matrix<double, 2, 2> wide_product{wide * row};
+  const matrix<2, 2> proportional{{2., 4.}, {3., 6.}};
+  const matrix<1, 2> row{1., 2.};
+  const matrix<2, 1> wide{proportional / row};
+  const matrix<2, 2> wide_product{wide * row};
 
   assert(near(wide(0), 2.));
   assert(near(wide(1), 3.));
@@ -65,8 +68,8 @@ namespace {
   assert(near(wide_product(1, 1), 6.));
 
   // A scalar by a column vector.
-  const column_vector<double, 4> ones{1., 1., 1., 1.};
-  const row_vector<double, 4> scalar{6. / ones};
+  const matrix<4, 1> ones{1., 1., 1., 1.};
+  const matrix<1, 4> scalar{6. / ones};
   const double scalar_product{scalar * ones};
 
   assert(near(scalar_product, 6.));

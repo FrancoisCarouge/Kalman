@@ -46,8 +46,11 @@ using mp_units::si::unit_symbols::s;
 
 using position = quantity<m>;
 using velocity = quantity<m / s>;
-using motion = column_vector<double, position, velocity>;
-using covariance = matrix<double, motion::row_indexes, motion::row_indexes>;
+using motion =
+    typed_sparse_column_vector<double, sparse::dense<2, 1>, position, velocity>;
+using covariance =
+    typed_sparse_matrix<double, sparse::dense<2, 2>, motion::row_indexes,
+                        motion::row_indexes>;
 using observation =
     typed_sparse_matrix<double, sparse::pattern{sparse::shape<1, 2>, {{0}}},
                         std::tuple<position>,

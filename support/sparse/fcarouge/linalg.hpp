@@ -36,31 +36,14 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @brief Scalar type linear algebra with a compile-time sparsity pattern
 //! implementation.
+//!
+//! @details There is no `matrix` nor vector alias without a sparsity pattern,
+//! which would store every element: name the pattern of each matrix and vector,
+//! `sparse::dense` included.
 
 #include "fcarouge/kalman_sparse.hpp"
 #include "fcarouge/kalman_typed_linear_algebra.hpp"
 #include "fcarouge/sparse.hpp"
 #include "fcarouge/typed_linear_algebra.hpp"
-
-#include <cstddef>
-
-namespace fcarouge {
-//! @name Types
-//! @{
-
-//! @brief Scalar type matrix without structural zeros.
-template <typename Type = double, std::size_t Row = 1, std::size_t Column = 1>
-using matrix = typed_sparse_matrix<Type, sparse::dense<Row, Column>>;
-
-//! @brief Scalar type column vector without structural zeros.
-template <typename Type = double, std::size_t Row = 1>
-using column_vector = matrix<Type, Row, 1>;
-
-//! @brief Scalar type row vector without structural zeros.
-template <typename Type = double, std::size_t Column = 1>
-using row_vector = matrix<Type, 1, Column>;
-
-//! @}
-} // namespace fcarouge
 
 #endif // FCAROUGE_LINALG_HPP
