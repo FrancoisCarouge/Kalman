@@ -92,7 +92,10 @@ using command = quantity<steering[one]>;
 //! @brief The quantity common to the frequency deviation and the steering [1].
 using ratio = quantity<mp_units::dimensionless[one]>;
 
-template <typename... Types> using vector = column_vector<double, Types...>;
+template <typename... Types>
+using vector =
+    typed_sparse_column_vector<double, sparse::dense<sizeof...(Types), 1>,
+                               Types...>;
 //! @brief The clock's error, the state X: its time deviation [s], frequency
 //! deviation [1], and aging [s^-1].
 using clock_error = vector<deviation, frequency, quantity<aging[one / s]>>;
@@ -106,8 +109,15 @@ using reciprocal_error = std::tuple<quantity<one / time_deviation[s]>,
                                     quantity<one / aging[one / s]>>;
 //! @brief A covariance of the error: the element of a row and a column is the
 //! product of the error elements they index.
-using error_covariance =
-    matrix<double, clock_error::row_indexes, clock_error::row_indexes>;
+template <auto Pattern>
+using covariance =
+    typed_sparse_matrix<double, Pattern, clock_error::row_indexes,
+                        clock_error::row_indexes>;
+//! @brief The covariance of independent errors, such as the initial ones.
+using independent_covariance = covariance<sparse::diagonal<3>>;
+//! @brief The covariance of correlated errors: each deviation integrates the
+//! next one, and its error with it.
+using error_covariance = covariance<sparse::dense<3, 3>>;
 //! @brief The state transition F: the derivatives of the error by the error.
 //! The elements below its diagonal are structural zeros, `0_o`: they take no
 //! memory nor operation, and writing one does not compile.
@@ -170,7 +180,9 @@ using steering_control =
 //! Seven of the fifteen elements of the state transition F, output model H, and
 //! input control G are zeros, known before the program runs. Each matrix has a
 //! compile-time sparsity pattern, and neither stores nor multiplies its zeros.
-//! The estimate uncertainty P is dense: the first prediction fills it.
+//! The estimate uncertainty P starts diagonal, and the first prediction fills
+//! it: the aging's error alone reaches every element of F P F^T. The process
+//! uncertainty Q is full for the same reason.
 //!
 //! After four days, the receiver loses GPS for two days. Without an output to
 //! update with, the filter only predicts: the holdover. It keeps steering from
@@ -208,13 +220,11 @@ using steering_control =
       // The input U: the steering of the clock's frequency [1].
       input<command>,
       // The estimate uncertainty P: 1 μs, 1e-10, and 5e-17 s^-1, squared.
-      estimate_uncertainty{[]() -> error_covariance {
-        error_covariance value;
-        value.at<0, 0>(pow<2>(time_deviation)(1e-12 * s2));
-        value.at<1, 1>(pow<2>(frequency_deviation)(1e-20 * one));
-        value.at<2, 2>(pow<2>(aging)(25e-34 / s2));
-        return value;
-      }()},
+      // Initially independent, the errors correlate from the first prediction.
+      estimate_uncertainty{sparse::make_matrix<independent_covariance>(
+          pow<2>(time_deviation)(1e-12 * s2), 0_o, 0_o,       //
+          0_o, pow<2>(frequency_deviation)(1e-20 * one), 0_o, //
+          0_o, 0_o, pow<2>(aging)(25e-34 / s2))},
       // The process uncertainty Q: the noises integrated over the time step.
       process_uncertainty{[&]() -> error_covariance {
         const auto time_frequency{(frequency_walk * pow<2>(time_step) / 2.) +

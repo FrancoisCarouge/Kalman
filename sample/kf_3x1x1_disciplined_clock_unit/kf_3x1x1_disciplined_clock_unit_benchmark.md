@@ -2,8 +2,8 @@ The [benchmark](https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark#
 
 | Metric | mp_units_sparse |
 | :-- | --: |
-| `predict` time (ns) | 7.30 ± 3.87 % |
-| `update` time (ns) | 11.31 ± 5.86 % |
-| Compile time (s) | 4.51 |
+| `predict` time (ns) | 7.02 ± 2.91 % |
+| `update` time (ns) | 10.89 ± 1.11 % |
+| Compile time (s) | 4.01 |
 | Flash (B) | 7121 |
 | RAM (B) | 20 |
