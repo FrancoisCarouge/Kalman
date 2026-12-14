@@ -34,6 +34,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <cassert>
 #include <cmath>
+#include <cstddef>
 
 namespace fcarouge::test {
 namespace {
@@ -41,40 +42,54 @@ using literals::operator""_o;
 
 template <auto Size>
 using vector = typed_sparse_matrix<double, sparse::dense<Size, 1>>;
-using transition_matrix =
-    typed_sparse_matrix<double, sparse::upper_triangular<2>>;
+template <auto Row, auto Column>
+using matrix = typed_sparse_matrix<double, sparse::dense<Row, Column>>;
+using diagonal = typed_sparse_matrix<double, sparse::diagonal<3>>;
 using observation_matrix =
-    typed_sparse_matrix<double, sparse::pattern{sparse::shape<1, 2>, {{1}}}>;
+    typed_sparse_matrix<double, sparse::banded<2, 3, 0, 0>>;
 using control_matrix =
-    typed_sparse_matrix<double, sparse::pattern{sparse::shape<2, 1>, {{1}}}>;
+    typed_sparse_matrix<double, sparse::pattern{sparse::shape<3, 1>, {{2}}}>;
 
-//! @test Verifies the update of a filter of structured models against its
-//! equations, for an output model observing the second state: the product of
-//! the gain by the output model does not store the diagonal of the identity.
+//! @test Verifies the update of a filter of sparse models and two outputs
+//! against its equations: its estimate uncertainty is updated through the
+//! identity, of a stored diagonal only.
 [[maybe_unused]] const auto test{[] -> int {
   const auto near{[](const double &value, const double &expected) -> bool {
     return std::abs(value - expected) < 1e-12;
   }};
 
   kalman filter{
-      state{vector<2>{1., 2.}},
-      output<double>,
+      state{vector<3>{0., 0., 0.}},
+      output<vector<2>>,
       input<double>,
-      estimate_uncertainty{{2., 1.}, {1., 3.}},
-      process_uncertainty{{1., 0.}, {0., 1.}},
-      output_uncertainty{1.},
-      output_model{sparse::make_matrix<observation_matrix>(0_o, 1.)},
-      state_transition{sparse::make_matrix<transition_matrix>(1., 1., 0_o, 1.)},
-      input_control{sparse::make_matrix<control_matrix>(0_o, 1.)}};
+      estimate_uncertainty{{3., 0., 1.}, {0., 1., 1.}, {1., 1., 4.}},
+      process_uncertainty{{1., 0., 0.}, {0., 1., 0.}, {0., 0., 1.}},
+      output_uncertainty{{1., 0.}, {0., 1.}},
+      output_model{
+          sparse::make_matrix<observation_matrix>(1., 0_o, 0_o, 0_o, 1., 0_o)},
+      state_transition{sparse::make_matrix<diagonal>(1., 0_o, 0_o, 0_o, 1., 0_o,
+                                                     0_o, 0_o, 1.)},
+      input_control{sparse::make_matrix<control_matrix>(0_o, 0_o, 1.)}};
 
-  filter.update(6.);
+  filter.update(4., 2.);
 
-  assert(near(filter.s(), 4.));
-  assert(near(filter.y(), 4.));
-  assert(near(filter.k()[0], 0.25) && near(filter.k()[1], 0.75));
-  assert(near(filter.x()[0], 2.) && near(filter.x()[1], 5.));
-  assert(near(filter.p()(0, 0), 1.75) && near(filter.p()(0, 1), 0.25));
-  assert(near(filter.p()(1, 0), 0.25) && near(filter.p()(1, 1), 0.75));
+  const matrix<3, 2> gain{{0.75, 0.}, {0., 0.5}, {0.25, 0.5}};
+  const matrix<3, 3> uncertainty{
+      {0.75, 0., 0.25}, {0., 0.5, 0.5}, {0.25, 0.5, 3.25}};
+
+  for (std::size_t i{0}; i < 3; ++i) {
+    for (std::size_t j{0}; j < 2; ++j) {
+      assert(near(filter.k()(i, j), gain(i, j)));
+    }
+
+    for (std::size_t j{0}; j < 3; ++j) {
+      assert(near(filter.p()(i, j), uncertainty(i, j)));
+    }
+  }
+
+  assert(near(filter.x()[0], 3.));
+  assert(near(filter.x()[1], 1.));
+  assert(near(filter.x()[2], 2.));
 
   return 0;
 }()};

@@ -87,15 +87,22 @@ convert(const row_list<Element, Rows, Columns> &value) -> To {
   return value.template to<To>();
 }
 
-// The filter member type of a declared model: the type of its value when
-// structured, which converting to the deduced type would lose, otherwise the
-// deduced type. A value not convertible to the deduced type, such as of other
-// units, is still rejected.
-template <typename Value, typename Deduced>
+// Whether the type is a matrix or a vector, rather than a scalar. Its elements
+// are read as constants: a structural zero has no reference.
+template <typename Type>
+concept composite =
+    indexable<const Type> || not std::same_as<element<Type, 0>, void>;
+
+// The filter member type of a declared model: the evaluated type of its value
+// when it is a narrower matrix than the deduced type, which it converts to but
+// not from, such as a matrix with structural zeros. Otherwise the deduced type.
+template <typename Value, typename Deduced,
+          typename Evaluated = evaluate<Value>>
 using model =
-    std::conditional_t<structured<Value> &&
-                           std::is_constructible_v<Deduced, const Value &>,
-                       Value, Deduced>;
+    std::conditional_t<composite<Evaluated> &&
+                           std::is_convertible_v<Evaluated, Deduced> &&
+                           not std::is_convertible_v<Deduced, Evaluated>,
+                       Evaluated, Deduced>;
 
 // The filter builder helps in selecting the filter type from the
 // characteristics declared by the caller. The filter builder also helps in

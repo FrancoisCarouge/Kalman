@@ -65,7 +65,7 @@ using transition =
                         motion::row_indexes,
                         std::tuple<quantity<one / m>, quantity<one / m>>>;
 
-//! @test Verifies a structured state transition of other units than those of
+//! @test Verifies a sparse state transition of other units than those of
 //! the quotient of the state by the state is rejected.
 [[maybe_unused]] const kalman filter{state{motion{0. * m, 0. * m / s}},
                                      output<position>,

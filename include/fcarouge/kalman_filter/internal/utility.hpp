@@ -430,13 +430,6 @@ template <typename Type> struct evaluates {
 //! @brief Evaluator helper type.
 template <typename Type> using evaluate = std::invoke_result_t<evaluates<Type>>;
 
-//! @brief Linear algebra structure specialization point.
-//!
-//! @details Whether the type of a matrix carries a structure, such as the
-//! positions of its structural zeros, that the types deduced from the state,
-//! output, and input do not. A filter keeps the type of a structured model.
-template <typename Type> inline constexpr bool structured{false};
-
 template <typename Type> struct not_implemented;
 
 //! @brief Linear algebra transposes specialization point.

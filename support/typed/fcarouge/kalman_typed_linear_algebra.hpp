@@ -65,12 +65,6 @@ struct transposes<typed_matrix<Matrix, RowIndexes, ColumnIndexes>> {
   }
 };
 
-//! @brief Specialization of the structure: that of the underlying matrix.
-template <typename Matrix, typename RowIndexes, typename ColumnIndexes>
-inline constexpr bool
-    structured<typed_matrix<Matrix, RowIndexes, ColumnIndexes>>{
-        structured<Matrix>};
-
 //! @name Algebraic Named Values
 //! @{
 

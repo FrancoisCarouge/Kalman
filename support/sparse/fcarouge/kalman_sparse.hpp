@@ -39,7 +39,7 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @details Specializes the filter's linear algebra customization points for
 //! the sparse matrix of the Sparse Linear Algebra library: the transposition,
-//! and the named algebraic values, each of the matrix's own pattern. Completes
+//! and the named algebraic values. Completes
 //! its division, of a square denominator only, with the rectangular division
 //! the filter's characteristic types are deduced from.
 
@@ -47,8 +47,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <algorithm>
-#include <cstddef>
-#include <utility>
 
 namespace fcarouge::kalman_filter::internal {
 //! @brief Specialization of the transposes.
@@ -60,45 +58,20 @@ struct transposes<sparse_matrix<Type, Pattern>> {
   }
 };
 
-//! @brief Specialization of the structure: the sparsity pattern.
-template <typename Type, auto Pattern>
-inline constexpr bool structured<sparse_matrix<Type, Pattern>>{true};
-
-//! @brief The count of positions of the main diagonal of the pattern.
-template <auto Pattern>
-inline constexpr std::size_t diagonal_size{
-    std::min(Pattern.rows, Pattern.columns)};
-
-//! @brief Whether the pattern stores every position of its main diagonal.
-template <auto Pattern>
-inline constexpr bool stores_diagonal{[] -> bool {
-  for (std::size_t index{0}; index < diagonal_size<Pattern>; ++index) {
-    if (not Pattern.stores(index, index)) {
-      return false;
-    }
-  }
-
-  return true;
-}()};
-
 //! @name Algebraic Named Values
 //! @{
 
 //! @brief The one matrix specialization.
 //!
-//! @details Of the matrix's own pattern, which must store its main diagonal:
-//! a pattern without a diagonal position has no one matrix.
+//! @details Of the shape of the matrix, whatever its pattern: only its main
+//! diagonal is stored, the other elements are structural zeros.
 template <typename Type, auto Pattern>
-  requires stores_diagonal<Pattern>
 struct ones<sparse_matrix<Type, Pattern>> {
-  [[nodiscard]] static constexpr auto operator()()
-      -> sparse_matrix<Type, Pattern> {
-    sparse_matrix<Type, Pattern> result;
+  [[nodiscard]] static constexpr auto operator()() {
+    sparse_matrix<Type, sparse::banded<Pattern.rows, Pattern.columns, 0, 0>>
+        result;
 
-    [&result]<std::size_t... Indexes>(
-        [[maybe_unused]] std::index_sequence<Indexes...> indexes) -> void {
-      ((result.template at<Indexes, Indexes>() = Type{1}), ...);
-    }(std::make_index_sequence<diagonal_size<Pattern>>{});
+    std::ranges::fill(result.data(), Type{1});
 
     return result;
   }

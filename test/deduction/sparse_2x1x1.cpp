@@ -32,12 +32,10 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/kalman.hpp"
 #include "fcarouge/linalg.hpp"
 
-#include <cassert>
+#include <concepts>
 
 namespace fcarouge::test {
 namespace {
-using literals::operator""_o;
-
 template <auto Size>
 using vector = typed_sparse_matrix<double, sparse::dense<Size, 1>>;
 template <auto Row, auto Column>
@@ -49,37 +47,32 @@ using observation_matrix =
 using control_matrix =
     typed_sparse_matrix<double, sparse::pattern{sparse::shape<2, 1>, {{1}}}>;
 
-//! @test Verifies the prediction of a filter of structured models against its
-//! equations, X = F.X + G.U and P = F.P.Fᵀ + Q, and its models set from values
-//! of their types.
-[[maybe_unused]] const auto test{[] -> int {
-  kalman filter{
-      state{vector<2>{1., 2.}},
-      output<double>,
-      input<double>,
-      estimate_uncertainty{{2., 1.}, {1., 3.}},
-      process_uncertainty{{1., 0.}, {0., 1.}},
-      output_uncertainty{1.},
-      output_model{sparse::make_matrix<observation_matrix>(1., 0_o)},
-      state_transition{sparse::make_matrix<transition_matrix>(1., 1., 0_o, 1.)},
-      input_control{sparse::make_matrix<control_matrix>(0_o, 1.)}};
+template <typename OutputModel, typename StateTransition, typename InputControl>
+using filter =
+    decltype(kalman{state{vector<2>{0., 0.}}, output<double>, input<double>,
+                    estimate_uncertainty{{1., 0.}, {0., 1.}},
+                    process_uncertainty{{1., 0.}, {0., 1.}},
+                    output_uncertainty{1.}, output_model{OutputModel{}},
+                    state_transition{StateTransition{}},
+                    input_control{InputControl{}}});
 
-  filter.predict(2.);
+//! @test Verifies the filter keeps the types of its models with structural
+//! zeros, and only theirs: the other characteristics are of the deduced types.
+static_assert(
+    std::same_as<filter<observation_matrix, transition_matrix, control_matrix>,
+                 kalman<kf::x_z_u_p_q_r_h_f_g<
+                     vector<2>, double, double, kf::policies<>,
+                     observation_matrix, transition_matrix, control_matrix>>>);
+static_assert(std::same_as<filter<observation_matrix, transition_matrix,
+                                  control_matrix>::estimate_uncertainty,
+                           matrix<2, 2>>);
+static_assert(std::same_as<filter<observation_matrix, transition_matrix,
+                                  control_matrix>::gain,
+                           vector<2>>);
 
-  assert((filter.x() == vector<2>{3., 4.}));
-  assert((filter.p() == matrix<2, 2>{{8., 4.}, {4., 4.}}));
-
-  filter.f(sparse::make_matrix<transition_matrix>(1., 0.5, 0_o, 1.));
-  filter.g(sparse::make_matrix<control_matrix>(0_o, 2.));
-  filter.predict(1.);
-
-  assert(
-      (filter.f() == sparse::make_matrix<transition_matrix>(1., 0.5, 0_o, 1.)));
-  assert((filter.g() == sparse::make_matrix<control_matrix>(0_o, 2.)));
-  assert((filter.x() == vector<2>{5., 6.}));
-  assert((filter.p() == matrix<2, 2>{{14., 6.}, {6., 5.}}));
-
-  return 0;
-}()};
+//! @test Verifies the models without structural zeros are of the deduced types.
+static_assert(
+    std::same_as<filter<matrix<1, 2>, matrix<2, 2>, vector<2>>,
+                 kalman<kf::x_z_u_p_q_r_h_f_g<vector<2>, double, double>>>);
 } // namespace
 } // namespace fcarouge::test
