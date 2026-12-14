@@ -4,6 +4,10 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- Disciplined clock sample.
+
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.
