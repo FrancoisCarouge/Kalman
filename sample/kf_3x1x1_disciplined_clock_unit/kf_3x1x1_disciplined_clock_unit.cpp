@@ -48,6 +48,14 @@ namespace {
 //! @brief Each is a quantity kind of its own: a steering is never substituted
 //! for a frequency deviation, both dimensionless, nor a time deviation for a
 //! duration, both in seconds.
+//!
+//! @details The frequency deviation is fractional, as in the references: the
+//! difference of the clock's frequency f from its nominal frequency f0,
+//! relative to the nominal one, (f - f0) / f0, in hertz per hertz. It is also
+//! the rate of the time deviation, the seconds gained per second. Its unit is
+//! therefore one, whatever the nominal frequency. The steering is fractional
+//! too, and the aging is the change of the frequency deviation per second
+//! [s^-1].
 //! @{
 constexpr struct time_deviation
     : mp_units::quantity_spec<mp_units::isq::time, mp_units::strict_kind> {
@@ -134,8 +142,9 @@ using steering_control = matrix<double, clock_error::row_indexes,
 //! but its frequency is slightly off and slowly ages. A disciplined clock
 //! combines both. Every 100 s, the filter compares the clock to the receiver
 //! and estimates the clock's time deviation x [s], frequency deviation y [1],
-//! and aging d [s^-1]. The estimate steers the clock's frequency by u [1], the
-//! input:
+//! and aging d [s^-1]. The frequency deviation is relative to the nominal
+//! frequency, without unit: a clock with y = 1e-9 gains a nanosecond every
+//! second. The estimate steers the clock's frequency by u [1], the input:
 //!
 //! @image html kf_3x1x1_disciplined_clock_unit_layout.svg
 //!
