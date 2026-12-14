@@ -221,6 +221,7 @@ var NAVTREEINDEX1 =
 "identity__transition__1x1x0_8cpp_source.xhtml":[16,0,3,16,24],
 "index.xhtml":[],
 "index.xhtml":[0],
+"index.xhtml#adapters":[0,2,7],
 "index.xhtml#autotoc_md4x1-nonlinear-dynamic-model-extended-filter":[0,1,1],
 "index.xhtml#autotoc_md6x2-constant-acceleration-dynamic-model-filter":[0,1,0],
 "index.xhtml#characteristics":[0,2,6,3,0],
@@ -230,9 +231,9 @@ var NAVTREEINDEX1 =
 "index.xhtml#contributors-1":[0,3,9],
 "index.xhtml#corporations--institutions":[0,3,10,0],
 "index.xhtml#declaration":[0,2,6,0],
-"index.xhtml#decorators":[0,2,8],
+"index.xhtml#decorators":[0,2,9],
 "index.xhtml#definitions":[0,3,5],
-"index.xhtml#format":[0,2,7],
+"index.xhtml#format":[0,2,8],
 "index.xhtml#include":[0,2,2],
 "index.xhtml#individuals":[0,3,10,1],
 "index.xhtml#installation--usage":[0,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "index.xhtml#namespace":[0,2,4],
 "index.xhtml#performance":[0,3,4],
 "index.xhtml#policies":[0,2,6,3,2],
-"index.xhtml#projects":[0,3,6],
-"index.xhtml#public-api":[0,2,3]
+"index.xhtml#projects":[0,3,6]
 };

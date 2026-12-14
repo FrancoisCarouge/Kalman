@@ -22,6 +22,7 @@ var index =
           [ "Policies", "index.xhtml#policies", null ]
         ] ]
       ] ],
+      [ "Adapters", "index.xhtml#adapters", null ],
       [ "Format", "index.xhtml#format", null ],
       [ "Decorators", "index.xhtml#decorators", null ]
     ] ],

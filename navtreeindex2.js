@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"index.xhtml#public-api":[0,2,3],
 "index.xhtml#reference":[0,2],
 "index.xhtml#resources":[0,3,7],
 "index.xhtml#samples-1":[0,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a30451ab2a48310dcb408e15abf107bcb":[13,0,0,1,0,66],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a30f2040f6fff602de4ad88e29134a55e":[13,0,0,1,0,68],
 "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a35a41ff99d9716fe5b0757e207df8e43":[13,0,0,1,0,47],
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a37536dd9550790894dd0aaf5ce4f7a42":[13,0,0,1,0,52],
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a4068b1c9fccd8430ba93bad285282ad2":[13,0,0,1,0,22]
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a37536dd9550790894dd0aaf5ce4f7a42":[13,0,0,1,0,52]
 };

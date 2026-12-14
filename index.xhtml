@@ -280,7 +280,7 @@ Include</h2>
 </div><!-- fragment --><p>The library is header-only. A single-header amalgamation, <span class="tt">kalman.h</span>, is also <a href="https://francoiscarouge.github.io/Kalman/amalgamate/fcarouge/kalman.h">published</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="public-api"></a>
 Public API</h2>
-<p><img src="https://francoiscarouge.github.io/Kalman/kalman/api.svg" alt="The public API of Kalman: the named arguments and policies configuring the kalman class template, its member types, characteristics, and modifiers, the print decorator, the standard formatter, and the linear algebra backend a user supplies." style="pointer-events: none;" class="inline"/></p>
+<p><img src="https://francoiscarouge.github.io/Kalman/kalman/api.svg" alt="The public API of Kalman: the named arguments and policies configuring the kalman class template, its member types, characteristics, and modifiers, the print decorator, the formatter adapting it to the standard library, and the linear algebra backend a user supplies." style="pointer-events: none;" class="inline"/></p>
 <p>Every public class, function, type, and constant of the library at a glance, with what a linear algebra backend supplies, detailed in the reference below.</p>
 <h2 class="doxsection"><a class="anchor" id="namespace"></a>
 Namespace</h2>
@@ -432,6 +432,14 @@ Policies</h4>
 <td class="markdownTableBodyNone"><span class="tt">floors{σ...}</span>  </td><td class="markdownTableBodyNone">Keeps each state variance at least <em>σ²</em> after each update and prediction, one standard deviation <em>σ</em> per state in its units: a runtime value, or a compile-time constant <span class="tt">cw&lt;σ&gt;</span> without storage. Useful when a variance would otherwise collapse, an overconfident filter ignoring new outputs, for example under model errors or for weakly observable states.  </td></tr>
 </table>
 <p>Without an update form policy, the filter updates the estimate uncertainty in the Joseph form: declaring <span class="tt">joseph_form</span> is the default filter, of the same type. The update forms agree in exact arithmetic since the filter computes the optimal gain: they trade numerical robustness for cost. A filter declares at most one update form, one symmetrization, and one floors. The symmetrization keeps the diagonal of the estimate uncertainty, which the floors change alone: their order does not matter.</p>
+<h2 class="doxsection"><a class="anchor" id="adapters"></a>
+Adapters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Adapter  </th><th class="markdownTableHeadNone">Definition  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">std::formatter</span>  </td><td class="markdownTableBodyNone">See <a class="el" href="#format" title="Format">Format</a>.  </td></tr>
+</table>
 <h2 class="doxsection"><a class="anchor" id="format"></a>
 Format</h2>
 <p>A specialization of the standard formatter is provided for the filter. Use <span class="tt">std::format</span> to store a formatted representation of all of the characteristics of the filter in a new string. Standard format parameters to be supported. Hosted implementation only.</p>
