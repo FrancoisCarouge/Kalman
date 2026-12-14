@@ -39,7 +39,10 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::kalman_filter::internal {
 template <typename State, typename Output, typename Input,
-          typename Policies = policies<>>
+          typename Policies = policies<>,
+          typename OutputModel = evaluate<quotient<Output, State>>,
+          typename StateTransition = evaluate<quotient<State, State>>,
+          typename InputControl = evaluate<quotient<State, Input>>>
 struct x_z_u_p_q_r_h_f_g {
   using state = State;
   using output = Output;
@@ -47,9 +50,9 @@ struct x_z_u_p_q_r_h_f_g {
   using estimate_uncertainty = ᴀʙᵀ<state, state>;
   using process_uncertainty = ᴀʙᵀ<state, state>;
   using output_uncertainty = ᴀʙᵀ<output, output>;
-  using state_transition = evaluate<quotient<state, state>>;
-  using output_model = evaluate<quotient<output, state>>;
-  using input_control = evaluate<quotient<state, input>>;
+  using state_transition = StateTransition;
+  using output_model = OutputModel;
+  using input_control = InputControl;
   using innovation = evaluate<difference<output, output>>;
   using innovation_uncertainty = output_uncertainty;
   using update_types = std::tuple<>;
@@ -74,7 +77,9 @@ struct x_z_u_p_q_r_h_f_g {
     requires(
         list_initializes<output, decltype(output_z), decltype(outputs_z)...>)
   {
-    const auto &i{make_one<evaluate<product<gain, output_model>>>()};
+    // The identity of the estimate uncertainty's rows: the product of the gain
+    // by a structured output model may not store its diagonal.
+    const auto &i{make_one<evaluate<quotient<state, state>>>()};
     z = output{output_z, outputs_z...};
     s = h * p * t(h) + r;
     k = p * t(h) / s;

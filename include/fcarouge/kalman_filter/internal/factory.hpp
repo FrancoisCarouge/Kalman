@@ -87,6 +87,16 @@ convert(const row_list<Element, Rows, Columns> &value) -> To {
   return value.template to<To>();
 }
 
+// The filter member type of a declared model: the type of its value when
+// structured, which converting to the deduced type would lose, otherwise the
+// deduced type. A value not convertible to the deduced type, such as of other
+// units, is still rejected.
+template <typename Value, typename Deduced>
+using model =
+    std::conditional_t<structured<Value> &&
+                           std::is_constructible_v<Deduced, const Value &>,
+                       Value, Deduced>;
+
 // The filter builder helps in selecting the filter type from the
 // characteristics declared by the caller. The filter builder also helps in
 // passing through or ignoring values for the filter construction. Finally the
@@ -1013,7 +1023,11 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
              input_control<G> g) {
-    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
+    using deduced = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
+    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies,
+                                 model<H, typename deduced::output_model>,
+                                 model<F, typename deduced::state_transition>,
+                                 model<G, typename deduced::input_control>>;
 
     return kt{policies,
               typename kt::state{x.value},
