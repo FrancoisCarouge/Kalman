@@ -76,6 +76,7 @@ constexpr struct steering
 } steering;
 //! @}
 
+using literals::operator""_o;
 using mp_units::one;
 using mp_units::quantity;
 using mp_units::si::unit_symbols::d;
@@ -108,14 +109,20 @@ using reciprocal_error = std::tuple<quantity<one / time_deviation[s]>,
 using error_covariance =
     matrix<double, clock_error::row_indexes, clock_error::row_indexes>;
 //! @brief The state transition F: the derivatives of the error by the error.
+//! The elements below its diagonal are structural zeros, `0_o`: they take no
+//! memory nor operation, and writing one does not compile.
 using error_transition =
-    matrix<double, clock_error::row_indexes, reciprocal_error>;
+    typed_sparse_matrix<double, sparse::upper_triangular<3>,
+                        clock_error::row_indexes, reciprocal_error>;
 //! @brief The output model H: the derivatives of the comparison by the error.
 using comparison_model =
-    matrix<double, comparison::row_indexes, reciprocal_error>;
+    typed_sparse_matrix<double, sparse::pattern{sparse::shape<1, 3>, {{0}}},
+                        comparison::row_indexes, reciprocal_error>;
 //! @brief The input control G: the derivatives of the error by the steering.
-using steering_control = matrix<double, clock_error::row_indexes,
-                                std::tuple<quantity<one / steering[one]>>>;
+using steering_control =
+    typed_sparse_matrix<double, sparse::pattern{sparse::shape<3, 1>, {{0}}},
+                        clock_error::row_indexes,
+                        std::tuple<quantity<one / steering[one]>>>;
 
 //! @brief Disciplining a rubidium clock to GPS, through an outage.
 //!
@@ -159,6 +166,11 @@ using steering_control = matrix<double, clock_error::row_indexes,
 //! closed form. The first two densities are read from a clock's Allan variance:
 //! σ1^2 / τ for the white frequency noise, and σ2^2 τ / 3 for the random walk
 //! of the frequency.
+//!
+//! Seven of the fifteen elements of the state transition F, output model H, and
+//! input control G are zeros, known before the program runs. Each matrix has a
+//! compile-time sparsity pattern, and neither stores nor multiplies its zeros.
+//! The estimate uncertainty P is dense: the first prediction fills it.
 //!
 //! After four days, the receiver loses GPS for two days. Without an output to
 //! update with, the filter only predicts: the holdover. It keeps steering from
@@ -229,25 +241,16 @@ using steering_control = matrix<double, clock_error::row_indexes,
       // The output uncertainty R [s^2]:
       output_uncertainty{pow<2>(pulse_deviation)},
       // The output model H: the pulse measures the time deviation only.
-      output_model{[]() -> comparison_model {
-        comparison_model value;
-        value.at<0>(1.);
-        return value;
-      }()},
+      output_model{sparse::make_matrix<comparison_model>(1., 0_o, 0_o)},
       // The state transition F: each deviation integrates the next one.
-      state_transition{[&]() -> error_transition {
-        error_transition value{error_transition::matrix::Identity()};
-        value.at<0, 1>((time_deviation / frequency_deviation)(time_step));
-        value.at<0, 2>((time_deviation / aging)(pow<2>(time_step) / 2.));
-        value.at<1, 2>((frequency_deviation / aging)(time_step));
-        return value;
-      }()},
+      state_transition{sparse::make_matrix<error_transition>(
+          1., (time_deviation / frequency_deviation)(time_step),
+          (time_deviation / aging)(pow<2>(time_step) / 2.),  //
+          0_o, 1., (frequency_deviation / aging)(time_step), //
+          0_o, 0_o, 1.)},
       // The input control G: the steering adds to the clock's frequency.
-      input_control{[&]() -> steering_control {
-        steering_control value;
-        value.at<0>((time_deviation / steering)(time_step));
-        return value;
-      }()}};
+      input_control{sparse::make_matrix<steering_control>(
+          (time_deviation / steering)(time_step), 0_o, 0_o)}};
 
   // The seed of the noises, from the system's entropy source: a blocking
   // input-output operation, out of the real-time verification.

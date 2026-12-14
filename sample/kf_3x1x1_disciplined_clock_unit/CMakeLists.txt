@@ -29,4 +29,4 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
-sample("kf_3x1x1_disciplined_clock_unit" BACKENDS "mp_units_eigen")
+sample("kf_3x1x1_disciplined_clock_unit" BACKENDS "mp_units_sparse")
