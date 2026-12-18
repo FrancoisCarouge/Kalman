@@ -20,8 +20,10 @@ jobs:
         include:
         - { os: 'ubuntu-26.04', cxx: 'clang++-20', cc: 'clang-20', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build' }
         - { os: 'ubuntu-26.04', cxx: 'clang++-21', cc: 'clang-21', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build' }
+        - { os: 'ubuntu-26.04', cxx: 'clang++-23', cc: 'clang-23', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build', llvm: '23', packages: 'clang-23' }
         - { os: 'ubuntu-26.04', cxx: 'g++-14', cc: 'gcc-14', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build' }
         - { os: 'ubuntu-26.04', cxx: 'g++-15', cc: 'gcc-15', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build' }
+        - { os: 'ubuntu-26.04', cxx: 'g++-16', cc: 'gcc-16', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build', packages: 'gcc-16 g++-16' }
         - { os: 'windows-2025', cxx: 'cl', cc: 'cl', generator: 'Visual Studio 18 2026', cpack_generator: 'WIX', config: 'Debug', build_dir: 'D:\b' }
         - { os: 'windows-2025', cxx: 'cl', cc: 'cl', generator: 'Visual Studio 18 2026', cpack_generator: 'WIX', config: 'Release', build_dir: 'D:\b' }
         - { os: 'macos-26', cxx: 'clang++', cc: 'clang', generator: 'Ninja', cpack_generator: 'productbuild', build_dir: 'build' }
@@ -38,6 +40,23 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: 'Install: Latest CMake'
       uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+    - name: 'Install: LLVM repository'
+      if: ${{ matrix.llvm }}
+      env:
+        LLVM: '${{ matrix.llvm }}'
+      run: |
+        sudo install -d -m 0755 /etc/apt/keyrings
+        sudo curl -fsSL -o /etc/apt/keyrings/apt.llvm.org.asc https://apt.llvm.org/llvm-snapshot.gpg.key
+        echo "deb [signed-by=/etc/apt/keyrings/apt.llvm.org.asc] https://apt.llvm.org/resolute/ llvm-toolchain-resolute-${LLVM} main" | sudo tee "/etc/apt/sources.list.d/llvm-${LLVM}.list"
+        sudo apt update
+    - name: 'Install: Packages'
+      if: ${{ matrix.packages }}
+      env:
+        PACKAGES: '${{ matrix.packages }}'
+      run: |
+        sudo apt update
+        read -ra packages <<< "${PACKAGES}"
+        sudo apt install -y "${packages[@]}"
     - name: 'Install: libc++'
       if: ${{ startsWith(matrix.cxx, 'clang++') && runner.os == 'Linux' }}
       run: |
