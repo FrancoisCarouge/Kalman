@@ -28,6 +28,13 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: 'Install: Latest CMake'
       uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+    - name: 'Install: LLVM 23'
+      run: |
+        sudo install -d -m 0755 /etc/apt/keyrings
+        sudo curl -fsSL -o /etc/apt/keyrings/apt.llvm.org.asc https://apt.llvm.org/llvm-snapshot.gpg.key
+        echo 'deb [signed-by=/etc/apt/keyrings/apt.llvm.org.asc] https://apt.llvm.org/resolute/ llvm-toolchain-resolute-23 main' | sudo tee /etc/apt/sources.list.d/llvm-23.list
+        sudo apt update
+        sudo apt install -y clang-23
     # The Memory sanitizer needs the entire program - including the C++
     # standard library - built with MSan instrumentation, or libc++'s own
     # internal state trips false "use-of-uninitialized-value" reports. No
@@ -36,17 +43,17 @@ jobs:
     # https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo.
     - name: 'Compute: Clang version key'
       id: 'clang-version'
-      run: echo "hash=$(clang++-21 --version | sha256sum | cut -d ' ' -f 1)" >> "${GITHUB_OUTPUT}"
+      run: echo "hash=$(clang++-23 --version | sha256sum | cut -d ' ' -f 1)" >> "${GITHUB_OUTPUT}"
     - name: 'Cache: Memory-sanitizer-instrumented libc++'
       id: 'cache-msan-libcxx'
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: '~/msan-libcxx'
-        # Bump the trailing "v1" (and the llvmorg tag cloned below) together
-        # whenever the CI-installed clang++-21 moves to a new LLVM release;
+        # Bump the trailing "v2" (and the llvmorg tag cloned below) together
+        # whenever the CI-installed clang++-23 moves to a new LLVM release;
         # the clang version hash alone only catches apt.llvm.org respinning
         # the *same* release, not a version bump.
-        key: 'msan-libcxx-${{ runner.os }}-${{ steps.clang-version.outputs.hash }}-v1'
+        key: 'msan-libcxx-${{ runner.os }}-${{ steps.clang-version.outputs.hash }}-v2'
     - name: 'Build: Memory-sanitizer-instrumented libc++'
       if: steps.cache-msan-libcxx.outputs.cache-hit != 'true'
       # CXXFLAGS/CFLAGS must NOT carry the job's -fsanitize=memory into this
@@ -62,14 +69,14 @@ jobs:
         CXXFLAGS: ''
         CFLAGS: ''
       run: |
-        git clone --filter=blob:none --sparse --depth 1 --branch llvmorg-21.1.8 \
+        git clone --filter=blob:none --sparse --depth 1 --branch llvmorg-23.1.8 \
           https://github.com/llvm/llvm-project.git '${{ runner.temp }}/llvm-project'
         git -C '${{ runner.temp }}/llvm-project' sparse-checkout set \
           llvm libcxx libcxxabi libunwind runtimes cmake third-party libc
         cmake -S '${{ runner.temp }}/llvm-project/runtimes' -B '${{ runner.temp }}/msan-libcxx-build' \
           -DLLVM_ENABLE_RUNTIMES='libcxx;libcxxabi;libunwind' \
           -C '${{ runner.temp }}/llvm-project/libcxx/cmake/caches/Generic-msan.cmake' \
-          -DCMAKE_C_COMPILER='clang-21' -DCMAKE_CXX_COMPILER='clang++-21' \
+          -DCMAKE_C_COMPILER='clang-23' -DCMAKE_CXX_COMPILER='clang++-23' \
           -DCMAKE_BUILD_TYPE='Release' \
           -DLIBCXX_INCLUDE_TESTS=OFF -DLIBCXXABI_INCLUDE_TESTS=OFF \
           -DCMAKE_INSTALL_PREFIX="${HOME}/msan-libcxx"
@@ -84,8 +91,8 @@ jobs:
         } >> "${GITHUB_ENV}"
     - name: 'Configure'
       env:
-        CXX: 'clang++-21'
-        CC: 'clang-21'
+        CXX: 'clang++-23'
+        CC: 'clang-23'
       run: cmake -S . -B 'build'
     - name: 'Build'
       run: cmake --build 'build' --verbose --parallel 4

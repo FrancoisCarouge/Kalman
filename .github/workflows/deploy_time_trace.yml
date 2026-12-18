@@ -24,13 +24,16 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: 'Install: Latest CMake'
       uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
-    - name: 'Install: libc++'
+    - name: 'Install: LLVM 23'
       run: |
+        sudo install -d -m 0755 /etc/apt/keyrings
+        sudo curl -fsSL -o /etc/apt/keyrings/apt.llvm.org.asc https://apt.llvm.org/llvm-snapshot.gpg.key
+        echo 'deb [signed-by=/etc/apt/keyrings/apt.llvm.org.asc] https://apt.llvm.org/resolute/ llvm-toolchain-resolute-23 main' | sudo tee /etc/apt/sources.list.d/llvm-23.list
         sudo apt update
-        sudo apt install -y "libc++-21-dev" "libc++abi-21-dev"
+        sudo apt install -y clang-23 libc++-23-dev libc++abi-23-dev
     - name: 'Configure'
       env:
-        CXX: 'clang++-21'
+        CXX: 'clang++-23'
         CXXFLAGS: '-O0 -g -ftime-trace'
       run: cmake -S . -B 'build'
     - name: 'Build'
