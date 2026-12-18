@@ -23,6 +23,7 @@ jobs:
         - { os: 'ubuntu-26.04', cxx: 'clang++-23', cc: 'clang-23', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build', llvm: '23', packages: 'clang-23' }
         - { os: 'ubuntu-26.04', cxx: 'g++-14', cc: 'gcc-14', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build' }
         - { os: 'ubuntu-26.04', cxx: 'g++-15', cc: 'gcc-15', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build' }
+        - { os: 'ubuntu-26.04', cxx: 'g++-16', cc: 'gcc-16', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build', packages: 'gcc-16 g++-16' }
         - { os: 'windows-2025', cxx: 'cl', cc: 'cl', generator: 'Visual Studio 18 2026', cpack_generator: 'WIX', config: 'Debug', build_dir: 'D:\b' }
         - { os: 'windows-2025', cxx: 'cl', cc: 'cl', generator: 'Visual Studio 18 2026', cpack_generator: 'WIX', config: 'Release', build_dir: 'D:\b' }
         - { os: 'macos-26', cxx: 'clang++', cc: 'clang', generator: 'Ninja', cpack_generator: 'productbuild', build_dir: 'build' }
