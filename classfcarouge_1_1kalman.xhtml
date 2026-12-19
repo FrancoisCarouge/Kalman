@@ -943,7 +943,7 @@ requires requires(Filter &amp;implementation) { implementation.predict(arguments
   </dd>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Cubic in <span class="tt">n</span>, <span class="tt">O(n³)</span>, of the propagation <span class="tt">F.P.Fᵀ</span> of the estimate uncertainty, quadratic in <span class="tt">n</span> without a state transition matrix, <span class="tt">O(n²)</span>, plus the product <span class="tt">G.U</span> of the input, linear in <span class="tt">n</span> times <span class="tt"><a class="el" href="#ac34568e6e97f8aff39b46f61609cb083" title="Read, write the estimated covariance matrix P.">p</a></span>, <span class="tt">O(np)</span>. Conditioning adds the symmetrization, quadratic in <span class="tt">n</span>, <span class="tt">O(n²)</span>, and the floors, linear in <span class="tt">n</span>, <span class="tt">O(n)</span>. Space quadratic in <span class="tt">n</span>, <span class="tt">O(n²)</span>, of the intermediate products.</dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000008">Todo</a></b></dt><dd><p class="startdd">Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000007">Todo</a></b></dt><dd><p class="startdd">Consider if returning the state column vector X would be preferable? Or fluent interface? Would be compatible with an ES-EKF implementation? </p>
 <p class="enddd">Can the parameter pack of <span class="tt">PredictionTypes</span> be explicit in the method declaration for user clarity? </p>
 </dd></dl>
 
