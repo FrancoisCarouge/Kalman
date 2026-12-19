@@ -491,6 +491,17 @@ Become a sponsor today! Support this project with coffee and infrastructure!
 
 [![Sponsor](https://img.shields.io/badge/Support-Sponsor-brightgreen)](http://paypal.me/francoiscarouge)
 
+<!--! @cond GITHUB
+-->
+<a href="https://www.star-history.com/?repos=francoiscarouge%2Fkalman&type=timeline&logscale=&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=francoiscarouge/kalman&type=timeline&theme=dark&logscale&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=francoiscarouge/kalman&type=timeline&logscale&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=francoiscarouge/kalman&type=timeline&logscale&legend=top-left" />
+ </picture>
+</a>
+<!--! @endcond -->
+
 #### Corporations & Institutions
 
 *Your group logo and link here!*
