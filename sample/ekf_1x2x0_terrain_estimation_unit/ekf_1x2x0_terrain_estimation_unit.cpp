@@ -248,7 +248,7 @@ const auto flow_jacobian{[](const altitude &terrain, const altitude &vehicle,
       // The process uncertainty Q [m^2]:
       process_uncertainty{variance{terrain_change * terrain_change}},
       // The output uncertainty R, of independent sensors:
-      output_uncertainty{[&]() -> measurement_covariance {
+      output_uncertainty{[&] -> measurement_covariance {
         measurement_covariance value;
         value.at<0, 0>(range_deviation * range_deviation);
         value.at<1, 1>(flow_deviation * flow_deviation);

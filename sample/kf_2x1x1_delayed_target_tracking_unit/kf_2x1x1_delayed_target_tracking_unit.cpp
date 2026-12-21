@@ -195,14 +195,14 @@ constexpr auto time_step{0.02 * s};
         // The input U: the vehicle's measured acceleration [m.s^-2].
         input<acceleration>,
         // The estimate uncertainty P [m^2, m^2.s^-2]:
-        estimate_uncertainty{[]() -> track_covariance {
+        estimate_uncertainty{[] -> track_covariance {
           track_covariance value;
           value.at<0, 0>(4. * m2);
           value.at<1, 1>(4. * m2 / s2);
           return value;
         }()},
         // The process uncertainty Q:
-        process_uncertainty{[&]() -> track_covariance {
+        process_uncertainty{[&] -> track_covariance {
           track_covariance value;
           value.at<0, 0>(acceleration_variance * pow<4>(time_step) / 4.);
           value.at<0, 1>(acceleration_variance * pow<3>(time_step) / 2.);
@@ -214,19 +214,19 @@ constexpr auto time_step{0.02 * s};
         // The output uncertainty R [m^2]:
         output_uncertainty{pow<2>(measurement_deviation)},
         // The output model H:
-        output_model{[]() -> sighting_model {
+        output_model{[] -> sighting_model {
           sighting_model value;
           value.at<0>(1.);
           return value;
         }()},
         // The state transition F:
-        state_transition{[]() -> track_transition {
+        state_transition{[] -> track_transition {
           track_transition value{track_transition::matrix::Identity()};
           value.at<0, 1>(time_step);
           return value;
         }()},
         // The input control G: the relative motion is opposite the vehicle's.
-        input_control{[]() -> acceleration_control {
+        input_control{[] -> acceleration_control {
           acceleration_control value;
           value.at<0>(-pow<2>(time_step) / 2.);
           value.at<1>(-time_step);

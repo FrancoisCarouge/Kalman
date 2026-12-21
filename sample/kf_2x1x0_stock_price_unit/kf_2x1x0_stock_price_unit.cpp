@@ -118,7 +118,7 @@ using closing_price_model =
       // uncertainty, an approximation of the diffuse initialization of the
       // model. The first closing price then sets the level and the second one
       // sets the slope.
-      estimate_uncertainty{[]() -> auto {
+      estimate_uncertainty{[] -> auto {
         trend_covariance value;
         value.at<0, 0>(1000. * USD2);
         value.at<1, 1>(1000. * USD2 / d / d);
@@ -126,7 +126,7 @@ using closing_price_model =
       }()},
       // The process uncertainty Q holds the variances of the level and slope
       // disturbances: σξ^2 = 0.25 $^2 and σζ^2 = 0.01 $^2/d^2.
-      process_uncertainty{[]() -> auto {
+      process_uncertainty{[] -> auto {
         trend_covariance value;
         value.at<0, 0>(0.25 * USD2);
         value.at<1, 1>(0.01 * USD2 / d / d);
@@ -136,13 +136,13 @@ using closing_price_model =
       // of the closing price around its level: σε^2 = 1 $^2.
       output_uncertainty{1. * USD2},
       // The output model H observes the level only.
-      output_model{[]() -> auto {
+      output_model{[] -> auto {
         closing_price_model value;
         value.at<0>(1.);
         return value;
       }()},
       // The state transition F adds the slope over one day to the level.
-      state_transition{[]() -> auto {
+      state_transition{[] -> auto {
         trend_transition value;
         value.at<0, 0>(1.);
         value.at<0, 1>(1. * d);

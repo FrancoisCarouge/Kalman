@@ -223,7 +223,7 @@ const auto beacon_range_jacobian{[](const position &point,
       // The output Z: a range [m].
       output<range>,
       // The estimate uncertainty P [m^2]:
-      estimate_uncertainty{[]() -> covariance {
+      estimate_uncertainty{[] -> covariance {
         covariance value;
         value.at<0, 0>(25. * north_variance[m2]);
         value.at<1, 1>(25. * east_variance[m2]);
@@ -231,7 +231,7 @@ const auto beacon_range_jacobian{[](const position &point,
         return value;
       }()},
       // The process uncertainty Q [m^2]:
-      process_uncertainty{[]() -> covariance {
+      process_uncertainty{[] -> covariance {
         covariance value;
         value.at<0, 0>(1e-4 * north_variance[m2]);
         value.at<1, 1>(1e-4 * east_variance[m2]);

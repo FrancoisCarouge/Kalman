@@ -114,7 +114,7 @@ using regressor =
       estimate_uncertainty{regression_covariance{}},
       // The process uncertainty Q: Vw = δ / (1 - δ) with δ = 0.0001, for the
       // dimensionless hedge ratio and for the intercept in dollars.
-      process_uncertainty{[]() -> auto {
+      process_uncertainty{[] -> auto {
         const double delta{0.0001};
         regression_covariance value;
         value.at<0, 0>(delta / (1. - delta) * mp_units::one);
