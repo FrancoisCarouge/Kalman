@@ -62,7 +62,7 @@ namespace {
       process_uncertainty{[](const double &x) -> double { return 0.5 * x; }},
       output_uncertainty{4.},
       state_transition{[](const double &u) -> double { return 0.5 * u; }},
-      input_control{[]() -> double { return 0.5; }}};
+      input_control{[] -> double { return 0.5; }}};
 
   stored.predict(0.5, 3.);
   unused.predict(3.);

@@ -59,7 +59,7 @@ namespace {
                 output_model{[]([[maybe_unused]] const double &x) -> double {
                   return 2.;
                 }},
-                state_transition{[]() -> double { return 1.5; }},
+                state_transition{[] -> double { return 1.5; }},
                 observation{[](const double &x) -> double { return 2. * x; }}};
 
   stored.predict(1.5);

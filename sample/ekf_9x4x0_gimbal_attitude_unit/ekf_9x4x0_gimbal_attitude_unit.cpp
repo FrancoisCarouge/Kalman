@@ -386,7 +386,7 @@ const auto state_transition_of{
       // The output Z: the errors of the velocity and of the heading.
       output<error_measurement>,
       // The estimate uncertainty P:
-      estimate_uncertainty{[]() -> error_state_covariance {
+      estimate_uncertainty{[] -> error_state_covariance {
         error_state_covariance value;
         value.at<0, 0>(0.01 * north_angle_variance[rad2]);
         value.at<1, 1>(0.01 * east_angle_variance[rad2]);
@@ -400,7 +400,7 @@ const auto state_transition_of{
         return value;
       }()},
       // The process uncertainty Q, of the sensor noises over a step:
-      process_uncertainty{[&]() -> error_state_covariance {
+      process_uncertainty{[&] -> error_state_covariance {
         const auto attitude_variance{pow<2>(gyroscope_noise * time_step)};
         const auto velocity_variance{pow<2>(accelerometer_noise * time_step)};
         error_state_covariance value;
@@ -416,7 +416,7 @@ const auto state_transition_of{
         return value;
       }()},
       // The output uncertainty R:
-      output_uncertainty{[]() -> error_measurement_covariance {
+      output_uncertainty{[] -> error_measurement_covariance {
         error_measurement_covariance value;
         value.at<0, 0>(0.01 * north_velocity_variance[m2 / s2]);
         value.at<1, 1>(0.01 * east_velocity_variance[m2 / s2]);

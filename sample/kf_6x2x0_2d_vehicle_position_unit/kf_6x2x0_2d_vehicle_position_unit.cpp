@@ -129,7 +129,7 @@ using location_model = matrix<double, location::row_indexes, reciprocal_motion>;
       // Since our initial state vector is a guess, we will set a very high
       // estimate uncertainty. The high estimate uncertainty results in a high
       // Kalman Gain, giving a high weight to the measurement.
-      estimate_uncertainty{[]() -> auto {
+      estimate_uncertainty{[] -> auto {
         motion_covariance value;
         value.at<0, 0>(500. * m2);
         value.at<1, 1>(500. * m2 / s2);
@@ -141,7 +141,7 @@ using location_model = matrix<double, location::row_indexes, reciprocal_motion>;
       }()},
       // The process uncertainty noise matrix Q, constant, computed in place,
       // with  random acceleration standard deviation: σa = 0.2 m.s^-2.
-      process_uncertainty{[]() -> auto {
+      process_uncertainty{[] -> auto {
         motion_covariance value;
         value.at<0, 0>(0.2 * 0.2 * 0.25 * m2);
         value.at<0, 1>(0.2 * 0.2 * 0.5 * m2 / s);
@@ -177,14 +177,14 @@ using location_model = matrix<double, location::row_indexes, reciprocal_motion>;
       // The output model matrix H. The dimension of zn is 2x1 and the dimension
       // of xn is 6x1. Therefore the dimension of the observation matrix H shall
       // be 2x6.
-      output_model{[]() -> auto {
+      output_model{[] -> auto {
         location_model value;
         value.at<0, 0>(1.);
         value.at<1, 3>(1.);
         return value;
       }()},
       // The state transition matrix F would be:
-      state_transition{[]() -> auto {
+      state_transition{[] -> auto {
         motion_transition value;
         value.at<0, 0>(1.);
         value.at<0, 1>(1. * s);

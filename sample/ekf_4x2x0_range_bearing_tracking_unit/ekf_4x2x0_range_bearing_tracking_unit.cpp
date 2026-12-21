@@ -284,7 +284,7 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
       // The output Z: the bearing and the range.
       output<measurement>,
       // The estimate uncertainty P:
-      estimate_uncertainty{[]() -> track_covariance {
+      estimate_uncertainty{[] -> track_covariance {
         track_covariance value;
         value.at<0, 0>(25. * x_position_variance[m2]);
         value.at<1, 1>(25. * y_position_variance[m2]);
@@ -293,7 +293,7 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
         return value;
       }()},
       // The process uncertainty Q, whose velocity noise absorbs the turn:
-      process_uncertainty{[&]() -> track_covariance {
+      process_uncertainty{[&] -> track_covariance {
         track_covariance value;
         value.at<0, 0>(x_position_variance(pow<2>(position_noise)));
         value.at<1, 1>(y_position_variance(pow<2>(position_noise)));
@@ -302,7 +302,7 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
         return value;
       }()},
       // The output uncertainty R:
-      output_uncertainty{[&]() -> measurement_covariance {
+      output_uncertainty{[&] -> measurement_covariance {
         measurement_covariance value;
         value.at<0, 0>(pow<2>(bearing_deviation));
         value.at<1, 1>(pow<2>(range_deviation));

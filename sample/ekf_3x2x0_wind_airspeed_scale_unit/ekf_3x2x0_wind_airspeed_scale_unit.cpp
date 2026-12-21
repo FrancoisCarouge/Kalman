@@ -369,7 +369,7 @@ const auto observation_jacobian{[](const air_data &estimate,
       // The output Z: the indicated airspeed [m.s^-1] and the sideslip [1].
       output<reading>,
       // The estimate uncertainty P:
-      estimate_uncertainty{[]() -> air_data_covariance {
+      estimate_uncertainty{[] -> air_data_covariance {
         air_data_covariance value;
         value.at<0, 0>(25. * north_velocity_variance[m2 / s2]);
         value.at<1, 1>(25. * east_velocity_variance[m2 / s2]);
@@ -377,7 +377,7 @@ const auto observation_jacobian{[](const air_data &estimate,
         return value;
       }()},
       // The process uncertainty Q, of the random walks over a step:
-      process_uncertainty{[&]() -> air_data_covariance {
+      process_uncertainty{[&] -> air_data_covariance {
         air_data_covariance value;
         value.at<0, 0>(north_velocity_variance(wind_diffusion * time_step));
         value.at<1, 1>(east_velocity_variance(wind_diffusion * time_step));
@@ -385,7 +385,7 @@ const auto observation_jacobian{[](const air_data &estimate,
         return value;
       }()},
       // The output uncertainty R:
-      output_uncertainty{[&]() -> reading_covariance {
+      output_uncertainty{[&] -> reading_covariance {
         reading_covariance value;
         value.at<0, 0>(airspeed_deviation * airspeed_deviation);
         value.at<1, 1>(sideslip_deviation * sideslip_deviation);

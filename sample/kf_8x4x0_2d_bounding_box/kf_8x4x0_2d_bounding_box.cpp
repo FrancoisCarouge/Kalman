@@ -92,7 +92,7 @@ using state = fcarouge::state<vector<8>>;
       output<vector<4>>,
       // The estimate uncertainty P:
       estimate_uncertainty{[&position_weight, &velocity_weight,
-                            &initial_box]() -> matrix<float, 8, 8> {
+                            &initial_box] -> matrix<float, 8, 8> {
         matrix<float, 8, 8> value{kf::make_zero<matrix<float, 8, 8>>()};
         value(0, 0) = std::powf(2.F * position_weight * initial_box(3), 2);
         value(1, 1) = std::powf(2.F * position_weight * initial_box(3), 2);
