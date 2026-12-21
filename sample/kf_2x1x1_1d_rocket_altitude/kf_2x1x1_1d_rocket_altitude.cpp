@@ -42,7 +42,7 @@ template <auto Size> using vector = column_vector<double, Size>;
 template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
 using altitude = double;
 using acceleration = double;
-using milliseconds = std::chrono::milliseconds;
+using std::chrono::milliseconds;
 using state = fcarouge::state<vector<2>>;
 
 //! @brief Estimating the rocket altitude.
