@@ -7,6 +7,7 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 ### Added
 
 - `sparse` and `mp_units_sparse` backends, of compile-time sparsity patterns.
+- The filter with input keeps the structural zeros of its state transition F, output model H, and input control G.
 
 ### Changed
 

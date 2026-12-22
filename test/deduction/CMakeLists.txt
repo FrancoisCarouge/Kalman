@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("policy_1x1x0")
+build("sparse_2x1x1" BACKENDS "sparse")
 build("x_z_p_q_r")
 build("x_z_p_q_r_h_f" BACKENDS "eigen" "eigexed" "armadilloxed")
 build("x_z_p_q_r_hh_f_oo")
@@ -70,6 +71,7 @@ fail("floors_count_1x1x0_fail")
 fail("floors_count_3x2x0_fail" BACKENDS "eigen" "eigexed" "armadilloxed")
 fail("joseph_form_1x1x0_fail")
 fail("order_fail")
+fail("sparse_unit_2x1x1_fail" BACKENDS "mp_units_sparse")
 fail("symmetrize_1x1x0_fail")
 fail("unsupported_fail")
 fail("update_form_1x1x0_fail")
