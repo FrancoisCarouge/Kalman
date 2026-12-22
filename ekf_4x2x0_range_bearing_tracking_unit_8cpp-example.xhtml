@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">      <span class="comment">// The output Z: the bearing and the range.</span></div>
 <div class="line">      output&lt;measurement&gt;,</div>
 <div class="line">      <span class="comment">// The estimate uncertainty P:</span></div>
-<div class="line">      estimate_uncertainty{[]() -&gt; track_covariance {</div>
+<div class="line">      estimate_uncertainty{[] -&gt; track_covariance {</div>
 <div class="line">        track_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(25. * x_position_variance[m2]);</div>
 <div class="line">        value.at&lt;1, 1&gt;(25. * y_position_variance[m2]);</div>
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">        <span class="keywordflow">return</span> value;</div>
 <div class="line">      }()},</div>
 <div class="line">      <span class="comment">// The process uncertainty Q, whose velocity noise absorbs the turn:</span></div>
-<div class="line">      process_uncertainty{[&amp;]() -&gt; track_covariance {</div>
+<div class="line">      process_uncertainty{[&amp;] -&gt; track_covariance {</div>
 <div class="line">        track_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(x_position_variance(pow&lt;2&gt;(position_noise)));</div>
 <div class="line">        value.at&lt;1, 1&gt;(y_position_variance(pow&lt;2&gt;(position_noise)));</div>
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x2x0_rang
 <div class="line">        <span class="keywordflow">return</span> value;</div>
 <div class="line">      }()},</div>
 <div class="line">      <span class="comment">// The output uncertainty R:</span></div>
-<div class="line">      output_uncertainty{[&amp;]() -&gt; measurement_covariance {</div>
+<div class="line">      output_uncertainty{[&amp;] -&gt; measurement_covariance {</div>
 <div class="line">        measurement_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(pow&lt;2&gt;(bearing_deviation));</div>
 <div class="line">        value.at&lt;1, 1&gt;(pow&lt;2&gt;(range_deviation));</div>

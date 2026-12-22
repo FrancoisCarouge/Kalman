@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf_8x4x0_2d_bo
 <div class="line">      output&lt;vector&lt;4&gt;&gt;,</div>
 <div class="line">      <span class="comment">// The estimate uncertainty P:</span></div>
 <div class="line">      estimate_uncertainty{[&amp;position_weight, &amp;velocity_weight,</div>
-<div class="line">                            &amp;initial_box]() -&gt; matrix&lt;float, 8, 8&gt; {</div>
+<div class="line">                            &amp;initial_box] -&gt; matrix&lt;float, 8, 8&gt; {</div>
 <div class="line">        matrix&lt;float, 8, 8&gt; value{kf::make_zero&lt;matrix&lt;float, 8, 8&gt;&gt;()};</div>
 <div class="line">        value(0, 0) = std::powf(2.F * position_weight * initial_box(3), 2);</div>
 <div class="line">        value(1, 1) = std::powf(2.F * position_weight * initial_box(3), 2);</div>

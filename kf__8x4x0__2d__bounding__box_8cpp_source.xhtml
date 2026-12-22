@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf__8x4x0__2d_
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>      output&lt;vector&lt;4&gt;&gt;,</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      <span class="comment">// The estimate uncertainty P:</span></div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      estimate_uncertainty{[&amp;position_weight, &amp;velocity_weight,</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                            &amp;initial_box]() -&gt; matrix&lt;float, 8, 8&gt; {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                            &amp;initial_box] -&gt; matrix&lt;float, 8, 8&gt; {</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        matrix&lt;float, 8, 8&gt; value{kf::make_zero&lt;matrix&lt;float, 8, 8&gt;&gt;()};</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        value(0, 0) = std::powf(2.F * position_weight * initial_box(3), 2);</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        value(1, 1) = std::powf(2.F * position_weight * initial_box(3), 2);</div>

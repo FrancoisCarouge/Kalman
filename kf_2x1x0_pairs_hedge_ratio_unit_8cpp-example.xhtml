@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf_2x1x0_pairs
 <div class="line">      estimate_uncertainty{regression_covariance{}},</div>
 <div class="line">      <span class="comment">// The process uncertainty Q: Vw = δ / (1 - δ) with δ = 0.0001, for the</span></div>
 <div class="line">      <span class="comment">// dimensionless hedge ratio and for the intercept in dollars.</span></div>
-<div class="line">      process_uncertainty{[]() -&gt; <span class="keyword">auto</span> {</div>
+<div class="line">      process_uncertainty{[] -&gt; <span class="keyword">auto</span> {</div>
 <div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> delta{0.0001};</div>
 <div class="line">        regression_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(delta / (1. - delta) * mp_units::one);</div>

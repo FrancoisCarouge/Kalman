@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('empty__argumen
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                output_model{[]([[maybe_unused]] <span class="keyword">const</span> <span class="keywordtype">double</span> &amp;x) -&gt; <span class="keywordtype">double</span> {</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                  <span class="keywordflow">return</span> 2.;</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                }},</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                state_transition{[]() -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 1.5; }},</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                state_transition{[] -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 1.5; }},</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                observation{[](<span class="keyword">const</span> <span class="keywordtype">double</span> &amp;x) -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 2. * x; }}};</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  stored.<a class="code hl_function" href="classfcarouge_1_1kalman.xhtml#a47c5b0afeec08d565725469c685ead56">predict</a>(1.5);</div>

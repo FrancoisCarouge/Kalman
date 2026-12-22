@@ -225,7 +225,7 @@ James Durbin and Siem Jan Koopman, Time Series Analysis by State Space Methods, 
 <div class="line">      <span class="comment">// uncertainty, an approximation of the diffuse initialization of the</span></div>
 <div class="line">      <span class="comment">// model. The first closing price then sets the level and the second one</span></div>
 <div class="line">      <span class="comment">// sets the slope.</span></div>
-<div class="line">      estimate_uncertainty{[]() -&gt; <span class="keyword">auto</span> {</div>
+<div class="line">      estimate_uncertainty{[] -&gt; <span class="keyword">auto</span> {</div>
 <div class="line">        trend_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(1000. * USD2);</div>
 <div class="line">        value.at&lt;1, 1&gt;(1000. * USD2 / d / d);</div>
@@ -233,7 +233,7 @@ James Durbin and Siem Jan Koopman, Time Series Analysis by State Space Methods, 
 <div class="line">      }()},</div>
 <div class="line">      <span class="comment">// The process uncertainty Q holds the variances of the level and slope</span></div>
 <div class="line">      <span class="comment">// disturbances: σξ^2 = 0.25 $^2 and σζ^2 = 0.01 $^2/d^2.</span></div>
-<div class="line">      process_uncertainty{[]() -&gt; <span class="keyword">auto</span> {</div>
+<div class="line">      process_uncertainty{[] -&gt; <span class="keyword">auto</span> {</div>
 <div class="line">        trend_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(0.25 * USD2);</div>
 <div class="line">        value.at&lt;1, 1&gt;(0.01 * USD2 / d / d);</div>
@@ -243,13 +243,13 @@ James Durbin and Siem Jan Koopman, Time Series Analysis by State Space Methods, 
 <div class="line">      <span class="comment">// of the closing price around its level: σε^2 = 1 $^2.</span></div>
 <div class="line">      output_uncertainty{1. * USD2},</div>
 <div class="line">      <span class="comment">// The output model H observes the level only.</span></div>
-<div class="line">      output_model{[]() -&gt; <span class="keyword">auto</span> {</div>
+<div class="line">      output_model{[] -&gt; <span class="keyword">auto</span> {</div>
 <div class="line">        closing_price_model value;</div>
 <div class="line">        value.at&lt;0&gt;(1.);</div>
 <div class="line">        <span class="keywordflow">return</span> value;</div>
 <div class="line">      }()},</div>
 <div class="line">      <span class="comment">// The state transition F adds the slope over one day to the level.</span></div>
-<div class="line">      state_transition{[]() -&gt; <span class="keyword">auto</span> {</div>
+<div class="line">      state_transition{[] -&gt; <span class="keyword">auto</span> {</div>
 <div class="line">        trend_transition value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(1.);</div>
 <div class="line">        value.at&lt;0, 1&gt;(1. * d);</div>

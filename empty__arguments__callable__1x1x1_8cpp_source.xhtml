@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('empty__argumen
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      process_uncertainty{[](<span class="keyword">const</span> <span class="keywordtype">double</span> &amp;x) -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 0.5 * x; }},</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      output_uncertainty{4.},</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>      state_transition{[](<span class="keyword">const</span> <span class="keywordtype">double</span> &amp;u) -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 0.5 * u; }},</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      input_control{[]() -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 0.5; }}};</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      input_control{[] -&gt; <span class="keywordtype">double</span> { <span class="keywordflow">return</span> 0.5; }}};</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  stored.<a class="code hl_function" href="classfcarouge_1_1kalman.xhtml#a47c5b0afeec08d565725469c685ead56">predict</a>(0.5, 3.);</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  unused.<a class="code hl_function" href="classfcarouge_1_1kalman.xhtml#a47c5b0afeec08d565725469c685ead56">predict</a>(3.);</div>

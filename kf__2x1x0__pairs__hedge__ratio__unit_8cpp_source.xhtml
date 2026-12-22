@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf__2x1x0__pai
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>      estimate_uncertainty{<a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a061c6e0a338aa7420e24314bb1759eb7">regression_covariance</a>{}},</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>      <span class="comment">// The process uncertainty Q: Vw = δ / (1 - δ) with δ = 0.0001, for the</span></div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>      <span class="comment">// dimensionless hedge ratio and for the intercept in dollars.</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>      process_uncertainty{[]() -&gt; <span class="keyword">auto</span> {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>      process_uncertainty{[] -&gt; <span class="keyword">auto</span> {</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> delta{0.0001};</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <a class="code hl_typedef" href="namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a061c6e0a338aa7420e24314bb1759eb7">regression_covariance</a> value;</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        value.at&lt;0, 0&gt;(delta / (1. - delta) * mp_units::one);</div>

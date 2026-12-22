@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_1x2x0_terr
 <div class="line">      <span class="comment">// The process uncertainty Q [m^2]:</span></div>
 <div class="line">      process_uncertainty{variance{terrain_change * terrain_change}},</div>
 <div class="line">      <span class="comment">// The output uncertainty R, of independent sensors:</span></div>
-<div class="line">      output_uncertainty{[&amp;]() -&gt; measurement_covariance {</div>
+<div class="line">      output_uncertainty{[&amp;] -&gt; measurement_covariance {</div>
 <div class="line">        measurement_covariance value;</div>
 <div class="line">        value.at&lt;0, 0&gt;(range_deviation * range_deviation);</div>
 <div class="line">        value.at&lt;1, 1&gt;(flow_deviation * flow_deviation);</div>
