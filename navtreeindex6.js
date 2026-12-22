@@ -1,6 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"namespacemembers_type.xhtml":[13,1,3,0],
 "namespacemembers_type_0xe1b480.xhtml":[13,1,3,19],
 "namespacemembers_type_b.xhtml":[13,1,3,1],
 "namespacemembers_type_c.xhtml":[13,1,3,2],
@@ -249,5 +248,6 @@ var NAVTREEINDEX6 =
 "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1body__velocity.xhtml":[13,0,0,2,6,14],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1body__velocity.xhtml":[15,0,0,0,4,14],
 "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1down__angle.xhtml":[13,0,0,2,6,3],
-"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1down__angle.xhtml":[15,0,0,0,4,3]
+"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1down__angle.xhtml":[15,0,0,0,4,3],
+"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1down__velocity.xhtml":[13,0,0,2,6,7]
 };
