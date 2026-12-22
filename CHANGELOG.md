@@ -4,6 +4,10 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- `sparse` and `mp_units_sparse` backends, of compile-time sparsity patterns.
+
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.

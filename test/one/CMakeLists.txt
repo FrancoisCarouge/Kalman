@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("arithmetic")
+build("sparse_3x3" BACKENDS "sparse")
 fail("unimplemented_fail")
 pass("5x4" BACKENDS "eigen" "eigexed" "armadilloxed")
 pass("default")
