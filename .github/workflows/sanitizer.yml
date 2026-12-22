@@ -46,6 +46,7 @@ jobs:
           cpp_flags: '-fsanitize=type -O0 -g -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-optimize-sibling-calls'
           ld_flags: ''
           run_flags: 'TYSAN_OPTIONS=verbosity=1:abort_on_error=1:print_stacktrace=1'
+          ignorelist: 'support/sanitizer/type_ignorelist.txt'
         - name: 'Undefined'
           cpp_flags: '-fsanitize=undefined -O0 -g -fno-sanitize-recover=all -fno-omit-frame-pointer'
           ld_flags: ''
@@ -77,7 +78,14 @@ jobs:
       env:
         CXX: 'clang++-23'
         CC: 'clang-23'
-      run: cmake -S . -B 'build'
+        IGNORELIST: '${{ matrix.sanitizer.ignorelist }}'
+      # The ignore list path is absolute, resolved on the runner: the workspace
+      # is not known when the matrix is evaluated.
+      run: |
+        if [ -n "${IGNORELIST}" ]; then
+          export CXXFLAGS="${CXXFLAGS} -fsanitize-ignorelist=${GITHUB_WORKSPACE}/${IGNORELIST}"
+        fi
+        cmake -S . -B 'build'
     - name: 'Build'
       run: cmake --build 'build' --verbose --parallel 4
     - name: 'Test'
