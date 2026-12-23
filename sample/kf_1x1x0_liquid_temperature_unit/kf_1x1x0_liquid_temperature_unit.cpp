@@ -45,10 +45,8 @@ constexpr auto deg_C2{pow<2>(deg_C)};
 
 //! @brief Estimating the temperature of the liquid in a tank.
 //!
-//! @copyright This example is transcribed from KalmanFilter.NET copyright Alex
-//! Becker.
-//! @copyright This example also transcribes Mateusz Pusz's mp-units Kalman
-//! filter sample.
+//! @par Credit
+//! This example is transcribed from KalmanFilter.NET, by Alex Becker.
 //!
 //! @see https://www.kalmanfilter.net/kalman1d.html#ex6
 //! @see

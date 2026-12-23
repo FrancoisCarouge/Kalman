@@ -198,14 +198,14 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
 
 //! @brief Tracking a target by bearing and range.
 //!
-//! @copyright This example is inspired by the Bayesian tracking example of the
-//! Mobile Robot Programming Toolkit (MRPT), by the MRPT authors. The model is
-//! written from its equations, not transcribed from its code.
+//! @par Credit
+//! This example is inspired by the Bayesian tracking example of the Mobile
+//! Robot Programming Toolkit (MRPT), by the MRPT authors. The model is written
+//! from its equations, not transcribed from its code.
 //!
-//! @see Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation
-//! with Applications to Tracking and Navigation, John Wiley & Sons, 2001, the
-//! constant velocity model, the polar measurements, and the normalized
-//! innovation squared consistency test, https://doi.org/10.1002/0471221279
+//! @see @cite barshalom2001, the constant velocity model, the polar
+//! measurements, and the normalized innovation squared consistency test,
+//! https://doi.org/10.1002/0471221279
 //! @see
 //! https://github.com/MRPT/mrpt/tree/develop/mrpt_examples_cpp/bayes_tracking_example
 //!

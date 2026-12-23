@@ -151,10 +151,10 @@ const auto flow_jacobian{[](const altitude &terrain, const altitude &vehicle,
 
 //! @brief Terrain altitude estimation from a range finder and optical flow.
 //!
-//! @copyright This example is inspired by the terrain estimator of the PX4
-//! autopilot's Estimation and Control Library (ECL), by the PX4 Development
-//! Team. The model is written from its derivation's equations, not transcribed
-//! from its code.
+//! @par Credit
+//! This example is inspired by the terrain estimator of the PX4 autopilot's
+//! Estimation and Control Library (ECL), by the PX4 Development Team. The model
+//! is written from its derivation's equations, not transcribed from its code.
 //!
 //! @see https://github.com/PX4/PX4-ECL
 //! @see

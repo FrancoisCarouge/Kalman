@@ -43,9 +43,9 @@ using state = fcarouge::state<vector<6>>;
 
 //! @brief Apollo lunar module abort guidance system rendezvous filter.
 //!
-//! @copyright This example is transcribed from the NASA R-649/TN-D document.
-//! The Apollo Rendezvous Navigation Filter Theory, Description and Performance,
-//! Volume 1 of 2.
+//! @par Credit
+//! This example is transcribed from the NASA R-649/TN-D document
+//! @cite nasa_r649.
 //!
 //! @see https://archive.org/details/R649Volume1
 //!

@@ -44,10 +44,8 @@ using height = mp_units::quantity<mp_units::isq::height[m]>;
 
 //! @brief Estimating the height of a building.
 //!
-//! @copyright This example is transcribed from KalmanFilter.NET copyright Alex
-//! Becker.
-//! @copyright This example also transcribes Mateusz Pusz's mp-units Kalman
-//! filter sample.
+//! @par Credit
+//! This example is transcribed from KalmanFilter.NET, by Alex Becker.
 //!
 //! @see https://www.kalmanfilter.net/kalman1d.html#ex5
 //! @see

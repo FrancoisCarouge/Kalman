@@ -38,8 +38,8 @@ namespace fcarouge::sample {
 namespace {
 //! @brief Estimating the temperature of the liquid in a tank.
 //!
-//! @copyright This example is transcribed from KalmanFilter.NET copyright Alex
-//! Becker.
+//! @par Credit
+//! This example is transcribed from KalmanFilter.NET, by Alex Becker.
 //!
 //! @see https://www.kalmanfilter.net/kalman1d.html#ex6
 //!
