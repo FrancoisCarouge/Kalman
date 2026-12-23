@@ -38,8 +38,9 @@ namespace fcarouge::sample {
 namespace {
 //! @brief Estimating the position of a dog.
 //!
-//! @copyright This example is transcribed from Kalman and Bayesian Filters in
-//! Python copyright Roger Labbe.
+//! @par Credit
+//! This example is transcribed from Kalman and Bayesian Filters in Python, by
+//! Roger Labbe.
 //!
 //! @see
 //! https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/04-One-Dimensional-Kalman-Filters.ipynb

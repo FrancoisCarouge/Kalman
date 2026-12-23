@@ -47,8 +47,8 @@ using state = fcarouge::state<vector<2>>;
 
 //! @brief Estimating the rocket altitude.
 //!
-//! @copyright This example is transcribed from KalmanFilter.NET copyright Alex
-//! Becker.
+//! @par Credit
+//! This example is transcribed from KalmanFilter.NET, by Alex Becker.
 //!
 //! @see https://www.kalmanfilter.net/multiExamples.html#ex10
 //!

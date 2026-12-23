@@ -42,9 +42,11 @@ using state = fcarouge::state<vector<8>>;
 
 //! @brief Estimating the position of bounding boxes in image space.
 //!
-//! @copyright This example is transcribed from Nwojke's Deep SORT filter.
+//! @par Credit
+//! This example is transcribed from Nwojke's Deep SORT filter @cite wojke2017.
 //!
 //! @see https://github.com/nwojke/deep_sort
+//! @see https://doi.org/10.1109/ICIP.2017.8296962
 //!
 //! @details In this example, we would like to estimate the bounding box center
 //! position `x`, `y`, aspect ratio `a`, height `h`, and their respective

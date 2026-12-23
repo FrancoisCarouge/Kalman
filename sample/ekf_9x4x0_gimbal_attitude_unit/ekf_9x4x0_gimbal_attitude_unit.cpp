@@ -320,15 +320,15 @@ const auto state_transition_of{
 //! @brief Attitude of a camera gimbal and bias of its gyroscope, an
 //! error-state extended filter.
 //!
-//! @copyright This example is inspired by the gimbal attitude filter of the
-//! ArduPilot autopilot (SmallEKF), by the ArduPilot Dev Team. The model is
-//! written from its equations, not transcribed from its code.
+//! @par Credit
+//! This example is inspired by the gimbal attitude filter of the ArduPilot
+//! autopilot (SmallEKF), by the ArduPilot Dev Team. The model is written from
+//! its equations, not transcribed from its code.
 //!
 //! @see https://ardupilot.org/copter/docs/common-mounts.html
 //! @see
 //! https://github.com/ArduPilot/ardupilot/blob/Copter-3.3/libraries/AP_NavEKF/AP_SmallEKF.cpp
-//! @see Joan Solà, Quaternion Kinematics for the Error-State Kalman Filter,
-//! 2017, https://arxiv.org/abs/1711.02508
+//! @see @cite sola2017, https://arxiv.org/abs/1711.02508
 //!
 //! @details A camera gimbal on a vehicle at rest pans slowly about the down
 //! axis while its tilt oscillates. The inertial sensors of the camera measure

@@ -264,19 +264,17 @@ const auto observation_jacobian{[](const air_data &estimate,
 //! @brief Wind and airspeed scale factor of a fixed-wing aircraft, from its
 //! airspeed and sideslip.
 //!
-//! @copyright This example is inspired by the wind estimator of the PX4
-//! autopilot's airspeed selector, by the PX4 Dev Team, which estimates the
-//! wind and the scale factor of the airspeed sensor from the airspeed and the
-//! sideslip. The model is written from its equations, not transcribed from its
-//! code.
+//! @par Credit
+//! This example is inspired by the wind estimator of the PX4 autopilot's
+//! airspeed selector, by the PX4 Dev Team, which estimates the wind and the
+//! scale factor of the airspeed sensor from the airspeed and the sideslip. The
+//! model is written from its equations, not transcribed from its code.
 //!
 //! @see https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html
 //! @see https://github.com/PX4/PX4-Autopilot/tree/main/src/lib/wind_estimator
 //! @see https://ardupilot.org/plane/docs/airspeed-calibration.html
-//! @see Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation
-//! with Applications to Tracking and Navigation, John Wiley & Sons, 2001, the
-//! normalized innovation squared consistency test,
-//! https://doi.org/10.1002/0471221279
+//! @see @cite barshalom2001, the normalized innovation squared consistency
+//! test, https://doi.org/10.1002/0471221279
 //!
 //! @details A fixed-wing aircraft flies circles at 20 m.s^-1 through the air
 //! in a wind of 4 m.s^-1 from the south and 3 m.s^-1 from the west, measuring

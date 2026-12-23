@@ -92,14 +92,12 @@ constexpr auto time_step{0.02 * s};
 
 //! @brief Tracking a target from delayed vision measurements.
 //!
-//! @copyright This example is inspired by the out-of-sequence measurement
-//! handling of the vision target estimator of the PX4 autopilot, by the PX4
-//! Development Team. The model is written from its description, not
-//! transcribed from its code.
+//! @par Credit
+//! This example is inspired by the out-of-sequence measurement handling of the
+//! vision target estimator of the PX4 autopilot, by the PX4 Development Team.
+//! The model is written from its description, not transcribed from its code.
 //!
-//! @see Yaakov Bar-Shalom, Update with Out-of-Sequence Measurements in
-//! Tracking: Exact Solution, IEEE Transactions on Aerospace and Electronic
-//! Systems, 38(3), 2002, the exact update of a measurement lagging by less
+//! @see @cite barshalom2002, the exact update of a measurement lagging by less
 //! than one update interval, against the reprocessing baseline,
 //! https://doi.org/10.1109/TAES.2002.1039398
 //! @see

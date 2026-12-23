@@ -72,13 +72,14 @@ using regressor =
 
 //! @brief Estimating the pairs trading hedge ratio.
 //!
-//! @copyright This example implements the dynamic linear regression of the mean
-//! reversion pairs trading strategy of Ernest P. Chan, with its parameters. The
-//! closing prices are simulated and the expected values computed independently.
+//! @par Credit
+//! This example implements the dynamic linear regression of the mean reversion
+//! pairs trading strategy of Ernest P. Chan @cite chan2013, chapter 3
+//! Implementing Mean Reversion Strategies, pages 63-85, example 3.3, with its
+//! parameters. The closing prices are simulated and the expected values
+//! computed independently.
 //!
-//! @see Ernest P. Chan, Algorithmic Trading: Winning Strategies and Their
-//! Rationale, John Wiley & Sons, 2013, chapter 3 Implementing Mean Reversion
-//! Strategies, pages 63-85, example 3.3, https://doi.org/10.1002/9781118676998
+//! @see https://doi.org/10.1002/9781118676998
 //!
 //! @details The filter regresses the closing price y of a dependent stock on
 //! the closing price x of an independent stock, estimating the drifting hedge

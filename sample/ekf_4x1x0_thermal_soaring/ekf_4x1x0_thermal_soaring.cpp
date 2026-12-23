@@ -43,8 +43,9 @@ using state = fcarouge::state<vector<4>>;
 
 //! @brief ArduPilot plane soaring.
 //!
-//! @copyright This example is transcribed from the ArduPilot Soaring Plane
-//! copyright ArduPilot Dev Team.
+//! @par Credit
+//! This example is transcribed from the ArduPilot Soaring Plane, by the
+//! ArduPilot Dev Team.
 //!
 //! @see https://ardupilot.org/plane/docs/soaring.html
 //! @see https://arxiv.org/abs/1802.08215
@@ -52,9 +53,7 @@ using state = fcarouge::state<vector<4>>;
 //! @details The autonomous soaring functionality in ArduPilot allows the plane
 //! to respond to rising air current in order to extend endurance and gain
 //! altitude with minimal use of the motor. The full technical description is
-//! available in S. Tabor, I. Guilliard, A. Kolobov. ArduSoar: an Open-Source
-//! Thermalling Controller for Resource-Constrained Autopilots. International
-//! Conference on Intelligent Robots and Systems (IROS), 2018.
+//! available in @cite tabor2018.
 //! Estimating the parameters of a Wharington et al thermal model state X: [W,
 //! R, x, y] with the speed or strength W [m.s^-1] at the center of the thermal
 //! of radius R [m] with the center distance x north of the sUAV and y east of

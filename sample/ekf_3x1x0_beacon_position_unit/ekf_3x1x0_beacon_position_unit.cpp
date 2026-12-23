@@ -145,21 +145,20 @@ const auto beacon_range_jacobian{[](const position &point,
 //! @brief Position of a receiver from its ranges to beacons at known
 //! positions.
 //!
-//! @copyright This example is inspired by the static position alignment of the
-//! range beacon fusion of the ArduPilot autopilot's third generation extended
-//! Kalman filter (EKF3), by the ArduPilot Dev Team, itself based on the range
-//! beacon derivation of Paul Riseborough's InertialNav project. The model is
-//! written from the derivation's equations, not transcribed from either code.
+//! @par Credit
+//! This example is inspired by the static position alignment of the range
+//! beacon fusion of the ArduPilot autopilot's third generation extended Kalman
+//! filter (EKF3), by the ArduPilot Dev Team, itself based on the range beacon
+//! derivation of Paul Riseborough's InertialNav project. The model is written
+//! from the derivation's equations, not transcribed from either code.
 //!
 //! @see https://ardupilot.org/copter/docs/common-pozyx.html
 //! @see
 //! https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_NavEKF3/AP_NavEKF3_RngBcnFusion.cpp
 //! @see
 //! https://github.com/priseborough/InertialNav/blob/master/derivations/range_beacon.m
-//! @see Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation
-//! with Applications to Tracking and Navigation, John Wiley & Sons, 2001, the
-//! normalized innovation squared consistency test,
-//! https://doi.org/10.1002/0471221279
+//! @see @cite barshalom2001, the normalized innovation squared consistency
+//! test, https://doi.org/10.1002/0471221279
 //!
 //! @details A receiver at rest among four radio beacons at known positions,
 //! north, east, and down [m], measures its range to one beacon at a time. As in

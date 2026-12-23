@@ -76,17 +76,15 @@ using closing_price_model =
 
 //! @brief Forecasting the short-term stock price.
 //!
-//! @copyright This example implements the local linear trend model as
-//! presented by Andrew C. Harvey and by James Durbin and Siem Jan Koopman. The
-//! closing prices are simulated and the expected values computed independently.
+//! @par Credit
+//! This example implements the local linear trend model as presented by Andrew
+//! C. Harvey @cite harvey1990, chapter 3 State space models and the Kalman
+//! filter, and by James Durbin and Siem Jan Koopman @cite durbin2012, chapter 3
+//! Linear state space models. The closing prices are simulated and the expected
+//! values computed independently.
 //!
-//! @see Andrew C. Harvey, Forecasting, Structural Time Series Models and the
-//! Kalman Filter, Cambridge University Press, 1990, chapter 3 State space
-//! models and the Kalman filter, https://doi.org/10.1017/CBO9781107049994
-//! @see James Durbin and Siem Jan Koopman, Time Series Analysis by State Space
-//! Methods, Second Edition, Oxford University Press, 2012, chapter 3 Linear
-//! state space models,
-//! https://doi.org/10.1093/acprof:oso/9780199641178.001.0001
+//! @see https://doi.org/10.1017/CBO9781107049994
+//! @see https://doi.org/10.1093/acprof:oso/9780199641178.001.0001
 //!
 //! @details The filter forecasts the next daily closing price of a stock. The
 //! closing price y is an unobserved level μ plus a transient noise ε, such as

@@ -119,6 +119,8 @@ namespace kf = kalman_filter::internal;
 //! prediction cost the compile time of the backend's operations they compose,
 //! which a backend of typed matrices documents.
 //!
+//! @see @cite kalman1960, https://doi.org/10.1115/1.3662552
+//!
 //! @tparam Filter Exposition only. The deduced internal filter template
 //! parameter. Class template argument deduction (CTAD) figures out the filter
 //! type based on the declared configuration. See deduction guide. The internal
