@@ -56,21 +56,22 @@ static_assert(std::same_as<decltype(kalman{state{0.}, joseph_form}),
                            decltype(kalman{state{0.}})>);
 static_assert(std::same_as<decltype(kalman{joseph_form, state{0.}, symmetrize}),
                            decltype(kalman{state{0.}, symmetrize})>);
-static_assert(
-    std::same_as<simple_type,
-                 kalman<kf::x_z_p_r<double, kf::policies<kf::simple_form_t>>>>);
 static_assert(std::same_as<
-              symmetric_type,
-              kalman<kf::x_z_p_r<double, kf::policies<kf::symmetric_form_t>>>>);
+              simple_type,
+              kalman<kf::x_z_p_r<double, kf::policies<kf::simple_form_tag>>>>);
+static_assert(
+    std::same_as<
+        symmetric_type,
+        kalman<kf::x_z_p_r<double, kf::policies<kf::symmetric_form_tag>>>>);
 static_assert(
     std::same_as<
         information_type,
-        kalman<kf::x_z_p_r<double, kf::policies<kf::information_form_t>>>>);
+        kalman<kf::x_z_p_r<double, kf::policies<kf::information_form_tag>>>>);
 static_assert(std::same_as<
               conditioned_type,
-              kalman<kf::x_z_p_r<
-                  double, kf::policies<kf::symmetric_form_t, kf::symmetrize_t,
-                                       kf::floors<double>>>>>);
+              kalman<kf::x_z_p_r<double, kf::policies<kf::symmetric_form_tag,
+                                                      kf::symmetrize_tag,
+                                                      kf::floors<double>>>>>);
 static_assert(
     std::same_as<conditioned_type,
                  decltype(kalman{symmetric_form, symmetrize, state{0.},
@@ -80,10 +81,10 @@ static_assert(
         constant_type,
         kalman<kf::x_z_p_r<
             double,
-            kf::policies<kf::symmetrize_t,
+            kf::policies<kf::symmetrize_tag,
                          kf::floors<std::integral_constant<double, 0.5>>>>>>);
-static_assert(
-    std::same_as<policies_only_type,
-                 kalman<kf::x_z_p_r<double, kf::policies<kf::simple_form_t>>>>);
+static_assert(std::same_as<
+              policies_only_type,
+              kalman<kf::x_z_p_r<double, kf::policies<kf::simple_form_tag>>>>);
 } // namespace
 } // namespace fcarouge::test

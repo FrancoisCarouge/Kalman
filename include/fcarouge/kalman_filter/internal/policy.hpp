@@ -43,10 +43,10 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::kalman_filter::internal {
 template <typename Type>
-concept update_form =
-    std::same_as<Type, joseph_form_t> || std::same_as<Type, simple_form_t> ||
-    std::same_as<Type, symmetric_form_t> ||
-    std::same_as<Type, information_form_t>;
+concept update_form = std::same_as<Type, joseph_form_tag> ||
+                      std::same_as<Type, simple_form_tag> ||
+                      std::same_as<Type, symmetric_form_tag> ||
+                      std::same_as<Type, information_form_tag>;
 
 template <typename Type> struct is_floors_policy : std::false_type {};
 
@@ -92,7 +92,7 @@ template <typename Type>
 }
 
 template <typename Type>
-concept policy = update_form<Type> || std::same_as<Type, symmetrize_t> ||
+concept policy = update_form<Type> || std::same_as<Type, symmetrize_tag> ||
                  floors_policy<Type>;
 
 // The policies of a filter, in their canonical order: the update form, the
@@ -121,9 +121,10 @@ using is_update_form = std::bool_constant<update_form<Type>>;
 template <typename Type>
 using is_other_update_form =
     std::bool_constant<update_form<Type> &&
-                       not std::same_as<Type, joseph_form_t>>;
+                       not std::same_as<Type, joseph_form_tag>>;
 
-template <typename Type> using is_symmetrize = std::is_same<Type, symmetrize_t>;
+template <typename Type>
+using is_symmetrize = std::is_same<Type, symmetrize_tag>;
 
 template <typename Type>
 using is_floors = std::bool_constant<floors_policy<Type>>;
@@ -239,7 +240,7 @@ constexpr void raise_variances(Type &p,
 // Conditions the estimate uncertainty after an update or a prediction.
 template <typename... Policies>
 constexpr void condition(const policies<Policies...> &configuration, auto &p) {
-  if constexpr ((std::same_as<Policies, symmetrize_t> || ...)) {
+  if constexpr ((std::same_as<Policies, symmetrize_tag> || ...)) {
     symmetrize_estimate(p);
   }
 
@@ -272,13 +273,13 @@ update_estimate_uncertainty(const policies<Policies...> &configuration, auto &p,
   constexpr bool scalar_output{indexable<estimate_uncertainty> &&
                                not indexable<std::remove_cvref_t<decltype(s)>>};
 
-  if constexpr (contains<simple_form_t, kinds> && scalar_output) {
+  if constexpr (contains<simple_form_tag, kinds> && scalar_output) {
     p = estimate_uncertainty{p - k * (h * p)};
-  } else if constexpr (contains<simple_form_t, kinds>) {
+  } else if constexpr (contains<simple_form_tag, kinds>) {
     p = estimate_uncertainty{(i - k * h) * p};
-  } else if constexpr (contains<symmetric_form_t, kinds>) {
+  } else if constexpr (contains<symmetric_form_tag, kinds>) {
     p = estimate_uncertainty{p - k * s * t(k)};
-  } else if constexpr (contains<information_form_t, kinds>) {
+  } else if constexpr (contains<information_form_tag, kinds>) {
     p = estimate_uncertainty{i / (i / p + t(h) / r * h)};
   } else if constexpr (scalar_output) {
     p = estimate_uncertainty{p - k * (h * p)};
@@ -300,11 +301,11 @@ update_estimate_uncertainty(const policies<Policies...> &configuration, auto &p,
   using estimate_uncertainty = std::remove_cvref_t<decltype(p)>;
   using kinds = policies<Policies...>;
 
-  if constexpr (contains<simple_form_t, kinds>) {
+  if constexpr (contains<simple_form_tag, kinds>) {
     p = estimate_uncertainty{(i - k) * p};
-  } else if constexpr (contains<symmetric_form_t, kinds>) {
+  } else if constexpr (contains<symmetric_form_tag, kinds>) {
     p = estimate_uncertainty{p - k * s * t(k)};
-  } else if constexpr (contains<information_form_t, kinds>) {
+  } else if constexpr (contains<information_form_tag, kinds>) {
     p = estimate_uncertainty{i / (i / p + i / r)};
   } else {
     p = estimate_uncertainty{(i - k) * p * t(i - k) + k * r * t(k)};

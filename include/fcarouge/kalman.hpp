@@ -647,7 +647,7 @@ using kf::process_uncertainty;
 using kf::input;
 
 //! @brief Input type wrapper for filter declaration support.
-using kf::input_t;
+using kf::input_tag;
 
 //! @brief Output value wrapper for filter declaration support.
 //!
@@ -655,7 +655,7 @@ using kf::input_t;
 using kf::output;
 
 //! @brief Output type wrapper for filter declaration support.
-using kf::output_t;
+using kf::output_tag;
 
 //! @brief Output model type wrapper for filter declaration support.
 //!
