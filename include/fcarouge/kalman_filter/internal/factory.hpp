@@ -119,21 +119,22 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<X> z) {
+             [[maybe_unused]] output_tag<X> z) {
     return x_z_p_r<X, Policies>{policies, x.value};
   }
 
   template <typename X, typename Z>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z) {
+             [[maybe_unused]] output_tag<Z> z) {
     return x_z_p_q_r_h_f<X, Z, Policies>{policies, x.value};
   }
 
   template <typename X, typename Z, typename U>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u) {
+             [[maybe_unused]] output_tag<Z> z,
+             [[maybe_unused]] input_tag<U> u) {
     using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
 
     return kt{policies, typename kt::state{x.value}};
@@ -144,13 +145,13 @@ template <typename Filter, typename Policies> struct filter_builder {
     requires requires() { requires std::invocable<Q, X, Ps...>; }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, state_transition<F> f, input_control<G> g,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt = x_z_u_p_qq_r_ff_gg_ps<X, Z, U, std::tuple<>,
-                                     repack<prediction_types_t<Ps...>>, Q, F, G,
-                                     Policies>;
+                                     repack<prediction_types_tag<Ps...>>, Q, F,
+                                     G, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -166,7 +167,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     requires requires() { requires std::invocable<Q, X>; }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, state_transition<F> f,
              input_control<G> g) {
@@ -184,12 +185,12 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename Z, typename U, typename... Us, typename... Ps>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
-             [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
+             [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
-        x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_t<Us...>>,
-                                repack<prediction_types_t<Ps...>>, Policies>;
+        x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_tag<Us...>>,
+                                repack<prediction_types_tag<Ps...>>, Policies>;
 
     return kt{policies, typename kt::state{x.value}};
   }
@@ -197,10 +198,11 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename Z, typename U, typename... Ps>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_t<Ps...>>,
-                                    Policies>;
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt =
+        x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_tag<Ps...>>,
+                             Policies>;
 
     return kt{policies, typename kt::state{x.value}};
   }
@@ -208,10 +210,10 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename Z, typename U, typename... Us>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
-             [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt =
-        x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_t<Us...>>, Policies>;
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
+             [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>,
+                                    Policies>;
 
     return kt{policies, typename kt::state{x.value}};
   }
@@ -226,14 +228,14 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
-             [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_f_us_ps<X, Z, repack<update_types_t<Us...>>,
-                                    repack<prediction_types_t<Ps...>>, H, T, O,
-                                    Policies>;
+             [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt = x_z_p_q_r_hh_f_us_ps<X, Z, repack<update_types_tag<Us...>>,
+                                    repack<prediction_types_tag<Ps...>>, H, T,
+                                    O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -255,12 +257,13 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_f_tt_oo_ps<X, Z, repack<prediction_types_t<Ps...>>,
-                                       H, T, O, Policies>;
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt =
+        x_z_p_q_r_hh_f_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, H, T,
+                                O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -282,11 +285,11 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
-             [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt = x_z_p_q_r_hh_f_tt_oo_us<X, Z, repack<update_types_t<Us...>>, H,
+             [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_p_q_r_hh_f_tt_oo_us<X, Z, repack<update_types_tag<Us...>>, H,
                                        T, O, Policies>;
 
     return kt{policies,
@@ -309,7 +312,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh) {
     using kt = x_z_p_q_r_hh_f_tt_oo<X, Z, H, T, O, Policies>;
@@ -333,11 +336,11 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, observation<O> hh,
-             [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt = x_z_p_q_r_hh_f_oo_us<X, Z, repack<update_types_t<Us...>>, H, O,
+             [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_p_q_r_hh_f_oo_us<X, Z, repack<update_types_tag<Us...>>, H, O,
                                     Policies>;
 
     return kt{policies,
@@ -358,7 +361,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, observation<O> hh) {
     using kt = x_z_p_q_r_hh_f_oo<X, Z, H, O, Policies>;
@@ -382,14 +385,14 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
-             [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_qq_r_hh_f_us_ps<X, Z, repack<update_types_t<Us...>>,
-                                     repack<prediction_types_t<Ps...>>, Q, H, T,
-                                     O, Policies>;
+             [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt = x_z_p_qq_r_hh_f_us_ps<X, Z, repack<update_types_tag<Us...>>,
+                                     repack<prediction_types_tag<Ps...>>, Q, H,
+                                     T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -411,12 +414,13 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_qq_r_hh_f_tt_oo_ps<X, Z, repack<prediction_types_t<Ps...>>,
-                                        Q, H, T, O, Policies>;
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt =
+        x_z_p_qq_r_hh_f_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, Q,
+                                 H, T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -438,12 +442,12 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
-             [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt = x_z_p_qq_r_hh_f_tt_oo_us<X, Z, repack<update_types_t<Us...>>, Q,
-                                        H, T, O, Policies>;
+             [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_p_qq_r_hh_f_tt_oo_us<X, Z, repack<update_types_tag<Us...>>,
+                                        Q, H, T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -465,7 +469,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh) {
     using kt = x_z_p_qq_r_hh_f_tt_oo<X, Z, Q, H, T, O, Policies>;
@@ -492,14 +496,14 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
-             observation<O> hh, [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_ff_us_ps<X, Z, repack<update_types_t<Us...>>,
-                                     repack<prediction_types_t<Ps...>>, H, F, T,
-                                     O, Policies>;
+             observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt = x_z_p_q_r_hh_ff_us_ps<X, Z, repack<update_types_tag<Us...>>,
+                                     repack<prediction_types_tag<Ps...>>, H, F,
+                                     T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -523,13 +527,14 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_ff_tt_oo_ps<X, Z, repack<prediction_types_t<Ps...>>,
-                                        H, F, T, O, Policies>;
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt =
+        x_z_p_q_r_hh_ff_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, H,
+                                 F, T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -553,12 +558,12 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
-             observation<O> hh, [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt = x_z_p_q_r_hh_ff_tt_oo_us<X, Z, repack<update_types_t<Us...>>, H,
-                                        F, T, O, Policies>;
+             observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_p_q_r_hh_ff_tt_oo_us<X, Z, repack<update_types_tag<Us...>>,
+                                        H, F, T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -582,7 +587,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh) {
@@ -611,13 +616,13 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
-             observation<O> hh, [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_qq_r_hh_ff_us_ps<X, Z, repack<update_types_t<Us...>>,
-                                      repack<prediction_types_t<Ps...>>, Q, H,
+             observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt = x_z_p_qq_r_hh_ff_us_ps<X, Z, repack<update_types_tag<Us...>>,
+                                      repack<prediction_types_tag<Ps...>>, Q, H,
                                       F, T, O, Policies>;
 
     return kt{policies,
@@ -642,14 +647,14 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
-        x_z_p_qq_r_hh_ff_tt_oo_ps<X, Z, repack<prediction_types_t<Ps...>>, Q, H,
-                                  F, T, O, Policies>;
+        x_z_p_qq_r_hh_ff_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, Q,
+                                  H, F, T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -673,12 +678,12 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
-             observation<O> hh, [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt = x_z_p_qq_r_hh_ff_tt_oo_us<X, Z, repack<update_types_t<Us...>>, Q,
-                                         H, F, T, O, Policies>;
+             observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_p_qq_r_hh_ff_tt_oo_us<X, Z, repack<update_types_tag<Us...>>,
+                                         Q, H, F, T, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -702,7 +707,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh) {
@@ -728,12 +733,12 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> hh, state_transition<F> ff, observation<O> obs,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_ff_ps<X, Z, repack<prediction_types_t<Ps...>>, H, F,
-                                  O, Policies>;
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt = x_z_p_q_r_hh_ff_ps<X, Z, repack<prediction_types_tag<Ps...>>, H,
+                                  F, O, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -754,7 +759,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> hh, state_transition<F> ff, observation<O> obs) {
     using kt = x_z_p_q_r_hh_ff_oo<X, Z, H, F, O, Policies>;
@@ -773,7 +778,7 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename H, typename F>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f) {
     using kt = x_z_p_q_r_h_f<X, Z, Policies>;
@@ -791,7 +796,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     requires std::same_as<X, Z>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r) {
     using kt = x_z_p_r<X, Policies>;
 
@@ -804,7 +809,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     requires std::same_as<X, Z>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r, state_transition<F> f) {
     using kt = x_z_p_r_f<X, Policies>;
 
@@ -817,7 +822,7 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename Z, typename P, typename R>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r) {
     using kt = x_z_p_q_r_h_f<X, Z, Policies>;
 
@@ -830,7 +835,7 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename Z, typename P, typename R, typename F>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r, state_transition<F> f) {
     using kt = x_z_p_q_r_h_f<X, Z, Policies>;
 
@@ -846,7 +851,7 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename P, typename R, typename Q>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<X> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<X> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r) {
     using kt = x_z_p_q_r<X, Policies>;
 
@@ -860,7 +865,7 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename R>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r) {
     using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
@@ -875,14 +880,14 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename Q, typename... Us, typename... Ps>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r,
-             [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
+             [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
-        x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_t<Us...>>,
-                                repack<prediction_types_t<Ps...>>, Policies>;
+        x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_tag<Us...>>,
+                                repack<prediction_types_tag<Ps...>>, Policies>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -894,12 +899,13 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename Q, typename... Ps>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_t<Ps...>>,
-                                    Policies>;
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt =
+        x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_tag<Ps...>>,
+                             Policies>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -911,12 +917,12 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename Q, typename... Us>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r,
-             [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt =
-        x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_t<Us...>>, Policies>;
+             [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>,
+                                    Policies>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -927,7 +933,7 @@ template <typename Filter, typename Policies> struct filter_builder {
   template <typename X, typename P, typename Q, typename R>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<X> z, [[maybe_unused]] input_t<X> u,
+             [[maybe_unused]] output_tag<X> z, [[maybe_unused]] input_tag<X> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r) {
     using kt = x_z_u_p_q_r<X, Policies>;
@@ -943,14 +949,14 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename... Ps>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
-             input_control<G> g, [[maybe_unused]] update_types_t<Us...> uts,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
+             input_control<G> g, [[maybe_unused]] update_types_tag<Us...> uts,
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
-        x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_t<Us...>>,
-                                repack<prediction_types_t<Ps...>>, Policies>;
+        x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_tag<Us...>>,
+                                repack<prediction_types_tag<Ps...>>, Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -966,13 +972,14 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename R, typename H, typename F, typename G, typename... Ps>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
              input_control<G> g,
-             [[maybe_unused]] prediction_types_t<Ps...> pts) {
-    using kt = x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_t<Ps...>>,
-                                    Policies>;
+             [[maybe_unused]] prediction_types_tag<Ps...> pts) {
+    using kt =
+        x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_tag<Ps...>>,
+                             Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -988,12 +995,12 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename R, typename H, typename F, typename G, typename... Us>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
-             input_control<G> g, [[maybe_unused]] update_types_t<Us...> uts) {
-    using kt =
-        x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_t<Us...>>, Policies>;
+             input_control<G> g, [[maybe_unused]] update_types_tag<Us...> uts) {
+    using kt = x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>,
+                                    Policies>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -1009,7 +1016,7 @@ template <typename Filter, typename Policies> struct filter_builder {
             typename R, typename H, typename F, typename G>
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, [[maybe_unused]] input_t<U> u,
+             [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
              input_control<G> g) {
@@ -1033,7 +1040,7 @@ template <typename Filter, typename Policies> struct filter_builder {
     }
   [[nodiscard]] static constexpr auto
   operator()(const Policies &policies, state<X> x,
-             [[maybe_unused]] output_t<Z> z, estimate_uncertainty<P> p,
+             [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              state_transition<F> f) {
     using kt = x_z_p_qq_rr_f<X, Z, Q, R, Policies>;

@@ -170,17 +170,17 @@ process_uncertainty(const Element (&row)[Columns],
                     const Element (&...rows)[Sizes])
     -> process_uncertainty<row_list<Element, 1 + sizeof...(Sizes), Columns>>;
 
-template <typename Type> struct input_t {
+template <typename Type> struct input_tag {
   using type = Type;
 };
 
-template <typename Type> inline input_t<Type> input{};
+template <typename Type> inline input_tag<Type> input{};
 
-template <typename Type> struct output_t {
+template <typename Type> struct output_tag {
   using type = Type;
 };
 
-template <typename Type> inline output_t<Type> output{};
+template <typename Type> inline output_tag<Type> output{};
 
 template <typename Type> struct output_model {
   using type = Type;
@@ -269,34 +269,34 @@ template <typename Type> struct observation {
 
 template <typename Element> observation(Element) -> observation<Element>;
 
-template <typename... Types> struct update_types_t {};
+template <typename... Types> struct update_types_tag {};
 
-template <typename... Types> inline update_types_t<Types...> update_types{};
+template <typename... Types> inline update_types_tag<Types...> update_types{};
 
-template <typename... Types> struct prediction_types_t {};
+template <typename... Types> struct prediction_types_tag {};
 
 template <typename... Types>
-inline prediction_types_t<Types...> prediction_types{};
+inline prediction_types_tag<Types...> prediction_types{};
 
-struct joseph_form_t {};
+struct joseph_form_tag {};
 
-inline constexpr joseph_form_t joseph_form{};
+inline constexpr joseph_form_tag joseph_form{};
 
-struct simple_form_t {};
+struct simple_form_tag {};
 
-inline constexpr simple_form_t simple_form{};
+inline constexpr simple_form_tag simple_form{};
 
-struct symmetric_form_t {};
+struct symmetric_form_tag {};
 
-inline constexpr symmetric_form_t symmetric_form{};
+inline constexpr symmetric_form_tag symmetric_form{};
 
-struct information_form_t {};
+struct information_form_tag {};
 
-inline constexpr information_form_t information_form{};
+inline constexpr information_form_tag information_form{};
 
-struct symmetrize_t {};
+struct symmetrize_tag {};
 
-inline constexpr symmetrize_t symmetrize{};
+inline constexpr symmetrize_tag symmetrize{};
 
 // The standard deviations, in the units of the state, below which the
 // estimate uncertainty variances are raised. The values are held in a tuple

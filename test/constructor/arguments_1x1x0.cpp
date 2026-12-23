@@ -42,13 +42,14 @@ namespace {
 using filter = decltype(kalman{});
 
 static_assert(std::constructible_from<filter, state<double>>);
-static_assert(std::constructible_from<filter, state<double>, output_t<double>>);
+static_assert(
+    std::constructible_from<filter, state<double>, output_tag<double>>);
 static_assert(not std::constructible_from<filter, int>);
 static_assert(not std::constructible_from<filter, std::string>);
 static_assert(not std::constructible_from<filter, filter &, int, char>);
 static_assert(not std::constructible_from<filter, state<float>>);
-static_assert(not std::constructible_from<filter, state<double>,
-                                          output_t<double>, input_t<double>>);
+static_assert(not std::constructible_from<
+              filter, state<double>, output_tag<double>, input_tag<double>>);
 static_assert(not std::convertible_to<int, filter>);
 static_assert(not std::convertible_to<std::string, filter>);
 } // namespace
