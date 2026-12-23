@@ -87,6 +87,23 @@ convert(const row_list<Element, Rows, Columns> &value) -> To {
   return value.template to<To>();
 }
 
+// Whether the type is a matrix or a vector, rather than a scalar. Its elements
+// are read as constants: a structural zero has no reference.
+template <typename Type>
+concept composite =
+    indexable<const Type> || not std::same_as<element<Type, 0>, void>;
+
+// The filter member type of a declared model: the evaluated type of its value
+// when it is a narrower matrix than the deduced type, which it converts to but
+// not from, such as a matrix with structural zeros. Otherwise the deduced type.
+template <typename Value, typename Deduced,
+          typename Evaluated = evaluate<Value>>
+using model =
+    std::conditional_t<composite<Evaluated> &&
+                           std::is_convertible_v<Evaluated, Deduced> &&
+                           not std::is_convertible_v<Deduced, Evaluated>,
+                       Evaluated, Deduced>;
+
 // The filter builder helps in selecting the filter type from the
 // characteristics declared by the caller. The filter builder also helps in
 // passing through or ignoring values for the filter construction. Finally the
@@ -1013,7 +1030,11 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
              input_control<G> g) {
-    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
+    using deduced = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
+    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies,
+                                 model<H, typename deduced::output_model>,
+                                 model<F, typename deduced::state_transition>,
+                                 model<G, typename deduced::input_control>>;
 
     return kt{policies,
               typename kt::state{x.value},
