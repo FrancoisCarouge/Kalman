@@ -36,7 +36,7 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::sample {
 namespace {
-//! @brief Estimating the position of a dog.
+//! Estimating the position of a dog.
 //!
 //! @par Credit
 //! This example is transcribed from Kalman and Bayesian Filters in Python, by

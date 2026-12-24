@@ -45,7 +45,7 @@ using acceleration = double;
 using std::chrono::milliseconds;
 using state = fcarouge::state<vector<2>>;
 
-//! @brief Estimating the rocket altitude.
+//! Estimating the rocket altitude.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

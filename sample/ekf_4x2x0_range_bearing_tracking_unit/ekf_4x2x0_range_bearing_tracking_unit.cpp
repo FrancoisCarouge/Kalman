@@ -196,7 +196,7 @@ const auto output_model_of{[](const track &estimate) -> measurement_jacobian {
   return value;
 }};
 
-//! @brief Tracking a target by bearing and range.
+//! Tracking a target by bearing and range.
 //!
 //! @par Credit
 //! This example is inspired by the Bayesian tracking example of the Mobile

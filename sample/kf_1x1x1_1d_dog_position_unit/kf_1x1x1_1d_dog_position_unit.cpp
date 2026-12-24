@@ -40,7 +40,7 @@ using mp_units::si::unit_symbols::m;
 using mp_units::si::unit_symbols::m2;
 using position = mp_units::quantity<mp_units::isq::length[m]>;
 
-//! @brief Estimating the position of a dog.
+//! Estimating the position of a dog.
 //!
 //! @par Credit
 //! This example is transcribed from Kalman and Bayesian Filters in Python, by

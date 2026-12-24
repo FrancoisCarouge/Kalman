@@ -41,7 +41,7 @@ template <auto Size> using vector = column_vector<float, Size>;
 template <auto Row, auto Column> using matrix = matrix<float, Row, Column>;
 using state = fcarouge::state<vector<4>>;
 
-//! @brief ArduPilot plane soaring.
+//! ArduPilot plane soaring.
 //!
 //! @par Credit
 //! This example is transcribed from the ArduPilot Soaring Plane, by the

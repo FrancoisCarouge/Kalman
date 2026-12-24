@@ -40,7 +40,7 @@ namespace {
 template <auto Size> using vector = column_vector<float, Size>;
 using state = fcarouge::state<vector<8>>;
 
-//! @brief Estimating the position of bounding boxes in image space.
+//! Estimating the position of bounding boxes in image space.
 //!
 //! @par Credit
 //! This example is transcribed from Nwojke's Deep SORT filter @cite wojke2017.

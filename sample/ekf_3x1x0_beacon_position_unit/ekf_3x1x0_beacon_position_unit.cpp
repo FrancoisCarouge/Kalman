@@ -142,7 +142,7 @@ const auto beacon_range_jacobian{[](const position &point,
   return value;
 }};
 
-//! @brief Position of a receiver from its ranges to beacons at known
+//! Position of a receiver from its ranges to beacons at known
 //! positions.
 //!
 //! @par Credit

@@ -43,7 +43,7 @@ using temperature = mp_units::quantity_point<deg_C>;
 
 constexpr auto deg_C2{pow<2>(deg_C)};
 
-//! @brief Estimating the temperature of the liquid in a tank.
+//! Estimating the temperature of the liquid in a tank.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

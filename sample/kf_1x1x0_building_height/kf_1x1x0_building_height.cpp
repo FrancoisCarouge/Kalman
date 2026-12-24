@@ -36,7 +36,7 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::sample {
 namespace {
-//! @brief Estimating the height of a building.
+//! Estimating the height of a building.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

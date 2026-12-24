@@ -79,7 +79,7 @@ using motion_transition =
 //! s, s^2].
 using location_model = matrix<double, location::row_indexes, reciprocal_motion>;
 
-//! @brief Estimating the vehicle location.
+//! Estimating the vehicle location.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

@@ -70,7 +70,7 @@ using reciprocal_regression =
 using regressor =
     matrix<double, dependent_price::row_indexes, reciprocal_regression>;
 
-//! @brief Estimating the pairs trading hedge ratio.
+//! Estimating the pairs trading hedge ratio.
 //!
 //! @par Credit
 //! This example implements the dynamic linear regression of the mean reversion

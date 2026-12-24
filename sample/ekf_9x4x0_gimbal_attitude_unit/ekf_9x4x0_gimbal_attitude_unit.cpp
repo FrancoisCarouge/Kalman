@@ -317,7 +317,7 @@ const auto state_transition_of{
       return value;
     }};
 
-//! @brief Attitude of a camera gimbal and bias of its gyroscope, an
+//! Attitude of a camera gimbal and bias of its gyroscope, an
 //! error-state extended filter.
 //!
 //! @par Credit

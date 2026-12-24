@@ -42,7 +42,7 @@ using mp_units::si::unit_symbols::m;
 using mp_units::si::unit_symbols::m2;
 using height = mp_units::quantity<mp_units::isq::height[m]>;
 
-//! @brief Estimating the height of a building.
+//! Estimating the height of a building.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

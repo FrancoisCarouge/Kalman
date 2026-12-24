@@ -149,7 +149,7 @@ const auto flow_jacobian{[](const altitude &terrain, const altitude &vehicle,
   return predict_flow(terrain, vehicle, tilt, speed) / (vehicle - terrain);
 }};
 
-//! @brief Terrain altitude estimation from a range finder and optical flow.
+//! Terrain altitude estimation from a range finder and optical flow.
 //!
 //! @par Credit
 //! This example is inspired by the terrain estimator of the PX4 autopilot's
