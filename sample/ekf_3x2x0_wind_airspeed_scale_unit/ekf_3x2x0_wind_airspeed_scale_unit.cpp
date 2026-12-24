@@ -261,7 +261,7 @@ const auto observation_jacobian{[](const air_data &estimate,
   return value;
 }};
 
-//! @brief Wind and airspeed scale factor of a fixed-wing aircraft, from its
+//! Wind and airspeed scale factor of a fixed-wing aircraft, from its
 //! airspeed and sideslip.
 //!
 //! @par Credit

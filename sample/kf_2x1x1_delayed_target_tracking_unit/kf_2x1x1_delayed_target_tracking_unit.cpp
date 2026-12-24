@@ -90,7 +90,7 @@ using acceleration_control = matrix<
 //! @brief The period of the predictions, of the accelerometer.
 constexpr auto time_step{0.02 * s};
 
-//! @brief Tracking a target from delayed vision measurements.
+//! Tracking a target from delayed vision measurements.
 //!
 //! @par Credit
 //! This example is inspired by the out-of-sequence measurement handling of the

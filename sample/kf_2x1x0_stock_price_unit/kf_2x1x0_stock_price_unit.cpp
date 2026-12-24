@@ -74,7 +74,7 @@ using trend_transition = matrix<double, trend::row_indexes, reciprocal_trend>;
 using closing_price_model =
     matrix<double, closing_price::row_indexes, reciprocal_trend>;
 
-//! @brief Forecasting the short-term stock price.
+//! Forecasting the short-term stock price.
 //!
 //! @par Credit
 //! This example implements the local linear trend model as presented by Andrew

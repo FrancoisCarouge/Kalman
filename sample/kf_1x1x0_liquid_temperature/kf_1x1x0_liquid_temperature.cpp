@@ -36,7 +36,7 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::sample {
 namespace {
-//! @brief Estimating the temperature of the liquid in a tank.
+//! Estimating the temperature of the liquid in a tank.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

@@ -41,7 +41,7 @@ template <auto Size> using vector = column_vector<double, Size>;
 template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
 using state = fcarouge::state<vector<6>>;
 
-//! @brief Estimating the vehicle location.
+//! Estimating the vehicle location.
 //!
 //! @par Credit
 //! This example is transcribed from KalmanFilter.NET, by Alex Becker.

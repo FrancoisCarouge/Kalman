@@ -41,7 +41,7 @@ template <auto Size> using vector = column_vector<double, Size>;
 template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
 using state = fcarouge::state<vector<6>>;
 
-//! @brief Apollo lunar module abort guidance system rendezvous filter.
+//! Apollo lunar module abort guidance system rendezvous filter.
 //!
 //! @par Credit
 //! This example is transcribed from the NASA R-649/TN-D document
