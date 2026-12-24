@@ -37,6 +37,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -183,11 +184,14 @@ template <std::size_t Row, std::size_t Column>
 }
 
 // Averages the estimate uncertainty with its transpose. A scalar is symmetric.
-// The halving divides by an integer, which keeps the representation of the
-// elements: a double literal would promote single precision quantities.
+// The halving divides by an 8-bit integer, which keeps the representation of
+// the elements: a double literal would promote single precision quantities.
+// Every floating-point and signed integer representation holds each 8-bit
+// integer exactly, so a linear algebra rejecting a divisor it would convert
+// with a loss, as an `int` into `float`, accepts it.
 template <typename Type> constexpr void symmetrize_estimate(Type &p) {
   if constexpr (indexable<Type>) {
-    p = Type{(p + t(p)) / 2};
+    p = Type{(p + t(p)) / std::int8_t{2}};
   }
 }
 
