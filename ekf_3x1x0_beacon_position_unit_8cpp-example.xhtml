@@ -117,14 +117,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_3x1x0_beac
 </div><!--header-->
 <div class="contents">
 <p>Position of a receiver from its ranges to beacons at known positions.</p>
-<p>Position of a receiver from its ranges to beacons at known positions.</p><dl class="section copyright"><dt>Copyright</dt><dd>This example is inspired by the static position alignment of the range beacon fusion of the ArduPilot autopilot's third generation extended Kalman filter (EKF3), by the ArduPilot Dev Team, itself based on the range beacon derivation of Paul Riseborough's InertialNav project. The model is written from the derivation's equations, not transcribed from either code.</dd></dl>
+<p>Position of a receiver from its ranges to beacons at known positions.</p><dl class="section user"><dt>Credit</dt><dd>This example is inspired by the static position alignment of the range beacon fusion of the ArduPilot autopilot's third generation extended Kalman filter (EKF3), by the ArduPilot Dev Team, itself based on the range beacon derivation of Paul Riseborough's InertialNav project. The model is written from the derivation's equations, not transcribed from either code.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a href="https://ardupilot.org/copter/docs/common-pozyx.html">https://ardupilot.org/copter/docs/common-pozyx.html</a> </dd>
 <dd>
 <a href="https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_NavEKF3/AP_NavEKF3_RngBcnFusion.cpp">https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_NavEKF3/AP_NavEKF3_RngBcnFusion.cpp</a> </dd>
 <dd>
 <a href="https://github.com/priseborough/InertialNav/blob/master/derivations/range_beacon.m">https://github.com/priseborough/InertialNav/blob/master/derivations/range_beacon.m</a> </dd>
 <dd>
-Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation with Applications to Tracking and Navigation, John Wiley &amp; Sons, 2001, the normalized innovation squared consistency test, <a href="https://doi.org/10.1002/0471221279">https://doi.org/10.1002/0471221279</a></dd></dl>
+<a class="el" href="citelist.xhtml#CITEREF_barshalom2001">[1]</a>, the normalized innovation squared consistency test, <a href="https://doi.org/10.1002/0471221279">https://doi.org/10.1002/0471221279</a></dd></dl>
 <p>A receiver at rest among four radio beacons at known positions, north, east, and down [m], measures its range to one beacon at a time. As in the ArduPilot setup of the Pozyx beacons, the beacons stand at the corners of a rectangle, numbered along an N pattern from the origin beacon, the line from the origin to the second beacon due north:</p>
 <div class="image">
 <object type="image/svg+xml" data="ekf_3x1x0_beacon_position_unit_layout.svg" style="pointer-events: none;"></object>

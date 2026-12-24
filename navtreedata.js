@@ -111,6 +111,7 @@ var NAVTREE =
     ] ],
     [ "Todo List", "todo.xhtml", null ],
     [ "Test List", "test.xhtml", null ],
+    [ "Bibliography", "citelist.xhtml", null ],
     [ "Namespaces", "namespaces.xhtml", [
       [ "Namespace List", "namespaces.xhtml", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.xhtml", [
@@ -147,15 +148,15 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "1x1_8cpp.xhtml",
-"copy__1x1x0_8cpp_source.xhtml",
-"index.xhtml#public-api",
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a4068b1c9fccd8430ba93bad285282ad2",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__liquid__temperature__unit_8cpp_03.xhtml#a65c73e0dc0a51eb10025b928d05c2c9e",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml#ac3e0b3d2045b1e0dab6f70d1fdef65bc",
-"namespacemembers_type_0xe1b480.xhtml",
-"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1down__velocity.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__ps_8cpp_03_1_1propagation.xhtml",
-"x__z__p__q__r_8cpp_source.xhtml"
+"copy__1x1x0_8cpp.xhtml",
+"index.xhtml#projects",
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a35a41ff99d9716fe5b0757e207df8e43",
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__liquid__temperature__unit_8cpp_03.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml#a32c9f2ec86f42b444ee03c2ecfc69c45",
+"namespacemembers_r.xhtml",
+"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1body__rotation.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__ps_8cpp_03_1_1model.xhtml#a2b28f76c284381565b9011277b9d8d90",
+"x_21x1x1_8cpp.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

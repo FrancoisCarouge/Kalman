@@ -117,14 +117,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_3x2x0_wind
 </div><!--header-->
 <div class="contents">
 <p>Wind and airspeed scale factor of a fixed-wing aircraft, from its airspeed and sideslip.</p>
-<p>Wind and airspeed scale factor of a fixed-wing aircraft, from its airspeed and sideslip.</p><dl class="section copyright"><dt>Copyright</dt><dd>This example is inspired by the wind estimator of the PX4 autopilot's airspeed selector, by the PX4 Dev Team, which estimates the wind and the scale factor of the airspeed sensor from the airspeed and the sideslip. The model is written from its equations, not transcribed from its code.</dd></dl>
+<p>Wind and airspeed scale factor of a fixed-wing aircraft, from its airspeed and sideslip.</p><dl class="section user"><dt>Credit</dt><dd>This example is inspired by the wind estimator of the PX4 autopilot's airspeed selector, by the PX4 Dev Team, which estimates the wind and the scale factor of the airspeed sensor from the airspeed and the sideslip. The model is written from its equations, not transcribed from its code.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a href="https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html">https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html</a> </dd>
 <dd>
 <a href="https://github.com/PX4/PX4-Autopilot/tree/main/src/lib/wind_estimator">https://github.com/PX4/PX4-Autopilot/tree/main/src/lib/wind_estimator</a> </dd>
 <dd>
 <a href="https://ardupilot.org/plane/docs/airspeed-calibration.html">https://ardupilot.org/plane/docs/airspeed-calibration.html</a> </dd>
 <dd>
-Yaakov Bar-Shalom, X. Rong Li, Thiagalingam Kirubarajan, Estimation with Applications to Tracking and Navigation, John Wiley &amp; Sons, 2001, the normalized innovation squared consistency test, <a href="https://doi.org/10.1002/0471221279">https://doi.org/10.1002/0471221279</a></dd></dl>
+<a class="el" href="citelist.xhtml#CITEREF_barshalom2001">[1]</a>, the normalized innovation squared consistency test, <a href="https://doi.org/10.1002/0471221279">https://doi.org/10.1002/0471221279</a></dd></dl>
 <p>A fixed-wing aircraft flies circles at 20 m.s^-1 through the air in a wind of 4 m.s^-1 from the south and 3 m.s^-1 from the west, measuring its ground velocity and heading. Its airspeed sensor reads 0.9 times the true airspeed, with a noise of 0.5 m.s^-1, and it flies coordinated, the air ahead of its nose: its sideslip, the right air velocity over the forward one, is zero, an observation with an uncertainty of 0.05. The air velocity is the ground velocity less the wind, so that each heading of the circle sees the wind from another side:</p>
 <div class="image">
 <object type="image/svg+xml" data="ekf_3x2x0_wind_airspeed_scale_unit_layout.svg" style="pointer-events: none;"></object>

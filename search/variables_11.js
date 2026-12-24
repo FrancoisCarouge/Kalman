@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['update_5ftypes_0',['update_types',['../namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#aaaeba5a63d49843ca7b33a85a91ca041',1,'fcarouge::kalman_filter::internal']]],
+  ['update_5ftypes_0',['update_types',['../namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#ad073f4ab62dde510ace5e93d0fd80d63',1,'fcarouge::kalman_filter::internal']]],
   ['updated_1',['updated',['../classfcarouge_1_1sample_1_1internal_1_1benchmarker.xhtml#a6a1e9307e1296e187fb1c419771e09a0',1,'fcarouge::sample::internal::benchmarker']]],
   ['us_5fdollar_2',['us_dollar',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#a16461e7d7a5b65dd8c6fb6baf9ef0677',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}::us_dollar'],['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a676bc9f79c26574f36517994d2f42c33',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_stock_price_unit.cpp}::us_dollar']]],
   ['usd_3',['USD',['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml#af561b46fb32a7f9cbb038f0e1c61c350',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}::USD'],['../namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03.xhtml#a19962552a964346dd868c6b2440dba53',1,'fcarouge::sample::anonymous_namespace{kf_2x1x0_stock_price_unit.cpp}::USD']]],

@@ -301,6 +301,11 @@ var namespacefcarouge_1_1test =
       [ "vector", "namespacefcarouge_1_1test_1_1anonymous__namespace_02output__type__2x1x0_8cpp_03.xhtml#a7b2e7bd61f817a4064ccb1eccea08456", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02output__type__2x1x0_8cpp_03.xhtml#a82fc58d9f90a6e4b9ccd23c08e694254", null ]
     ] ],
+    [ "anonymous_namespace{output_type_3x2x0.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02output__type__3x2x0_8cpp_03.xhtml", [
+      [ "matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02output__type__3x2x0_8cpp_03.xhtml#a22cd917aa0cd6bd2783bea8b1d2bf73b", null ],
+      [ "vector", "namespacefcarouge_1_1test_1_1anonymous__namespace_02output__type__3x2x0_8cpp_03.xhtml#a0664ba64e2043b6a47b30a8052efbcd0", null ],
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02output__type__3x2x0_8cpp_03.xhtml#a3676170b1dc124851ee96600c1f48122", null ]
+    ] ],
     [ "anonymous_namespace{pivot_3x2x0.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pivot__3x2x0_8cpp_03.xhtml", [
       [ "matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pivot__3x2x0_8cpp_03.xhtml#abc37bd94957824027445649f19d73fe9", null ],
       [ "vector", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pivot__3x2x0_8cpp_03.xhtml#a8bcd4363081eb05c19d573761e9aef59", null ],

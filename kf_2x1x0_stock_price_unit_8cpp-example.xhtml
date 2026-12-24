@@ -117,10 +117,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf_2x1x0_stock
 </div><!--header-->
 <div class="contents">
 <p>Forecasting the short-term stock price.</p>
-<p>Forecasting the short-term stock price.</p><dl class="section copyright"><dt>Copyright</dt><dd>This example implements the local linear trend model as presented by Andrew C. Harvey and by James Durbin and Siem Jan Koopman. The closing prices are simulated and the expected values computed independently.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd>Andrew C. Harvey, Forecasting, Structural Time Series Models and the Kalman Filter, Cambridge University Press, 1990, chapter 3 State space models and the Kalman filter, <a href="https://doi.org/10.1017/CBO9781107049994">https://doi.org/10.1017/CBO9781107049994</a> </dd>
+<p>Forecasting the short-term stock price.</p><dl class="section user"><dt>Credit</dt><dd>This example implements the local linear trend model as presented by Andrew C. Harvey <a class="el" href="citelist.xhtml#CITEREF_harvey1990">[5]</a>, chapter 3 State space models and the Kalman filter, and by James Durbin and Siem Jan Koopman <a class="el" href="citelist.xhtml#CITEREF_durbin2012">[4]</a>, chapter 3 Linear state space models. The closing prices are simulated and the expected values computed independently.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a href="https://doi.org/10.1017/CBO9781107049994">https://doi.org/10.1017/CBO9781107049994</a> </dd>
 <dd>
-James Durbin and Siem Jan Koopman, Time Series Analysis by State Space Methods, Second Edition, Oxford University Press, 2012, chapter 3 Linear state space models, <a href="https://doi.org/10.1093/acprof:oso/9780199641178.001.0001">https://doi.org/10.1093/acprof:oso/9780199641178.001.0001</a></dd></dl>
+<a href="https://doi.org/10.1093/acprof:oso/9780199641178.001.0001">https://doi.org/10.1093/acprof:oso/9780199641178.001.0001</a></dd></dl>
 <p>The filter forecasts the next daily closing price of a stock. The closing price y is an unobserved level μ plus a transient noise ε, such as the bid-ask bounce. The level drifts with a slope ν:</p><ul>
 <li>yt = μt + εt, εt ~ N(0, σε^2).</li>
 <li>μt+1 = μt + νt + ξt, ξt ~ N(0, σξ^2).</li>
