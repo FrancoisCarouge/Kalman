@@ -21,6 +21,7 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-custom.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -117,7 +118,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf_2x1x0_pairs
 </div><!--header-->
 <div class="contents">
 <p>Estimating the pairs trading hedge ratio.</p>
-<p>Estimating the pairs trading hedge ratio.</p><dl class="section user"><dt>Credit</dt><dd>This example implements the dynamic linear regression of the mean reversion pairs trading strategy of Ernest P. Chan <a class="el" href="citelist.xhtml#CITEREF_chan2013">[3]</a>, chapter 3 Implementing Mean Reversion Strategies, pages 63-85, example 3.3, with its parameters. The closing prices are simulated and the expected values computed independently.</dd></dl>
+<dl class="section user"><dt>Credit</dt><dd>This example implements the dynamic linear regression of the mean reversion pairs trading strategy of Ernest P. Chan <a class="el" href="citelist.xhtml#CITEREF_chan2013">[3]</a>, chapter 3 Implementing Mean Reversion Strategies, pages 63-85, example 3.3, with its parameters. The closing prices are simulated and the expected values computed independently.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a href="https://doi.org/10.1002/9781118676998">https://doi.org/10.1002/9781118676998</a></dd></dl>
 <p>The filter regresses the closing price y of a dependent stock on the closing price x of an independent stock, estimating the drifting hedge ratio β and intercept α. The output model H = [x, 1] changes every day:</p><ul>
 <li>yt = βt xt + αt + εt, εt ~ N(0, Ve), Ve = 0.001 $^2.</li>
