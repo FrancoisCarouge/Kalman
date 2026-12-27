@@ -21,6 +21,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "println", "dir_d9ea43d0af4d1b10c95c5a70701640c8.xhtml", "dir_d9ea43d0af4d1b10c95c5a70701640c8" ],
     [ "q", "dir_b5141798f91a7365dd94b5f745536b0b.xhtml", "dir_b5141798f91a7365dd94b5f745536b0b" ],
     [ "q_r", "dir_1c442e1bb5a293603161dd985cf4e945.xhtml", "dir_1c442e1bb5a293603161dd985cf4e945" ],
+    [ "quotient", "dir_f7ecad1034845252a0c8b3c593086d7d.xhtml", "dir_f7ecad1034845252a0c8b3c593086d7d" ],
     [ "r", "dir_65ee3ab717e6d2748ae7f47fa8583757.xhtml", "dir_65ee3ab717e6d2748ae7f47fa8583757" ],
     [ "s", "dir_5c624fe4b4388f9325a51c45cae90390.xhtml", "dir_5c624fe4b4388f9325a51c45cae90390" ],
     [ "transpose", "dir_34156a3427f6b83c1a0b4b828b02e068.xhtml", "dir_34156a3427f6b83c1a0b4b828b02e068" ],

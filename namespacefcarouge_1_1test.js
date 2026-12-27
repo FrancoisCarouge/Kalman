@@ -339,6 +339,10 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{random_walk_1x1x0.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02random__walk__1x1x0_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02random__walk__1x1x0_8cpp_03.xhtml#a96050819cfd3bb801c7726126a34b11a", null ]
     ] ],
+    [ "anonymous_namespace{rectangular.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02rectangular_8cpp_03.xhtml", [
+      [ "matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02rectangular_8cpp_03.xhtml#a01bcc7307b65375f8bd02a822abef9b1", null ],
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02rectangular_8cpp_03.xhtml#ab384d1156e6009841c21224aeee581be", null ]
+    ] ],
     [ "anonymous_namespace{rows.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02rows_8cpp_03.xhtml", [
       [ "f0", "namespacefcarouge_1_1test_1_1anonymous__namespace_02rows_8cpp_03.xhtml#ae4b3c7a25db17c6195332f09c8cf8fca", null ],
       [ "g0", "namespacefcarouge_1_1test_1_1anonymous__namespace_02rows_8cpp_03.xhtml#a51548f2b14182949f100c40d91959866", null ],
@@ -360,6 +364,9 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{simple_3x1x0.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02simple__3x1x0_8cpp_03.xhtml", [
       [ "vector", "namespacefcarouge_1_1test_1_1anonymous__namespace_02simple__3x1x0_8cpp_03.xhtml#acb31e48147cf67344787d3924d9cfbac", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02simple__3x1x0_8cpp_03.xhtml#a1842ccec84f65fb9dd44921264a03d96", null ]
+    ] ],
+    [ "anonymous_namespace{sparse_3x3.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02sparse__3x3_8cpp_03.xhtml", [
+      [ "one_matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02sparse__3x3_8cpp_03.xhtml#acac8c5c52777744e4c0824e7d93f5b07", null ]
     ] ],
     [ "anonymous_namespace{state_1x1x0.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02state__1x1x0_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02state__1x1x0_8cpp_03.xhtml#a2a274811e87ac2c54f434e0d400c2af3", null ]

@@ -28,24 +28,25 @@ var NAVTREE =
     [ "François Carouge / Kalman", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml", [
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.6.0...HEAD\">Unreleased</a>", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased", [
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ],
         [ "Removed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.5.3...0.6.0\">0.6.0</a> - 2026-11-27", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md060---2026-11-27", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ],
         [ "Removed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#removed-1", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build", null ],
         [ "Fixed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.5.2...0.5.3\">0.5.3</a> - 2026-03-16", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md053---2026-03-16", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ],
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-2", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-2", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-1", null ],
         [ "Fixed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-1", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.5.1...0.5.2\">0.5.2</a> - 2025-05-19", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md052---2025-05-19", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-2", null ],
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-3", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-3", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.5.0...0.5.1\">0.5.1</a> - 2025-05-02", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md051---2025-05-02", [
@@ -55,22 +56,22 @@ var NAVTREE =
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-4", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.3.0...0.4.0\">0.4.0</a> - 2025-02-28", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md040---2025-02-28", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-3", null ],
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-4", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-5", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-2", null ],
         [ "Fixed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#fixed-3", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.2.0...0.3.0\">0.3.0</a> - 2024-09-16", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md030---2024-09-16", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-4", null ],
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-5", null ],
         [ "Changed", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#changed-6", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-3", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/compare/0.1.0...0.2.0\">0.2.0</a> - 2023-08-07", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2023-08-07", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-5", null ],
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-6", null ],
         [ "Compiler &amp; Build", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#compiler--build-4", null ]
       ] ],
       [ "<a href=\"https://github.com/FrancoisCarouge/Kalman/releases/tag/0.1.0\">0.1.0</a> - 2022-11-25", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md010---2022-11-25", [
-        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-6", null ]
+        [ "Added", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_h_a_n_g_e_l_o_g.xhtml#added-7", null ]
       ] ]
     ] ],
     [ "Contributor Covenant Code of Conduct", "md__2home_2runner_2work_2_kalman_2_kalman_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml", [
@@ -149,14 +150,14 @@ var NAVTREEINDEX =
 [
 "1x1_8cpp.xhtml",
 "copy__1x1x0_8cpp.xhtml",
-"index.xhtml#projects",
-"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a35a41ff99d9716fe5b0757e207df8e43",
-"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__liquid__temperature__unit_8cpp_03.xhtml",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml#a32c9f2ec86f42b444ee03c2ecfc69c45",
-"namespacemembers_r.xhtml",
-"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1body__rotation.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo__ps_8cpp_03_1_1model.xhtml#a2b28f76c284381565b9011277b9d8d90",
-"x_21x1x1_8cpp.xhtml"
+"index.xhtml#policies",
+"namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a30451ab2a48310dcb408e15abf107bcb",
+"namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__liquid__temperature_8cpp_03.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__1x1x0__fail_8cpp_03.xhtml#aa0b1e80e5afdb02fe7338268bee53bf2",
+"namespacemembers_k.xhtml",
+"structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__4x2x0__range__bearing__tracking__unit_8cpp_03_1_1range.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02x__z__p__qq__r__hh__f__tt__oo_8cpp_03_1_1noise.xhtml#ab1e9375c3de89126625f5d20bebd7dfb",
+"utility_8hpp_source.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
