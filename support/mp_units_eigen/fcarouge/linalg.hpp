@@ -48,7 +48,6 @@ For more information, please refer to <https://unlicense.org> */
 #include <mp-units/framework/customization_points.h>
 #include <mp-units/integrations/eigen.h>
 
-#include <cstddef>
 #include <tuple>
 
 namespace fcarouge {
