@@ -34,8 +34,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <cstddef>
 #include <tuple>
-#include <type_traits>
-#include <utility>
 
 namespace fcarouge {
 template <typename Filter>

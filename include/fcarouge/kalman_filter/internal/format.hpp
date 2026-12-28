@@ -45,9 +45,7 @@ For more information, please refer to <https://unlicense.org> */
 #include "print.hpp"
 #include "utility.hpp"
 
-#include <cstddef>
 #include <format>
-#include <tuple>
 
 template <typename Filter, typename Char>
 struct std::formatter<fcarouge::kalman<Filter>, Char> {
