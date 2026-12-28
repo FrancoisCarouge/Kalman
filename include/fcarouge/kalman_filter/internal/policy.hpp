@@ -130,8 +130,6 @@ using is_symmetrize = std::is_same<Type, symmetrize_tag>;
 template <typename Type>
 using is_floors = std::bool_constant<floors_policy<Type>>;
 
-template <typename Type> using is_policy = std::bool_constant<policy<Type>>;
-
 template <typename Type>
 using is_characteristic = std::bool_constant<not policy<Type>>;
 

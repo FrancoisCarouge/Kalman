@@ -49,14 +49,6 @@ namespace fcarouge::kalman_filter::internal {
 template <typename Type>
 concept arithmetic = std::integral<Type> || std::floating_point<Type>;
 
-//! @brief Algebraic concept.
-//!
-//! @details Not an arithmetic type.
-//!
-//! @todo What should be a better concept of an algebraic type?
-template <typename Type>
-concept algebraic = requires(Type value) { value(0, 0); };
-
 //! @brief The value copy-initializes the type without narrowing.
 //!
 //! @details The initialization of an array element from a braced list, where
@@ -742,14 +734,6 @@ template <typename Pack> using repack = repacker<Pack>::type;
 //! @details Convenient short form. In place of `std::tuple_size_v`.
 template <typename Pack>
 inline constexpr std::size_t size{repacker<Pack>::size};
-
-template <auto Value, auto... Values> struct first_value {
-  static constexpr auto value{Value};
-};
-
-//! @brief Unpack the first value of the non-type template parameter pack.
-template <auto... Values>
-inline constexpr auto first_v{first_value<Values...>::value};
 
 template <typename Type> struct not_implemented {
   static constexpr auto type_dependent_false{sizeof(Type) != sizeof(Type)};
