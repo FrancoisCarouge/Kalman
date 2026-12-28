@@ -35,8 +35,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "policy.hpp"
 #include "utility.hpp"
 
-#include <tuple>
-
 namespace fcarouge::kalman_filter::internal {
 template <typename Type, typename Policies = policies<>> struct x_z_u_p_q_r {
   using state = Type;
