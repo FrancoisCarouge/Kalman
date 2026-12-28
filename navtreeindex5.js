@@ -1,7 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__1x1x0__fail_8cpp_03.xhtml#aa0b1e80e5afdb02fe7338268bee53bf2":[14,0,0,3,61,0],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml":[14,0,0,3,62],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml#a32c9f2ec86f42b444ee03c2ecfc69c45":[14,0,0,3,62,1],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__count__3x2x0__fail_8cpp_03.xhtml#ac3e0b3d2045b1e0dab6f70d1fdef65bc":[14,0,0,3,62,0],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02floors__unit__2x2x0_8cpp_03.xhtml":[14,0,0,3,63],
@@ -249,5 +247,7 @@ var NAVTREEINDEX5 =
 "namespacemembers_g.xhtml":[14,1,0,6],
 "namespacemembers_h.xhtml":[14,1,0,7],
 "namespacemembers_i.xhtml":[14,1,0,8],
-"namespacemembers_j.xhtml":[14,1,0,9]
+"namespacemembers_j.xhtml":[14,1,0,9],
+"namespacemembers_k.xhtml":[14,1,0,10],
+"namespacemembers_l.xhtml":[14,1,0,11]
 };

@@ -5,7 +5,6 @@ var policy_8hpp =
     [ "fcarouge::kalman_filter::internal::is_characteristic", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a5f63ac04a36df8b8bd82d00f1afecbd7", null ],
     [ "fcarouge::kalman_filter::internal::is_floors", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a74b8b218b0b00f9976f9d9b62d675ede", null ],
     [ "fcarouge::kalman_filter::internal::is_other_update_form", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a0ffe5ada4fd920c4de4b2d723398e4ba", null ],
-    [ "fcarouge::kalman_filter::internal::is_policy", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a2082e37dbbb6e007fc0f8db1e2a2bc89", null ],
     [ "fcarouge::kalman_filter::internal::is_symmetrize", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#abd98012c55fe3e454d96f5aacdd31072", null ],
     [ "fcarouge::kalman_filter::internal::is_update_form", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a47d07cce3203ef51579d2bdb71a96921", null ],
     [ "fcarouge::kalman_filter::internal::policies_of", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a90c53e6f919a73cc08e4c7afb5793541", null ],

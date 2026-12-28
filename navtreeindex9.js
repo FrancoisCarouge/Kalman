@@ -1,7 +1,5 @@
 var NAVTREEINDEX9 =
 {
-"utility_8hpp_source.xhtml":[17,0,1,0,0,0,6],
-"values__2x1x0_8cpp.xhtml":[17,0,3,10,4],
 "values__2x1x0_8cpp_source.xhtml":[17,0,3,10,4],
 "values__2x1x1_8cpp.xhtml":[17,0,3,9,3],
 "values__2x1x1_8cpp_source.xhtml":[17,0,3,9,3],

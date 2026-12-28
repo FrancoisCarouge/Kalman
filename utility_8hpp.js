@@ -20,7 +20,6 @@ var utility_8hpp =
     [ "fcarouge::kalman_filter::internal::t", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a9f313ffb99383f4cdc23963798b101f8", null ],
     [ "fcarouge::kalman_filter::internal::constant_one", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a88cc352e176a8bcdb1ad31101e83503c", null ],
     [ "fcarouge::kalman_filter::internal::constant_zero", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a03e14f73cdb6651b0f949e7be87f9dfb", null ],
-    [ "fcarouge::kalman_filter::internal::first_v", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a01271fc54dbb6537b67ca8b3fb534d35", null ],
     [ "fcarouge::kalman_filter::internal::one", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a93649f95540d0d56f2fd9a4c97f5e670", null ],
     [ "fcarouge::kalman_filter::internal::one< Arithmetic >", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#ae2b577a08caad06156e77360e0b6ce26", null ],
     [ "fcarouge::kalman_filter::internal::one< Type >", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#aa452f764584e01f56725445e545ed786", null ],
