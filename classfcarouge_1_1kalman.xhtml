@@ -212,7 +212,7 @@ class fcarouge::kalman&lt; Filter &gt;</div><p>A generic Kalman filter. </p>
   </table>
   </dd>
 </dl>
-<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000002">Todo</a></b></dt><dd><p class="startdd">Make this class usable in constant expressions. </p>
+<dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000003">Todo</a></b></dt><dd><p class="startdd">Make this class usable in constant expressions. </p>
 <p class="interdd">Is this filter restricted to Newton's equations of motion? That is only a discretized continuous-time kinematic filter? How about non-Newtonian systems? </p>
 <p class="interdd">Would we want to support smoothers? </p>
 <p class="interdd">Prepare support for larger dataset recording for graphing, metrics of large test data to facilitate tuning. </p>
@@ -266,8 +266,8 @@ requires kf::declares&lt;Filter, Arguments...&gt;</div>
 <dl class="section see"><dt>See also</dt><dd>Deduction guide for details.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, <span class="tt">O(n² + m² + nm + np)</span>. Constant space, <span class="tt">O(1)</span>. At compile time, that of the backend's construction of the characteristics: constant over Eigen, linear in their count of elements over TypedLinearAlgebra's typed matrices, <span class="tt">O(n² + m² + nm + np)</span> template instantiations. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00044">44</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   45</span>    : <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::deducer&lt;Filter&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...)} {}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00042">42</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   43</span>    : <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::deducer&lt;Filter&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...)} {}</div>
 <div class="ttc" id="aclassfcarouge_1_1kalman_xhtml"><div class="ttname"><a href="classfcarouge_1_1kalman.xhtml">fcarouge::kalman</a></div><div class="ttdoc">A generic Kalman filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00161">kalman.hpp:161</a></div></div>
 <div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_af6ca44cd2bb7fa8b3b260b2d09143103"><div class="ttname"><a href="#af6ca44cd2bb7fa8b3b260b2d09143103">fcarouge::kalman::filter</a></div><div class="ttdeci">Filter filter</div><div class="ttdoc">Encapsulates the implementation details of the filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00612">kalman.hpp:612</a></div></div>
 </div><!-- fragment -->
@@ -318,7 +318,7 @@ template&lt;typename Filter&gt; </div>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, <span class="tt">O(n² + m² + nm + np)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00044">kalman()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00042">kalman()</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
@@ -363,7 +363,7 @@ template&lt;typename Filter&gt; </div>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, <span class="tt">O(n² + m² + nm + np)</span>, constant for a backend moving its storage by pointer, <span class="tt">O(1)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00044">kalman()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00042">kalman()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -401,7 +401,7 @@ template&lt;typename Filter&gt; </div>
 <p>Destructs the Kalman filter. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Constant, <span class="tt">O(1)</span>, or linear in the count of elements of the characteristics for an element type with a destructor, <span class="tt">O(n² + m² + nm + np)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00143">f()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00185">g()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00164">h()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00206">k()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00088">p()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00244">predict()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00101">q()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00122">r()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00231">s()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00075">u()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00048">x()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00218">y()</a>, and <a class="el" href="kalman_8tpp_source.xhtml#l00062">z()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00141">f()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00183">g()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00162">h()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00204">k()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00086">p()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00242">predict()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00099">q()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00120">r()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00229">s()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00073">u()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00046">x()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00216">y()</a>, and <a class="el" href="kalman_8tpp_source.xhtml#l00060">z()</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -455,22 +455,22 @@ Filter::state_transition, decltype(values)...&gt; || kf::replaces&lt;decltype(se
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(n²)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00143">143</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  151</span>{</div>
-<div class="line"><span class="lineno">  152</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  153</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::state_transition</a>,</div>
-<div class="line"><span class="lineno">  154</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
-<div class="line"><span class="lineno">  155</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.f = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::state_transition</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  156</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  157</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.transition_state_f, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
-<div class="line"><span class="lineno">  158</span>    }</div>
-<div class="line"><span class="lineno">  159</span>  }</div>
-<div class="line"><span class="lineno">  160</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.f);</div>
-<div class="line"><span class="lineno">  161</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00141">141</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  149</span>{</div>
+<div class="line"><span class="lineno">  150</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  151</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::state_transition</a>,</div>
+<div class="line"><span class="lineno">  152</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
+<div class="line"><span class="lineno">  153</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.f = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::state_transition</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  154</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  155</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.transition_state_f, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
+<div class="line"><span class="lineno">  156</span>    }</div>
+<div class="line"><span class="lineno">  157</span>  }</div>
+<div class="line"><span class="lineno">  158</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.f);</div>
+<div class="line"><span class="lineno">  159</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00143">f()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00141">f()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00143">f()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00141">f()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -529,22 +529,22 @@ Filter::input_control, decltype(values)...&gt; || kf::replaces&lt;decltype(self)
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(np)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00185">185</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  193</span>{</div>
-<div class="line"><span class="lineno">  194</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  195</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::input_control</a>,</div>
-<div class="line"><span class="lineno">  196</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
-<div class="line"><span class="lineno">  197</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.g = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::input_control</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  198</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  199</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.transition_control_g, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
-<div class="line"><span class="lineno">  200</span>    }</div>
-<div class="line"><span class="lineno">  201</span>  }</div>
-<div class="line"><span class="lineno">  202</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.g);</div>
-<div class="line"><span class="lineno">  203</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00183">183</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  191</span>{</div>
+<div class="line"><span class="lineno">  192</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  193</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::input_control</a>,</div>
+<div class="line"><span class="lineno">  194</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
+<div class="line"><span class="lineno">  195</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.g = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::input_control</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  196</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  197</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.transition_control_g, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
+<div class="line"><span class="lineno">  198</span>    }</div>
+<div class="line"><span class="lineno">  199</span>  }</div>
+<div class="line"><span class="lineno">  200</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.g);</div>
+<div class="line"><span class="lineno">  201</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00185">g()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00183">g()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00185">g()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00183">g()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
@@ -604,22 +604,22 @@ Filter::output_model, decltype(values)...&gt; || kf::replaces&lt;decltype(self),
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(nm)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00164">164</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  172</span>{</div>
-<div class="line"><span class="lineno">  173</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  174</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_model</a>,</div>
-<div class="line"><span class="lineno">  175</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
-<div class="line"><span class="lineno">  176</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.h = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_model</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  177</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  178</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.observation_state_h, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
-<div class="line"><span class="lineno">  179</span>    }</div>
-<div class="line"><span class="lineno">  180</span>  }</div>
-<div class="line"><span class="lineno">  181</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.h);</div>
-<div class="line"><span class="lineno">  182</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00162">162</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  170</span>{</div>
+<div class="line"><span class="lineno">  171</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  172</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_model</a>,</div>
+<div class="line"><span class="lineno">  173</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
+<div class="line"><span class="lineno">  174</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.h = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_model</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  175</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  176</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.observation_state_h, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
+<div class="line"><span class="lineno">  177</span>    }</div>
+<div class="line"><span class="lineno">  178</span>  }</div>
+<div class="line"><span class="lineno">  179</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.h);</div>
+<div class="line"><span class="lineno">  180</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00164">h()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00162">h()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00164">h()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00162">h()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -676,17 +676,17 @@ requires ( kf::has_gain&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), typ
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(nm)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00206">206</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  210</span>{</div>
-<div class="line"><span class="lineno">  211</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  212</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.k = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::gain</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  213</span>  }</div>
-<div class="line"><span class="lineno">  214</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.k);</div>
-<div class="line"><span class="lineno">  215</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00204">204</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  208</span>{</div>
+<div class="line"><span class="lineno">  209</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  210</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.k = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::gain</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  211</span>  }</div>
+<div class="line"><span class="lineno">  212</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.k);</div>
+<div class="line"><span class="lineno">  213</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00206">k()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00204">k()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00206">k()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00204">k()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -738,7 +738,7 @@ template&lt;typename Filter&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The reference value of this implicit object filter parameter, i.e. <span class="tt">*this</span>.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, <span class="tt">O(n² + m² + nm + np)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00044">kalman()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00042">kalman()</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
 </div>
@@ -784,7 +784,7 @@ template&lt;typename Filter&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The reference value of this implicit object filter parameter, i.e. <span class="tt">*this</span>.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements of the characteristics, <span class="tt">O(n² + m² + nm + np)</span>, constant for a backend moving its storage by pointer, <span class="tt">O(1)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00044">kalman()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00042">kalman()</a>.</p>
 <div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-15-summary" class="dynsummary">
 </div>
@@ -835,17 +835,17 @@ requires (kf::has_estimate_uncertainty&lt;Filter&gt; &amp;&amp; kf::sets&lt;decl
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(n²)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00088">88</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   93</span>{</div>
-<div class="line"><span class="lineno">   94</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">   95</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.p = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::estimate_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">   96</span>  }</div>
-<div class="line"><span class="lineno">   97</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.p);</div>
-<div class="line"><span class="lineno">   98</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00086">86</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   91</span>{</div>
+<div class="line"><span class="lineno">   92</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">   93</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.p = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::estimate_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">   94</span>  }</div>
+<div class="line"><span class="lineno">   95</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.p);</div>
+<div class="line"><span class="lineno">   96</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00088">p()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00086">p()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00088">p()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00086">p()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-16-summary" class="dynsummary">
 </div>
@@ -901,10 +901,10 @@ requires (kf::has_prediction_argument&lt;Filter, Position&gt;)</div>
 <dl class="section return"><dt>Returns</dt><dd>The prediction argument corresponding to the Nth position of the parameter pack of the tuple <span class="tt">PredictionTypes</span> class template type.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00257">257</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  257</span>                              {</div>
-<div class="line"><span class="lineno">  258</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">std::get&lt;Position&gt;</a>(<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.prediction_arguments);</div>
-<div class="line"><span class="lineno">  259</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00255">255</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  255</span>                              {</div>
+<div class="line"><span class="lineno">  256</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">std::get&lt;Position&gt;</a>(<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.prediction_arguments);</div>
+<div class="line"><span class="lineno">  257</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00612">filter</a>.</p>
 
@@ -949,14 +949,14 @@ requires requires(Filter &amp;implementation) { implementation.predict(arguments
 <p class="enddd">Can the parameter pack of <span class="tt">PredictionTypes</span> be explicit in the method declaration for user clarity? </p>
 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00244">244</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  245</span>                                            {</div>
-<div class="line"><span class="lineno">  246</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">implementation</a>.<a class="code hl_function" href="#a47c5b0afeec08d565725469c685ead56">predict</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
-<div class="line"><span class="lineno">  247</span>  }</div>
-<div class="line"><span class="lineno">  248</span>{</div>
-<div class="line"><span class="lineno">  249</span>  <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.<a class="code hl_function" href="#a47c5b0afeec08d565725469c685ead56">predict</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
-<div class="line"><span class="lineno">  250</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_a47c5b0afeec08d565725469c685ead56"><div class="ttname"><a href="#a47c5b0afeec08d565725469c685ead56">fcarouge::kalman::predict</a></div><div class="ttdeci">constexpr void predict(const auto &amp;...arguments)</div><div class="ttdoc">Produces estimates of the state variables and uncertainties.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8tpp_source.xhtml#l00244">kalman.tpp:244</a></div></div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00242">242</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  243</span>                                            {</div>
+<div class="line"><span class="lineno">  244</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">implementation</a>.<a class="code hl_function" href="#a47c5b0afeec08d565725469c685ead56">predict</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
+<div class="line"><span class="lineno">  245</span>  }</div>
+<div class="line"><span class="lineno">  246</span>{</div>
+<div class="line"><span class="lineno">  247</span>  <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.<a class="code hl_function" href="#a47c5b0afeec08d565725469c685ead56">predict</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
+<div class="line"><span class="lineno">  248</span>}</div>
+<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_a47c5b0afeec08d565725469c685ead56"><div class="ttname"><a href="#a47c5b0afeec08d565725469c685ead56">fcarouge::kalman::predict</a></div><div class="ttdeci">constexpr void predict(const auto &amp;...arguments)</div><div class="ttdoc">Produces estimates of the state variables and uncertainties.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8tpp_source.xhtml#l00242">kalman.tpp:242</a></div></div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -1012,22 +1012,22 @@ PredictionTypes &amp;...)</span>, of the type configured at construction.</td></
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(n²)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00101">101</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  109</span>{</div>
-<div class="line"><span class="lineno">  110</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  111</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::process_uncertainty</a>,</div>
-<div class="line"><span class="lineno">  112</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
-<div class="line"><span class="lineno">  113</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.q = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::process_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  114</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  115</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.noise_process_q, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
-<div class="line"><span class="lineno">  116</span>    }</div>
-<div class="line"><span class="lineno">  117</span>  }</div>
-<div class="line"><span class="lineno">  118</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.q);</div>
-<div class="line"><span class="lineno">  119</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00099">99</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  107</span>{</div>
+<div class="line"><span class="lineno">  108</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::process_uncertainty</a>,</div>
+<div class="line"><span class="lineno">  110</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
+<div class="line"><span class="lineno">  111</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.q = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::process_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  112</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  113</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.noise_process_q, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
+<div class="line"><span class="lineno">  114</span>    }</div>
+<div class="line"><span class="lineno">  115</span>  }</div>
+<div class="line"><span class="lineno">  116</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.q);</div>
+<div class="line"><span class="lineno">  117</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00101">q()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00099">q()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00101">q()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00099">q()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary">
 </div>
@@ -1087,22 +1087,22 @@ const UpdateTypes &amp;...)</span>, of the type configured at construction.</td>
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(m²)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00122">122</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  130</span>{</div>
-<div class="line"><span class="lineno">  131</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  132</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_uncertainty</a>,</div>
-<div class="line"><span class="lineno">  133</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
-<div class="line"><span class="lineno">  134</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.r = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  135</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  136</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.noise_observation_r, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
-<div class="line"><span class="lineno">  137</span>    }</div>
-<div class="line"><span class="lineno">  138</span>  }</div>
-<div class="line"><span class="lineno">  139</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.r);</div>
-<div class="line"><span class="lineno">  140</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00120">120</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  128</span>{</div>
+<div class="line"><span class="lineno">  129</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  130</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::initializes</a>&lt;<span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_uncertainty</a>,</div>
+<div class="line"><span class="lineno">  131</span>                                  <span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>)...&gt;) {</div>
+<div class="line"><span class="lineno">  132</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.r = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  133</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  134</span>      <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::assign</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.noise_observation_r, <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...);</div>
+<div class="line"><span class="lineno">  135</span>    }</div>
+<div class="line"><span class="lineno">  136</span>  }</div>
+<div class="line"><span class="lineno">  137</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.r);</div>
+<div class="line"><span class="lineno">  138</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00122">r()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00120">r()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00122">r()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00120">r()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-21-summary" class="dynsummary">
 </div>
@@ -1159,17 +1159,17 @@ requires (kf::has_innovation_uncertainty&lt;Filter&gt; &amp;&amp; kf::sets&lt;de
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(m²)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00231">231</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  236</span>{</div>
-<div class="line"><span class="lineno">  237</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  238</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.s = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::innovation_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  239</span>  }</div>
-<div class="line"><span class="lineno">  240</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.s);</div>
-<div class="line"><span class="lineno">  241</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00229">229</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  234</span>{</div>
+<div class="line"><span class="lineno">  235</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  236</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.s = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::innovation_uncertainty</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  237</span>  }</div>
+<div class="line"><span class="lineno">  238</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.s);</div>
+<div class="line"><span class="lineno">  239</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00231">s()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00229">s()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00231">s()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00229">s()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
@@ -1226,17 +1226,17 @@ requires ( kf::has_input&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), ty
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(p)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00075">75</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   80</span>{</div>
-<div class="line"><span class="lineno">   81</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">   82</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.u = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::input</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">   83</span>  }</div>
-<div class="line"><span class="lineno">   84</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.u);</div>
-<div class="line"><span class="lineno">   85</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00073">73</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   78</span>{</div>
+<div class="line"><span class="lineno">   79</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">   80</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.u = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::input</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">   81</span>  }</div>
+<div class="line"><span class="lineno">   82</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.u);</div>
+<div class="line"><span class="lineno">   83</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00075">u()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00073">u()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00075">u()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00073">u()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-25-summary" class="dynsummary">
 </div>
@@ -1292,10 +1292,10 @@ requires (kf::has_update_argument&lt;Filter, Position&gt;)</div>
 <dl class="section return"><dt>Returns</dt><dd>The update argument corresponding to the Nth position of the parameter pack of the tuple <span class="tt">UpdateTypes</span> class template type.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00275">275</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  275</span>                             {</div>
-<div class="line"><span class="lineno">  276</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">std::get&lt;Position&gt;</a>(<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.update_arguments);</div>
-<div class="line"><span class="lineno">  277</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00273">273</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  273</span>                             {</div>
+<div class="line"><span class="lineno">  274</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">std::get&lt;Position&gt;</a>(<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.update_arguments);</div>
+<div class="line"><span class="lineno">  275</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="kalman_8hpp_source.xhtml#l00612">filter</a>.</p>
 
@@ -1340,14 +1340,14 @@ requires requires(Filter &amp;implementation) { implementation.update(arguments.
 <p class="enddd">Can the parameter pack of <span class="tt">UpdateTypes</span> be explicit in the method declaration for user clarity? </p>
 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00262">262</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  263</span>                                            {</div>
-<div class="line"><span class="lineno">  264</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">implementation</a>.<a class="code hl_function" href="#a92b678c072bcb2ad652ed912208e33df">update</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
-<div class="line"><span class="lineno">  265</span>  }</div>
-<div class="line"><span class="lineno">  266</span>{</div>
-<div class="line"><span class="lineno">  267</span>  <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.<a class="code hl_function" href="#a92b678c072bcb2ad652ed912208e33df">update</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
-<div class="line"><span class="lineno">  268</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_a92b678c072bcb2ad652ed912208e33df"><div class="ttname"><a href="#a92b678c072bcb2ad652ed912208e33df">fcarouge::kalman::update</a></div><div class="ttdeci">constexpr void update(const auto &amp;...arguments)</div><div class="ttdoc">Updates the estimates with the outcome of a measurement.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8tpp_source.xhtml#l00262">kalman.tpp:262</a></div></div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00260">260</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  261</span>                                            {</div>
+<div class="line"><span class="lineno">  262</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">implementation</a>.<a class="code hl_function" href="#a92b678c072bcb2ad652ed912208e33df">update</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
+<div class="line"><span class="lineno">  263</span>  }</div>
+<div class="line"><span class="lineno">  264</span>{</div>
+<div class="line"><span class="lineno">  265</span>  <a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.<a class="code hl_function" href="#a92b678c072bcb2ad652ed912208e33df">update</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">arguments</a>...);</div>
+<div class="line"><span class="lineno">  266</span>}</div>
+<div class="ttc" id="aclassfcarouge_1_1kalman_xhtml_a92b678c072bcb2ad652ed912208e33df"><div class="ttname"><a href="#a92b678c072bcb2ad652ed912208e33df">fcarouge::kalman::update</a></div><div class="ttdeci">constexpr void update(const auto &amp;...arguments)</div><div class="ttdoc">Updates the estimates with the outcome of a measurement.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8tpp_source.xhtml#l00260">kalman.tpp:260</a></div></div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="static__1x1x0__holder_8cpp_source.xhtml#l00041">fcarouge::test::holder::holder()</a>.</p>
 <div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -1401,13 +1401,13 @@ requires ( kf::has_state&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), ty
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(n)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.xhtml#_todo000001">Todo</a></b></dt><dd>A conditional no_discard would be nice here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00048">48</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   53</span>{</div>
-<div class="line"><span class="lineno">   54</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">   55</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.x = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::state</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">   56</span>  }</div>
-<div class="line"><span class="lineno">   58</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.x);</div>
-<div class="line"><span class="lineno">   59</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00046">46</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   51</span>{</div>
+<div class="line"><span class="lineno">   52</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">   53</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.x = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::state</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">   54</span>  }</div>
+<div class="line"><span class="lineno">   56</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.x);</div>
+<div class="line"><span class="lineno">   57</span>}</div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -1460,17 +1460,17 @@ requires (kf::has_innovation&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self)
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(m)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00218">218</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  223</span>{</div>
-<div class="line"><span class="lineno">  224</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">  225</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.y = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::innovation</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">  226</span>  }</div>
-<div class="line"><span class="lineno">  227</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.y);</div>
-<div class="line"><span class="lineno">  228</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00216">216</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  221</span>{</div>
+<div class="line"><span class="lineno">  222</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">  223</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.y = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::innovation</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">  224</span>  }</div>
+<div class="line"><span class="lineno">  225</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.y);</div>
+<div class="line"><span class="lineno">  226</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00218">y()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00216">y()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00218">y()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00216">y()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-29-summary" class="dynsummary">
 </div>
@@ -1527,17 +1527,17 @@ requires ( kf::has_output&lt;Filter&gt; &amp;&amp; kf::sets&lt;decltype(self), t
 <dl class="section return"><dt>Returns</dt><dd>A constant reference to the characteristic for an lvalue filter, valid for the lifetime of the filter and reflecting its later changes, or the moved characteristic for an rvalue filter.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Constant to read, <span class="tt">O(1)</span>, linear in the count of elements of the characteristic to write, <span class="tt">O(m)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00062">62</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   67</span>{</div>
-<div class="line"><span class="lineno">   68</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
-<div class="line"><span class="lineno">   69</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.z = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
-<div class="line"><span class="lineno">   70</span>  }</div>
-<div class="line"><span class="lineno">   71</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.z);</div>
-<div class="line"><span class="lineno">   72</span>}</div>
+<p class="definition">Definition at line <a class="el" href="kalman_8tpp_source.xhtml#l00060">60</a> of file <a class="el" href="kalman_8tpp_source.xhtml">kalman.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   65</span>{</div>
+<div class="line"><span class="lineno">   66</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">sizeof</span>...(values)) {</div>
+<div class="line"><span class="lineno">   67</span>    <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.z = <span class="keyword">typename</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">Filter::output</a>{<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">values</a>...};</div>
+<div class="line"><span class="lineno">   68</span>  }</div>
+<div class="line"><span class="lineno">   69</span>  <span class="keywordflow">return</span> <a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kf::read&lt;decltype(self)&gt;</a>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">self</a>.<a class="code hl_variable" href="#af6ca44cd2bb7fa8b3b260b2d09143103">filter</a>.z);</div>
+<div class="line"><span class="lineno">   70</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00062">z()</a>.</p>
+<p class="reference">References <a class="el" href="kalman_8tpp_source.xhtml#l00060">z()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00062">z()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00060">z()</a>, and <a class="el" href="#aabfe65228268bb473e8dc412caac073e">~kalman()</a>.</p>
 <div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-31-summary" class="dynsummary">
 </div>
@@ -1581,7 +1581,7 @@ template&lt;typename Filter&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.xhtml#l00612">612</a> of file <a class="el" href="kalman_8hpp_source.xhtml">kalman.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00044">kalman()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00257">predict()</a>, and <a class="el" href="kalman_8tpp_source.xhtml#l00275">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8tpp_source.xhtml#l00042">kalman()</a>, <a class="el" href="kalman_8tpp_source.xhtml#l00255">predict()</a>, and <a class="el" href="kalman_8tpp_source.xhtml#l00273">update()</a>.</p>
 
 </div>
 </div>
