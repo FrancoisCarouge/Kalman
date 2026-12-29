@@ -48,7 +48,9 @@ For more information, please refer to <https://unlicense.org> */
 #include <mp-units/framework/customization_points.h>
 #include <mp-units/integrations/eigen.h>
 
+#include <concepts>
 #include <tuple>
+#include <type_traits>
 
 namespace fcarouge {
 //! @brief Quantity matrix with mp-units and Eigen implementations.
