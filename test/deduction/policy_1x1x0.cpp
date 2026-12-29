@@ -40,6 +40,7 @@ namespace {
 //! their canonical order whatever their order of declaration, their absence and
 //! the explicit Joseph form the default filter, and only the floors of a
 //! runtime standard deviation taking space.
+using default_type = decltype(kalman{state{0.}});
 using simple_type = decltype(kalman{state{0.}, simple_form});
 using symmetric_type = decltype(kalman{symmetric_form, state{0.}});
 using information_type =
@@ -47,7 +48,7 @@ using information_type =
 using conditioned_type = decltype(kalman{state{0.}, output<double>, floors{0.5},
                                          symmetrize, symmetric_form});
 using constant_type = decltype(kalman{state{0.}, floors{cw<0.5>}, symmetrize});
-using mixed_type = decltype(kalman{state{0.}, floors{0.5}});
+using runtime_type = decltype(kalman{state{0.}, floors{0.5}});
 using policies_only_type = decltype(kalman{simple_form});
 
 static_assert(std::same_as<decltype(kalman{state{0.}}),
@@ -84,7 +85,17 @@ static_assert(
             kf::policies<kf::symmetrize_tag,
                          kf::floors<std::integral_constant<double, 0.5>>>>>>);
 static_assert(std::same_as<
+              runtime_type,
+              kalman<kf::x_z_p_r<double, kf::policies<kf::floors<double>>>>>);
+static_assert(std::same_as<
               policies_only_type,
               kalman<kf::x_z_p_r<double, kf::policies<kf::simple_form_tag>>>>);
+static_assert(sizeof(simple_type) == sizeof(default_type));
+static_assert(sizeof(symmetric_type) == sizeof(default_type));
+static_assert(sizeof(information_type) == sizeof(default_type));
+static_assert(sizeof(constant_type) == sizeof(default_type));
+// Not a comparison of sizes: MSVC ignores the `[[no_unique_address]]` of the
+// policies, which then take space in the filter even when empty.
+static_assert(not std::is_empty_v<kf::policies<kf::floors<double>>>);
 } // namespace
 } // namespace fcarouge::test
