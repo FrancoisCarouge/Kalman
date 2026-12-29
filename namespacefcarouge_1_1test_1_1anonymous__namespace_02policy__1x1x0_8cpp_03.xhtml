@@ -120,12 +120,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
+<tr class="memitem:af94f2ad532061ea30f5b431bb92fde02" id="r_af94f2ad532061ea30f5b431bb92fde02"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#af94f2ad532061ea30f5b431bb92fde02">default_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}})</td></tr>
 <tr class="memitem:a9e5d487e1acfc711d9570b23c63949bb" id="r_a9e5d487e1acfc711d9570b23c63949bb"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a9e5d487e1acfc711d9570b23c63949bb">simple_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, simple_form})</td></tr>
 <tr class="memitem:a0d34d3f011f015eee92939fb7465d973" id="r_a0d34d3f011f015eee92939fb7465d973"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0d34d3f011f015eee92939fb7465d973">symmetric_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{symmetric_form, state{0.}})</td></tr>
 <tr class="memitem:aed885e62c47a1cbd7ea4261d208b7645" id="r_aed885e62c47a1cbd7ea4261d208b7645"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aed885e62c47a1cbd7ea4261d208b7645">information_type</a></td></tr>
 <tr class="memitem:ab4bcfaaf3d2285fac372d6dff4002b2d" id="r_ab4bcfaaf3d2285fac372d6dff4002b2d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab4bcfaaf3d2285fac372d6dff4002b2d">conditioned_type</a></td></tr>
 <tr class="memitem:ad3592f0b2cfaab9f36fb59145b853ef7" id="r_ad3592f0b2cfaab9f36fb59145b853ef7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ad3592f0b2cfaab9f36fb59145b853ef7">constant_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, floors{cw&lt;0.5&gt;}, symmetrize})</td></tr>
-<tr class="memitem:aab4d2322a294e8a506b2ae8bc3c6b63e" id="r_aab4d2322a294e8a506b2ae8bc3c6b63e"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aab4d2322a294e8a506b2ae8bc3c6b63e">mixed_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, floors{0.5}})</td></tr>
+<tr class="memitem:a411cfc5250b8bfd29014cd829fb66745" id="r_a411cfc5250b8bfd29014cd829fb66745"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a411cfc5250b8bfd29014cd829fb66745">runtime_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, floors{0.5}})</td></tr>
 <tr class="memitem:a7205a0f83c979f59b960206a7057aa5f" id="r_a7205a0f83c979f59b960206a7057aa5f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7205a0f83c979f59b960206a7057aa5f">policies_only_type</a> = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{simple_form})</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
@@ -144,7 +145,7 @@ Typedefs</h2></td></tr>
 <div class="line">                                        symmetrize, symmetric_form})</div>
 <div class="ttc" id="aclassfcarouge_1_1kalman_xhtml"><div class="ttname"><a href="classfcarouge_1_1kalman.xhtml">fcarouge::kalman</a></div><div class="ttdoc">A generic Kalman filter.</div><div class="ttdef"><b>Definition</b> <a href="kalman_8hpp_source.xhtml#l00161">kalman.hpp:161</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00048">48</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
 
 </div>
 </div>
@@ -160,7 +161,24 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00049">49</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00050">50</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af94f2ad532061ea30f5b431bb92fde02" name="af94f2ad532061ea30f5b431bb92fde02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af94f2ad532061ea30f5b431bb92fde02">&#9670;&#160;</a></span>default_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{policy_1x1x0.cpp}::default_type = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}})</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000053">Test</a></b></dt><dd>Verifies the policies declared with a filter are part of its type, in their canonical order whatever their order of declaration, their absence and the explicit Joseph form the default filter, and only the floors of a runtime standard deviation taking space. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00043">43</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
 
 </div>
 </div>
@@ -178,23 +196,7 @@ Typedefs</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line"><span class="keyword">decltype</span>(<a class="code hl_class" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, output&lt;double&gt;, information_form})</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
-
-</div>
-</div>
-<a id="aab4d2322a294e8a506b2ae8bc3c6b63e" name="aab4d2322a294e8a506b2ae8bc3c6b63e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aab4d2322a294e8a506b2ae8bc3c6b63e">&#9670;&#160;</a></span>mixed_type</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using fcarouge::test::anonymous_namespace{policy_1x1x0.cpp}::mixed_type = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, floors{0.5}})</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00050">50</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00046">46</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
 
 </div>
 </div>
@@ -206,6 +208,22 @@ Typedefs</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">using fcarouge::test::anonymous_namespace{policy_1x1x0.cpp}::policies_only_type = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{simple_form})</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00052">52</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a411cfc5250b8bfd29014cd829fb66745" name="a411cfc5250b8bfd29014cd829fb66745"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a411cfc5250b8bfd29014cd829fb66745">&#9670;&#160;</a></span>runtime_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{policy_1x1x0.cpp}::runtime_type = decltype(<a class="el" href="classfcarouge_1_1kalman.xhtml">kalman</a>{state{0.}, floors{0.5}})</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -225,9 +243,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000051">Test</a></b></dt><dd>Verifies the policies declared with a filter are part of its type, in their canonical order whatever their order of declaration, their absence and the explicit Joseph form the default filter, and only the floors of a runtime standard deviation taking space. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00043">43</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
 
 </div>
 </div>
@@ -243,7 +260,7 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="policy__1x1x0_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="policy__1x1x0_8cpp_source.xhtml">policy_1x1x0.cpp</a>.</p>
 
 </div>
 </div>

@@ -135,13 +135,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x1x0_ther
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Metric  </th><th class="markdownTableHeadRight">eigen  </th><th class="markdownTableHeadRight">eigexed  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><span class="tt">predict</span> time (ns)  </td><td class="markdownTableBodyRight">18.41 ± 0.44 %  </td><td class="markdownTableBodyRight">19.43 ± 3.79 %  </td></tr>
+<td class="markdownTableBodyLeft"><span class="tt">predict</span> time (ns)  </td><td class="markdownTableBodyRight">19.60 ± 2.48 %  </td><td class="markdownTableBodyRight">23.59 ± 4.51 %  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><span class="tt">update</span> time (ns)  </td><td class="markdownTableBodyRight">32.39 ± 1.05 %  </td><td class="markdownTableBodyRight">32.49 ± 1.43 %  </td></tr>
+<td class="markdownTableBodyLeft"><span class="tt">update</span> time (ns)  </td><td class="markdownTableBodyRight">32.36 ± 0.61 %  </td><td class="markdownTableBodyRight">33.97 ± 2.49 %  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Compile time (s)  </td><td class="markdownTableBodyRight">2.84  </td><td class="markdownTableBodyRight">5.94  </td></tr>
+<td class="markdownTableBodyLeft">Compile time (s)  </td><td class="markdownTableBodyRight">2.47  </td><td class="markdownTableBodyRight">5.13  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Flash (B)  </td><td class="markdownTableBodyRight">6396  </td><td class="markdownTableBodyRight">7381  </td></tr>
+<td class="markdownTableBodyLeft">Flash (B)  </td><td class="markdownTableBodyRight">8125  </td><td class="markdownTableBodyRight">7950  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">RAM (B)  </td><td class="markdownTableBodyRight">12  </td><td class="markdownTableBodyRight">12  </td></tr>
 </table>
@@ -255,7 +255,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ekf_4x1x0_ther
 <div class="line">      }},</div>
 <div class="line">      update_types&lt;float, float&gt;,</div>
 <div class="line">      <span class="comment">// The additional parameters for prediction.</span></div>
-<div class="line">      prediction_types&lt;float, float&gt;};</div>
+<div class="line">      prediction_types&lt;float, float&gt;,</div>
+<div class="line">      <span class="comment">// The estimate uncertainty P stays symmetric despite rounding, as in</span></div>
+<div class="line">      <span class="comment">// ArduPilot.</span></div>
+<div class="line">      symmetrize};</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">struct </span>data {</div>
 <div class="line">    <span class="keywordtype">float</span> drift_x;</div>
