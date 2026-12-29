@@ -2,8 +2,8 @@ The [benchmark](https://github.com/FrancoisCarouge/Kalman/tree/master/benchmark#
 
 | Metric | eigen | eigexed |
 | :-- | --: | --: |
-| `predict` time (ns) | 18.41 ± 0.44 % | 19.43 ± 3.79 % |
-| `update` time (ns) | 32.39 ± 1.05 % | 32.49 ± 1.43 % |
-| Compile time (s) | 2.84 | 5.94 |
-| Flash (B) | 6396 | 7381 |
+| `predict` time (ns) | 19.60 ± 2.48 % | 23.59 ± 4.51 % |
+| `update` time (ns) | 32.36 ± 0.61 % | 33.97 ± 2.49 % |
+| Compile time (s) | 2.47 | 5.13 |
+| Flash (B) | 8125 | 7950 |
 | RAM (B) | 12 | 12 |

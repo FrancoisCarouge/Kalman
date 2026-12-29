@@ -143,7 +143,10 @@ using state = fcarouge::state<vector<4>>;
       }},
       update_types<float, float>,
       // The additional parameters for prediction.
-      prediction_types<float, float>};
+      prediction_types<float, float>,
+      // The estimate uncertainty P stays symmetric despite rounding, as in
+      // ArduPilot.
+      symmetrize};
 
   struct data {
     float drift_x;

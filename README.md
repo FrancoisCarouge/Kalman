@@ -142,7 +142,8 @@ Example from the [thermal, current of warm air, strength, radius, and location e
                              std::pow(x[1], 2.F));
     }},
     update_types<float, float>,
-    prediction_types<float, float>};
+    prediction_types<float, float>,
+    symmetrize};
 
 filter.predict(drift_x, drift_y);
 filter.update(position_x, position_y, variometer);
