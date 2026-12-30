@@ -1,7 +1,7 @@
 var policy_8hpp =
 [
     [ "fcarouge::kalman_filter::internal::characteristics_of", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a89094cfaa8ecd0d564ddc4a0e23b44b5", null ],
-    [ "fcarouge::kalman_filter::internal::deviation_t", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a718f6b9e0b7b69f49f852ef68a10f004", null ],
+    [ "fcarouge::kalman_filter::internal::deviation", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#ae158ce2a4be7b87f40cdb9e33fefdf44", null ],
     [ "fcarouge::kalman_filter::internal::is_characteristic", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a5f63ac04a36df8b8bd82d00f1afecbd7", null ],
     [ "fcarouge::kalman_filter::internal::is_floors", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a74b8b218b0b00f9976f9d9b62d675ede", null ],
     [ "fcarouge::kalman_filter::internal::is_other_update_form", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a0ffe5ada4fd920c4de4b2d723398e4ba", null ],
@@ -11,7 +11,7 @@ var policy_8hpp =
     [ "fcarouge::kalman_filter::internal::select", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a97a8e9756e755f74a2267307089f1f18", null ],
     [ "fcarouge::kalman_filter::internal::at", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a4068b1c9fccd8430ba93bad285282ad2", null ],
     [ "fcarouge::kalman_filter::internal::condition", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a5a8e6f0e735b9a2538262fbe471d59ef", null ],
-    [ "fcarouge::kalman_filter::internal::deviation_of", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a2d4446a89db6abd550d452ab84b34ff7", null ],
+    [ "fcarouge::kalman_filter::internal::deviation_of", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#aed3d8ef5d1802cecc7ebde41ec827f73", null ],
     [ "fcarouge::kalman_filter::internal::raise_variance", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a09bf95c97544d096b0dff206da12239a", null ],
     [ "fcarouge::kalman_filter::internal::raise_variance_at", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#ae4a930ac7d06563ed4abd66602625d81", null ],
     [ "fcarouge::kalman_filter::internal::raise_variances", "namespacefcarouge_1_1kalman__filter_1_1internal.xhtml#a869f203d86632bf57d276e099b93ea08", null ],
