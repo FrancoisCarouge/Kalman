@@ -7,6 +7,7 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 ### Added
 
 - `sparse` and `mp_units_sparse` backends, of compile-time sparsity patterns.
+- Packet delay variation sample.
 
 ### Changed
 

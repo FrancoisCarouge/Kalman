@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Situational layout of the kf_1x1x0_packet_delay_variation sample, not to
+     scale. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Packet Delay Variation Layout</title>
+  <rect x="0" y="0" width="720" height="440" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-weight="bold" font-size="16">Sample 1x1x0 Packet Delay Variation</text>
+  <text x="360" y="52" text-anchor="middle">Situational Layout</text>
+
+  <!-- The sender, the router of the congested link, and the receiver. -->
+  <g fill="#f5f5f5" stroke="#444444" stroke-width="1.5">
+    <rect x="30" y="84" width="140" height="66" rx="4"/>
+    <rect x="280" y="84" width="160" height="66" rx="4" fill="#fdebd9" stroke="#d9661f"/>
+    <rect x="550" y="84" width="140" height="66" rx="4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="100" y="110" font-weight="bold">Sender</text>
+    <text x="100" y="130" font-size="12" fill="#444444">an image every 33 ms</text>
+    <text x="360" y="104" font-weight="bold">Router</text>
+    <text x="360" y="168" font-size="12" fill="#a8460c">the queue grows by 3 ms per group</text>
+    <text x="620" y="110" font-weight="bold">Receiver</text>
+    <text x="620" y="130" font-size="12" fill="#444444">Kalman filter</text>
+  </g>
+  <g fill="#1f6fb2">
+    <rect x="318" y="118" width="14" height="18"/>
+    <rect x="336" y="118" width="14" height="18"/>
+    <rect x="354" y="118" width="14" height="18"/>
+    <rect x="372" y="118" width="14" height="18"/>
+    <rect x="390" y="118" width="14" height="18"/>
+  </g>
+  <g stroke="#444444" stroke-width="2">
+    <line x1="170" y1="117" x2="270" y2="117"/>
+    <line x1="440" y1="117" x2="540" y2="117"/>
+  </g>
+  <g fill="#444444">
+    <polygon points="279,117 268,112 268,122"/>
+    <polygon points="549,117 538,112 538,122"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#444444">
+    <text x="225" y="107">packets</text>
+    <text x="495" y="107">jitter 1.5 ms</text>
+  </g>
+
+  <!-- The departures and the arrivals of four groups. -->
+  <g stroke="#444444" stroke-width="1.5">
+    <line x1="120" y1="240" x2="682" y2="240"/>
+    <line x1="120" y1="350" x2="682" y2="350"/>
+  </g>
+  <g fill="#444444">
+    <polygon points="690,240 680,235 680,245"/>
+    <polygon points="690,350 680,345 680,355"/>
+  </g>
+  <text x="30" y="245" font-weight="bold">Departures</text>
+  <text x="30" y="355" font-weight="bold">Arrivals</text>
+  <g stroke="#1f6fb2" stroke-width="1.5" stroke-dasharray="6 5">
+    <line x1="150" y1="240" x2="190" y2="350"/>
+    <line x1="270" y1="240" x2="310" y2="350"/>
+    <line x1="390" y1="240" x2="455" y2="350"/>
+    <line x1="510" y1="240" x2="600" y2="350"/>
+  </g>
+  <g fill="#1f6fb2">
+    <rect x="143" y="231" width="14" height="18"/>
+    <rect x="263" y="231" width="14" height="18"/>
+    <rect x="383" y="231" width="14" height="18"/>
+    <rect x="503" y="231" width="14" height="18"/>
+    <rect x="183" y="341" width="14" height="18"/>
+    <rect x="303" y="341" width="14" height="18"/>
+    <rect x="448" y="341" width="14" height="18"/>
+    <rect x="593" y="341" width="14" height="18"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#444444">
+    <text x="210" y="225">33 ms</text>
+    <text x="330" y="225">33 ms</text>
+    <text x="450" y="225">33 ms</text>
+    <text x="250" y="376">33 ms + Z</text>
+    <text x="382" y="376">33 ms + Z</text>
+    <text x="527" y="376">33 ms + Z</text>
+  </g>
+  <text x="360" y="414" text-anchor="middle" fill="#a8460c">Output Z: the variation of the delay [ms], positive while the queue grows</text>
+</svg>
