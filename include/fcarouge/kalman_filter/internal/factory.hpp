@@ -1090,12 +1090,12 @@ template <typename State, typename... Deviations>
 // Rejects floors other than one standard deviation per state, in its units.
 template <typename State, typename... Deviations>
 constexpr void check_floors(std::type_identity<std::tuple<Deviations...>>) {
-  static_assert(list_initializes<State, deviation_t<Deviations>...>,
+  static_assert(list_initializes<State, deviation<Deviations>...>,
                 "Declare one floor standard deviation per state, in the units "
                 "of the state.");
 
   using instantiation [[maybe_unused]] = decltype(state_of<State>(
-      std::declval<const deviation_t<Deviations> &>()...));
+      std::declval<const deviation<Deviations> &>()...));
 }
 
 template <typename State, typename... Policies>

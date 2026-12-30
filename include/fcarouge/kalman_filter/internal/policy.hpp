@@ -73,18 +73,19 @@ template <typename Type>
 concept stored_floors = stores_floors<Type>::value;
 
 // The type of the standard deviation, of a value or of a constant.
-template <typename Type> struct deviation : std::type_identity<Type> {};
+template <typename Type>
+struct deviation_deduction : std::type_identity<Type> {};
 
 template <constant Type>
-struct deviation<Type>
+struct deviation_deduction<Type>
     : std::type_identity<std::remove_cvref_t<decltype(Type::value)>> {};
 
-template <typename Type> using deviation_t = deviation<Type>::type;
+template <typename Type> using deviation = deviation_deduction<Type>::type;
 
 // The standard deviation of a value or of a constant.
 template <typename Type>
 [[nodiscard]] constexpr auto deviation_of(const Type &value)
-    -> deviation_t<Type> {
+    -> deviation<Type> {
   if constexpr (constant<Type>) {
     return Type::value;
   } else {
