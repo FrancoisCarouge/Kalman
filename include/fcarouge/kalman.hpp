@@ -45,6 +45,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "kalman_filter/internal/factory.hpp"
 #include "kalman_filter/internal/print.hpp"
+#include "kalman_filter/internal/structure.hpp"
 #include "kalman_filter/internal/utility.hpp"
 #include "kalman_forward.hpp"
 

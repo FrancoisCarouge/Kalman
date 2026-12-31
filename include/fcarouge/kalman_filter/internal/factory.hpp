@@ -34,6 +34,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/kalman_forward.hpp"
 #include "policy.hpp"
+#include "structure.hpp"
 #include "type.hpp"
 #include "x_z_p_q_r.hpp"
 #include "x_z_p_q_r_h_f.hpp"
@@ -149,9 +150,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, state_transition<F> f, input_control<G> g,
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
-    using kt = x_z_u_p_qq_r_ff_gg_ps<X, Z, U, std::tuple<>,
-                                     repack<prediction_types_tag<Ps...>>, Q, F,
-                                     G, Policies>;
+    using kt = x_z_u_p_qq_r_ff_gg_ps<
+        X, Z, U, std::tuple<>, repack<prediction_types_tag<Ps...>>, Q, F, G,
+        Policies, refined<P, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -171,7 +172,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, state_transition<F> f,
              input_control<G> g) {
-    using kt = x_z_u_p_qq_r_ff_gg<X, Z, U, Q, F, G, Policies>;
+    using kt = x_z_u_p_qq_r_ff_gg<X, Z, U, Q, F, G, Policies,
+                                  refined<P, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -233,9 +235,11 @@ template <typename Filter, typename Policies> struct filter_builder {
              output_model<H> h, transition<T> ff, observation<O> hh,
              [[maybe_unused]] update_types_tag<Us...> uts,
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_f_us_ps<X, Z, repack<update_types_tag<Us...>>,
-                                    repack<prediction_types_tag<Ps...>>, H, T,
-                                    O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_f_us_ps<X, Z, repack<update_types_tag<Us...>>,
+                             repack<prediction_types_tag<Ps...>>, H, T, O,
+                             Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -263,7 +267,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_p_q_r_hh_f_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, H, T,
-                                O, Policies>;
+                                O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -289,8 +294,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
              [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_p_q_r_hh_f_tt_oo_us<X, Z, repack<update_types_tag<Us...>>, H,
-                                       T, O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_f_tt_oo_us<X, Z, repack<update_types_tag<Us...>>, H, T, O,
+                                Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -315,7 +322,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh) {
-    using kt = x_z_p_q_r_hh_f_tt_oo<X, Z, H, T, O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_f_tt_oo<X, Z, H, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -340,8 +349,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, observation<O> hh,
              [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_p_q_r_hh_f_oo_us<X, Z, repack<update_types_tag<Us...>>, H, O,
-                                    Policies>;
+    using kt =
+        x_z_p_q_r_hh_f_oo_us<X, Z, repack<update_types_tag<Us...>>, H, O,
+                             Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -364,7 +375,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, observation<O> hh) {
-    using kt = x_z_p_q_r_hh_f_oo<X, Z, H, O, Policies>;
+    using kt = x_z_p_q_r_hh_f_oo<X, Z, H, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -392,7 +404,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt = x_z_p_qq_r_hh_f_us_ps<X, Z, repack<update_types_tag<Us...>>,
                                      repack<prediction_types_tag<Ps...>>, Q, H,
-                                     T, O, Policies>;
+                                     T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                     refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -420,7 +433,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_p_qq_r_hh_f_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, Q,
-                                 H, T, O, Policies>;
+                                 H, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -446,8 +460,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh,
              [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_p_qq_r_hh_f_tt_oo_us<X, Z, repack<update_types_tag<Us...>>,
-                                        Q, H, T, O, Policies>;
+    using kt =
+        x_z_p_qq_r_hh_f_tt_oo_us<X, Z, repack<update_types_tag<Us...>>, Q, H, T,
+                                 O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -472,7 +488,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, transition<T> ff, observation<O> hh) {
-    using kt = x_z_p_qq_r_hh_f_tt_oo<X, Z, Q, H, T, O, Policies>;
+    using kt =
+        x_z_p_qq_r_hh_f_tt_oo<X, Z, Q, H, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                              refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -501,9 +519,11 @@ template <typename Filter, typename Policies> struct filter_builder {
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts,
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
-    using kt = x_z_p_q_r_hh_ff_us_ps<X, Z, repack<update_types_tag<Us...>>,
-                                     repack<prediction_types_tag<Ps...>>, H, F,
-                                     T, O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_ff_us_ps<X, Z, repack<update_types_tag<Us...>>,
+                              repack<prediction_types_tag<Ps...>>, H, F, T, O,
+                              Policies, refined<P, ᴀʙᵀ<X, X>>,
+                              refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -534,7 +554,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_p_q_r_hh_ff_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, H,
-                                 F, T, O, Policies>;
+                                 F, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -562,8 +583,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_p_q_r_hh_ff_tt_oo_us<X, Z, repack<update_types_tag<Us...>>,
-                                        H, F, T, O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_ff_tt_oo_us<X, Z, repack<update_types_tag<Us...>>, H, F, T,
+                                 O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -591,7 +614,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh) {
-    using kt = x_z_p_q_r_hh_ff_tt_oo<X, Z, H, F, T, O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_ff_tt_oo<X, Z, H, F, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                              refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -623,7 +648,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt = x_z_p_qq_r_hh_ff_us_ps<X, Z, repack<update_types_tag<Us...>>,
                                       repack<prediction_types_tag<Ps...>>, Q, H,
-                                      F, T, O, Policies>;
+                                      F, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                      refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -654,7 +680,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_p_qq_r_hh_ff_tt_oo_ps<X, Z, repack<prediction_types_tag<Ps...>>, Q,
-                                  H, F, T, O, Policies>;
+                                  H, F, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                  refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -682,8 +709,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh, [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_p_qq_r_hh_ff_tt_oo_us<X, Z, repack<update_types_tag<Us...>>,
-                                         Q, H, F, T, O, Policies>;
+    using kt =
+        x_z_p_qq_r_hh_ff_tt_oo_us<X, Z, repack<update_types_tag<Us...>>, Q, H,
+                                  F, T, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                  refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -711,7 +740,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f, transition<T> ff,
              observation<O> hh) {
-    using kt = x_z_p_qq_r_hh_ff_tt_oo<X, Z, Q, H, F, T, O, Policies>;
+    using kt =
+        x_z_p_qq_r_hh_ff_tt_oo<X, Z, Q, H, F, T, O, Policies,
+                               refined<P, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -738,7 +769,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              output_model<H> hh, state_transition<F> ff, observation<O> obs,
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt = x_z_p_q_r_hh_ff_ps<X, Z, repack<prediction_types_tag<Ps...>>, H,
-                                  F, O, Policies>;
+                                  F, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                  refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -762,7 +794,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> hh, state_transition<F> ff, observation<O> obs) {
-    using kt = x_z_p_q_r_hh_ff_oo<X, Z, H, F, O, Policies>;
+    using kt =
+        x_z_p_q_r_hh_ff_oo<X, Z, H, F, O, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                           refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -781,7 +815,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              output_model<H> h, state_transition<F> f) {
-    using kt = x_z_p_q_r_h_f<X, Z, Policies>;
+    using kt = x_z_p_q_r_h_f<X, Z, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>,
+                             refined<H, evaluate<quotient<Z, X>>>,
+                             refined<F, evaluate<quotient<X, X>>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -798,7 +835,8 @@ template <typename Filter, typename Policies> struct filter_builder {
   operator()(const Policies &policies, state<X> x,
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r) {
-    using kt = x_z_p_r<X, Policies>;
+    using kt =
+        x_z_p_r<X, Policies, refined<P, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<X, X>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -811,7 +849,9 @@ template <typename Filter, typename Policies> struct filter_builder {
   operator()(const Policies &policies, state<X> x,
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r, state_transition<F> f) {
-    using kt = x_z_p_r_f<X, Policies>;
+    using kt =
+        x_z_p_r_f<X, Policies, refined<P, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<X, X>>,
+                  refined<F, evaluate<quotient<X, X>>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -824,7 +864,8 @@ template <typename Filter, typename Policies> struct filter_builder {
   operator()(const Policies &policies, state<X> x,
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r) {
-    using kt = x_z_p_q_r_h_f<X, Z, Policies>;
+    using kt = x_z_p_q_r_h_f<X, Z, Policies, refined<P, ᴀʙᵀ<X, X>>, ᴀʙᵀ<X, X>,
+                             refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -837,7 +878,9 @@ template <typename Filter, typename Policies> struct filter_builder {
   operator()(const Policies &policies, state<X> x,
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              output_uncertainty<R> r, state_transition<F> f) {
-    using kt = x_z_p_q_r_h_f<X, Z, Policies>;
+    using kt = x_z_p_q_r_h_f<X, Z, Policies, refined<P, ᴀʙᵀ<X, X>>, ᴀʙᵀ<X, X>,
+                             refined<R, ᴀʙᵀ<Z, Z>>, evaluate<quotient<Z, X>>,
+                             refined<F, evaluate<quotient<X, X>>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -853,7 +896,8 @@ template <typename Filter, typename Policies> struct filter_builder {
   operator()(const Policies &policies, state<X> x,
              [[maybe_unused]] output_tag<X> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r) {
-    using kt = x_z_p_q_r<X, Policies>;
+    using kt = x_z_p_q_r<X, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                         refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<X, X>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -868,7 +912,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, [[maybe_unused]] input_tag<U> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r) {
-    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
+    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -887,7 +932,9 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_tag<Us...>>,
-                                repack<prediction_types_tag<Ps...>>, Policies>;
+                                repack<prediction_types_tag<Ps...>>, Policies,
+                                refined<P, ᴀʙᵀ<X, X>>, refined<Q, ᴀʙᵀ<X, X>>,
+                                refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -905,7 +952,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_tag<Ps...>>,
-                             Policies>;
+                             Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -921,8 +969,10 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r,
              [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>,
-                                    Policies>;
+    using kt =
+        x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>, Policies,
+                             refined<P, ᴀʙᵀ<X, X>>, refined<Q, ᴀʙᵀ<X, X>>,
+                             refined<R, ᴀʙᵀ<Z, Z>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -936,7 +986,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<X> z, [[maybe_unused]] input_tag<X> u,
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r) {
-    using kt = x_z_u_p_q_r<X, Policies>;
+    using kt = x_z_u_p_q_r<X, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                           refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<X, X>>>;
 
     return kt{policies, typename kt::state{x.value},
               internal::convert<typename kt::estimate_uncertainty>(p.value),
@@ -956,7 +1007,12 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_u_p_q_r_h_f_g_us_ps<X, Z, U, repack<update_types_tag<Us...>>,
-                                repack<prediction_types_tag<Ps...>>, Policies>;
+                                repack<prediction_types_tag<Ps...>>, Policies,
+                                refined<P, ᴀʙᵀ<X, X>>, refined<Q, ᴀʙᵀ<X, X>>,
+                                refined<R, ᴀʙᵀ<Z, Z>>,
+                                refined<H, evaluate<quotient<Z, X>>>,
+                                refined<F, evaluate<quotient<X, X>>>,
+                                refined<G, evaluate<quotient<X, U>>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -979,7 +1035,11 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] prediction_types_tag<Ps...> pts) {
     using kt =
         x_z_u_p_q_r_h_f_g_ps<X, Z, U, repack<prediction_types_tag<Ps...>>,
-                             Policies>;
+                             Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>,
+                             refined<H, evaluate<quotient<Z, X>>>,
+                             refined<F, evaluate<quotient<X, X>>>,
+                             refined<G, evaluate<quotient<X, U>>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -999,8 +1059,13 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
              input_control<G> g, [[maybe_unused]] update_types_tag<Us...> uts) {
-    using kt = x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>,
-                                    Policies>;
+    using kt =
+        x_z_u_p_q_r_h_f_g_us<X, Z, U, repack<update_types_tag<Us...>>, Policies,
+                             refined<P, ᴀʙᵀ<X, X>>, refined<Q, ᴀʙᵀ<X, X>>,
+                             refined<R, ᴀʙᵀ<Z, Z>>,
+                             refined<H, evaluate<quotient<Z, X>>>,
+                             refined<F, evaluate<quotient<X, X>>>,
+                             refined<G, evaluate<quotient<X, U>>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -1020,7 +1085,11 @@ template <typename Filter, typename Policies> struct filter_builder {
              estimate_uncertainty<P> p, process_uncertainty<Q> q,
              output_uncertainty<R> r, output_model<H> h, state_transition<F> f,
              input_control<G> g) {
-    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies>;
+    using kt = x_z_u_p_q_r_h_f_g<X, Z, U, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                                 refined<Q, ᴀʙᵀ<X, X>>, refined<R, ᴀʙᵀ<Z, Z>>,
+                                 refined<H, evaluate<quotient<Z, X>>>,
+                                 refined<F, evaluate<quotient<X, X>>>,
+                                 refined<G, evaluate<quotient<X, U>>>>;
 
     return kt{policies,
               typename kt::state{x.value},
@@ -1043,7 +1112,8 @@ template <typename Filter, typename Policies> struct filter_builder {
              [[maybe_unused]] output_tag<Z> z, estimate_uncertainty<P> p,
              process_uncertainty<Q> q, output_uncertainty<R> r,
              state_transition<F> f) {
-    using kt = x_z_p_qq_rr_f<X, Z, Q, R, Policies>;
+    using kt = x_z_p_qq_rr_f<X, Z, Q, R, Policies, refined<P, ᴀʙᵀ<X, X>>,
+                             refined<F, evaluate<quotient<X, X>>>>;
 
     return kt{policies,
               typename kt::state{x.value},

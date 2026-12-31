@@ -33,24 +33,29 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_X_Z_P_QQ_RR_F_HPP
 
 #include "policy.hpp"
+#include "structure.hpp"
 #include "utility.hpp"
+
+#include <utility>
 
 namespace fcarouge::kalman_filter::internal {
 template <typename State, typename Output, typename NoiseProcess,
-          typename NoiseObservation, typename Policies = policies<>>
+          typename NoiseObservation, typename Policies = policies<>,
+          typename EstimateUncertainty = ᴀʙᵀ<State, State>,
+          typename StateTransition = evaluate<quotient<State, State>>>
 struct x_z_p_qq_rr_f {
   using state = State;
   using output = Output;
-  using estimate_uncertainty = ᴀʙᵀ<state, state>;
-  using process_uncertainty = ᴀʙᵀ<state, state>;
-  using output_uncertainty = ᴀʙᵀ<output, output>;
-  using state_transition = evaluate<quotient<state, state>>;
+  using estimate_uncertainty = EstimateUncertainty;
+  using process_uncertainty =
+      returned<ᴀʙᵀ<state, state>, NoiseProcess, state &>;
+  using output_uncertainty =
+      returned<ᴀʙᵀ<output, output>, NoiseObservation, state &, output &>;
+  using state_transition = StateTransition;
   using output_model = evaluate<quotient<output, state>>;
   using innovation = evaluate<difference<output, output>>;
-  using innovation_uncertainty = output_uncertainty;
   using noise_observation_function = NoiseObservation;
   using noise_process_function = NoiseProcess;
-  using gain = evaluate<quotient<state, innovation>>;
 
   [[no_unique_address]] Policies policies{};
   state x{make_zero<state>()};
@@ -62,6 +67,11 @@ struct x_z_p_qq_rr_f {
   process_uncertainty q{make_zero<process_uncertainty>()};
   output_uncertainty r{make_zero<output_uncertainty>()};
   output_model h{make_one<output_model>()};
+  using innovation_uncertainty =
+      refined<decltype(h * p * t(h) + r), ᴀʙᵀ<output, output>>;
+  using gain =
+      refined<decltype(p * t(h) / std::declval<innovation_uncertainty &>()),
+              evaluate<quotient<state, innovation>>>;
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};

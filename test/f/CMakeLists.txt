@@ -30,5 +30,6 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("absent_1x1x0")
+fail("sparse_2x2x0_fail" BACKENDS "sparse")
 pass("1x1x0")
 pass("5x4x3" BACKENDS "eigen" "eigexed" "armadilloxed")
