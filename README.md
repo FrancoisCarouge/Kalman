@@ -2,7 +2,7 @@
 
 The Kalman filter is a Bayesian filter that uses multivariate Gaussians, a recursive state estimator, a linear quadratic estimator (LQE), and an Infinite Impulse Response (IIR) filter. It is a control theory tool applicable to signal estimation, sensor fusion, or data assimilation problems. The filter is applicable for unimodal and uncorrelated uncertainties. The filter assumes white noise, propagation and measurement functions are differentiable, and that the uncertainty stays centered on the state estimate. The filter is the optimal linear filter under assumptions. The filter updates estimates by multiplying Gaussians rather than integrating differential equations. The filter predicts estimates by adding Gaussians. The filter maintains an estimate of the state and its uncertainty over the sequential estimation process. The filter is named after Rudolf E. Kálmán, who was one of the primary developers of its theory in 1960.
 
-This library supports various simple and extended filters. The implementation is independent from linear algebra backends. Arbitrary parameters can be added to the prediction and update stages to participate in gain-scheduling or linear parameter varying (LPV) systems. The default filter type is a generalized, customizable, and extended filter. The default type parameters implement a one-state, one-output, and double-precision floating-point type filter. The default update equation uses the Joseph form. Examples illustrate various usages and implementation tradeoffs. A standard formatter specialization is included for representation of the filter states. Filters with `state x output x input` dimensions as 1x1x1 and 1x1x0 (no input) are supported through vanilla C++. Higher dimension filters require a linear algebra backend. Customization points and type injections allow for implementation tradeoffs.
+This library supports various simple and extended filters. The implementation is independent from linear algebra backends. Arbitrary parameters can be added to the prediction and update stages to participate in gain-scheduling or linear parameter varying (LPV) systems. The default filter type is a generalized, customizable, and extended filter. The default type parameters implement a one-state, one-output, and double-precision floating-point type filter. The default update equation uses the Joseph form. Examples illustrate various usages and implementation tradeoffs. The filters are defined by using a declarative syntax. A standard formatter specialization is included for representation of the filter states and characteristics. Filters with `state x output x input` dimensions as 1x1x1 and 1x1x0 (no input) are supported through vanilla C++. Higher dimension filters require a linear algebra backend and may reach tens of thousands of states. Filters may run, alone or batched, on specialized hardware, CPU, GPU. Customization points and type injections allow for implementation tradeoffs.
 
 ```cpp
 kalman filter{state{60.}, output<double>,
@@ -205,6 +205,10 @@ Filters with `state x output x input` dimensions as 1x1x1 and 1x1x0 (no input) a
 | SparseLinearAlgebra + TypedLinearAlgebra | [Example backend: `support/sparse`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/sparse). |
 | SparseLinearAlgebra + TypedLinearAlgebra + mp-units | [Example backend: `support/mp_units_sparse`](https://github.com/FrancoisCarouge/Kalman/tree/master/support/mp_units_sparse). |
 
+### Hardware Acceleration
+
+By default the filters run on the CPU without a particular execution policy. Some linear algebra backends can be configured to run on alternative hardware (e.g. GPU) or more exotic hardware accelerators (e.g. FPGA). Always measure the performance, latency and throughput of the application to determine where best run the filter. The performance cross-over point may be in the thousand(s) of states or batched filters. The crossover points may depend on: CPU calculation time, SIMD support, cache efficiency, selected matrix inversion, PCIe transfer time, GPU calculation time, and more.
+
 ### Class Kalman
 
 Also documented in the [fcarouge/kalman.hpp](https://github.com/FrancoisCarouge/Kalman/tree/master/include/fcarouge/kalman.hpp) header.
@@ -390,11 +394,18 @@ The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtm
 
 | Term | Definition |
 | --- | --- |
+| AEnKF | The Alternate regular Ensemble Kalman Filter ... |
+| CEnKF | The Cholesky regular Ensemble Kalman Filter ... |
+| CGKF | The Conjugate Gradient Kalman Filter ... |
+| CGVKF | The Conjugate Gradient Variational Kalman Filter ... |
 | CKF | The Cubature Kalman Filter is a sampled nonlinear version of the Kalman filter. Useful for high-dimension nonlinear dynamics systems. This filter propagates 2n equally weighted cubature points, selected by a third-degree spherical-radial cubature rule, without tuning parameters. |
+| DRKF | The Dimension Reduction Kalman Filter ... |
 | EKF | The Extended Kalman Filter is the nonlinear version of the Kalman filter. Useful for nonlinear dynamics systems. This filter linearizes the model about an estimate working point of the current mean and covariance. |
 | EKF-IMM | The Interacting Multiple Model Extended Kalman Filter runs a bank of EKFs, one per dynamics model, mixed by Markov chain model transition probabilities. Useful for maneuvering systems switching between dynamics, such as target tracking. This filter estimates the state and the probability of each model. |
 | EnKF | The Ensemble Kalman Filter is the Monte Carlo version of the Kalman filter. Useful for very high-dimension nonlinear systems, such as weather forecasting. This filter propagates an ensemble of state samples and estimates the covariance from the ensemble sample covariance. |
 | ESKF | The Error State Kalman Filter is the error estimation version of the Kalman filter. Useful for linear error state dynamics systems. This filter estimates the errors rather than the states. |
+| ESTKF | The Error-Subspace Transform Kalman Filter ... |
+| ETKF | Ensemble Transform Kalman Filter ... |
 | Euler-KF | The Euler angles Kalman Filter estimates an attitude parameterized by roll, pitch, and yaw angles. Useful for attitude estimation away from the gimbal lock. This filter has a minimal three-parameter attitude state, singular at a pitch of ±90°. |
 | Fading-Memory | The Fading-Memory Kalman Filter scales the predicted estimate uncertainty by a fading factor greater than one. Useful for systems with model mismatch or unmodeled dynamics. This filter exponentially discounts older measurements in favor of recent ones. |
 | Finite/Fixed-Memory | The Finite or Fixed-Memory Kalman Filter estimates the state from a sliding window of the most recent measurements only. Useful for systems with model mismatch or temporary disturbances. This filter has a finite impulse response, bounding the influence of any measurement in time. |
@@ -405,14 +416,19 @@ The [embedded footprint](https://francoiscarouge.github.io/Kalman/footprint.xhtm
 | Joseph | The Joseph form updates the estimate uncertainty as *P = (I - KH)P(I - KH)ᵀ + KRKᵀ*. Useful for numerical robustness. This form is valid for any gain and preserves the symmetry and positive semi-definiteness of the estimate uncertainty. |
 | KF | The Kalman Filter is the optimal linear estimator, in the minimum mean square error sense, of a linear system with Gaussian noises. Useful for linear dynamics systems. This filter recursively predicts the state and its uncertainty, then updates them with a measurement. |
 | Linearized | The Linearized Kalman Filter linearizes the model about a nominal trajectory known in advance rather than about the current estimate. Useful for systems following a planned trajectory. This filter may precompute its gains, but diverges when the state departs from the nominal trajectory. |
+| IF | The Information Filter ... |
 | MEKF | The Multiplicative Extended Kalman Filter estimates a unit quaternion attitude through a three-component attitude error multiplicatively composed with a reference quaternion. Useful for attitude estimation. This filter preserves the quaternion unit norm with a minimal error state. |
 | MRP-EKF | The Modified Rodrigues Parameters Extended Kalman Filter estimates an attitude parameterized by modified Rodrigues parameters. Useful for attitude estimation. This filter has a minimal three-parameter attitude state, switching to the shadow set to avoid its singularity at a rotation of 360°. |
 | MRP-UKF | The Modified Rodrigues Parameters Unscented Kalman Filter is the unscented version of the MRP-EKF. Useful for highly nonlinear attitude estimation. This filter samples sigma points of the modified Rodrigues parameters attitude. |
 | MSCKF | The Multi-State Constraint Kalman Filter is an EKF-based approach that leverages constraints between multiple and varied measurements to improve pose estimation accuracy and robustness. |
+| OSKF | The One Step Kalman Filter ... |
 | QSR-UKF | The Quaternion Square-Root Unscented Kalman Filter is the square-root unscented version of the MEKF. Useful for highly nonlinear attitude estimation. This filter propagates the Cholesky factor of the covariance of quaternion attitude sigma points. |
+| REnKF | The Regular Ensemble Kalman Filter ... |
 | SKF | The Schmidt Kalman Filter, or consider filter, accounts for the uncertainty of nuisance parameters without estimating them. Useful for systems with uncertain biases or parameters not worth estimating. This filter keeps the consider parameters and their covariances but does not update them. |
 | SKF | The Switching Kalman Filter estimates a system switching between linear dynamics models, a discrete Markov chain regime. Useful for systems with abrupt changes of behavior, such as fault detection or maneuvering targets. This filter runs a bank of Kalman filters, one per regime, and merges their estimates and the regime probabilities, through generalized pseudo-Bayesian or interacting multiple model approximations. |
 | Smoother | The Kalman smoother estimates past states from measurements up to a later time. Useful for offline post-processing and delayed decisions. This smoother runs a fixed-interval (Rauch-Tung-Striebel), fixed-lag, or fixed-point backward pass over the filter estimates. |
+| SpecKF | The Spectral Kalman Filter ... |
+| SR-EnKF | The Square-Root Ensemble Kalman Filter ... |
 | SR-UKF | The Square-Root Unscented Kalman Filter handles non-linearity with covariance factorization of the unscented transformations (sigma points) to maintain numerical stability. |
 | UDU | The UDU, or Bierman-Thornton, Kalman Filter factorizes the estimate uncertainty as *P = UDUᵀ*, with a unit upper triangular *U* and a diagonal *D*. Useful for numerical stability on limited precision hardware. This filter guarantees a positive semi-definite estimate uncertainty without square roots. |
 | UKF | The Unscented Kalman Filter is the sampled version of the Extended Kalman Filter. Useful for highly nonlinear dynamics systems. This filter samples unscented transformations (sigma points) about an estimate working point of the current mean using an Unscented Transformation technique. |
