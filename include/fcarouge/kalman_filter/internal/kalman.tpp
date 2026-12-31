@@ -257,6 +257,16 @@ kalman<Filter>::predict() const {
 }
 
 template <typename Filter>
+constexpr void kalman<Filter>::transition(const auto &callable) {
+  filter.transition = callable;
+}
+
+template <typename Filter>
+constexpr void kalman<Filter>::observation(const auto &callable) {
+  filter.observation = callable;
+}
+
+template <typename Filter>
 constexpr void kalman<Filter>::update(const auto &...arguments)
   requires requires(Filter &implementation) {
     implementation.update(arguments...);
