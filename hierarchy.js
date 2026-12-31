@@ -186,6 +186,7 @@ var hierarchy =
       [ "fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::pitch_rate", "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1pitch__rate.xhtml", null ],
       [ "fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::roll_rate", "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1roll__rate.xhtml", null ],
       [ "fcarouge::sample::anonymous_namespace{ekf_9x4x0_gimbal_attitude_unit.cpp}::yaw_rate", "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1yaw__rate.xhtml", null ],
+      [ "fcarouge::sample::anonymous_namespace{kf_1x1x0_packet_delay_variation.cpp}::delay_variation", "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__packet__delay__variation_8cpp_03_1_1delay__variation.xhtml", null ],
       [ "fcarouge::sample::anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}::currency", "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1currency.xhtml", null ],
       [ "fcarouge::sample::anonymous_namespace{kf_2x1x0_stock_price_unit.cpp}::currency", "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__stock__price__unit_8cpp_03_1_1currency.xhtml", null ]
     ] ],

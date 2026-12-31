@@ -11,6 +11,7 @@ var examples =
     [ "kf_1x1x0_building_height_unit.cpp", "kf_1x1x0_building_height_unit_8cpp-example.xhtml", null ],
     [ "kf_1x1x0_liquid_temperature.cpp", "kf_1x1x0_liquid_temperature_8cpp-example.xhtml", null ],
     [ "kf_1x1x0_liquid_temperature_unit.cpp", "kf_1x1x0_liquid_temperature_unit_8cpp-example.xhtml", null ],
+    [ "kf_1x1x0_packet_delay_variation.cpp", "kf_1x1x0_packet_delay_variation_8cpp-example.xhtml", null ],
     [ "kf_1x1x1_1d_dog_position.cpp", "kf_1x1x1_1d_dog_position_8cpp-example.xhtml", null ],
     [ "kf_1x1x1_1d_dog_position_unit.cpp", "kf_1x1x1_1d_dog_position_unit_8cpp-example.xhtml", null ],
     [ "kf_2x1x0_pairs_hedge_ratio_unit.cpp", "kf_2x1x0_pairs_hedge_ratio_unit_8cpp-example.xhtml", null ],

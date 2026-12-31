@@ -50,6 +50,9 @@ var annotated_dup =
           [ "yaw_rate", "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1yaw__rate.xhtml", null ],
           [ "body_velocity", "structfcarouge_1_1sample_1_1anonymous__namespace_02ekf__9x4x0__gimbal__attitude__unit_8cpp_03_1_1body__velocity.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{kf_1x1x0_packet_delay_variation.cpp}", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__packet__delay__variation_8cpp_03.xhtml", [
+          [ "delay_variation", "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__1x1x0__packet__delay__variation_8cpp_03_1_1delay__variation.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{kf_2x1x0_pairs_hedge_ratio_unit.cpp}", "namespacefcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03.xhtml", [
           [ "dim_currency", "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1dim__currency.xhtml", null ],
           [ "currency", "structfcarouge_1_1sample_1_1anonymous__namespace_02kf__2x1x0__pairs__hedge__ratio__unit_8cpp_03_1_1currency.xhtml", null ],
