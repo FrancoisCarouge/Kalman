@@ -385,7 +385,7 @@ Characteristics</h4>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">h</span>  </td><td class="markdownTableBodyNone">Manages the observation transition matrix <em>H</em>. Gets or sets the value. Configures the callable object of expression <span class="tt">output_model(const state &amp;, const UpdateTypes &amp;...)</span>, of the type configured at construction, to compute the value. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else. This member function is defined only if the filter supports output model.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">k</span>  </td><td class="markdownTableBodyNone">Manages the gain matrix <em>K</em>. Gets or sets the value, last computed during the update. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">k</span>  </td><td class="markdownTableBodyNone">Manages the gain matrix <em>K</em>. Gets or sets the value, last computed during the update. The default value is the null matrix.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">p</span>  </td><td class="markdownTableBodyNone">Manages the estimated covariance matrix <em>P</em>. Gets or sets the value. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -455,7 +455,7 @@ Format</h2>
 <div class="fragment"><div class="line">kalman filter;</div>
 <div class="line"> </div>
 <div class="line">std::println(<span class="stringliteral">&quot;{}&quot;</span>, filter);</div>
-<div class="line"><span class="comment">// {&quot;f&quot;: 1, &quot;k&quot;: 1, &quot;p&quot;: 1, &quot;r&quot;: 0, &quot;s&quot;: 1, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0}</span></div>
+<div class="line"><span class="comment">// {&quot;k&quot;: 0, &quot;p&quot;: 1, &quot;r&quot;: 0, &quot;s&quot;: 1, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0}</span></div>
 <div class="line"><span class="comment">// The characteristics are optionally present according to the filter configuration.</span></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="decorators"></a>
 Decorators</h2>
