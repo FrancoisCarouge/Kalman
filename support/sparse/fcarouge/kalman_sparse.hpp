@@ -45,6 +45,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/kalman_filter/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra.hpp"
+#include "fcarouge/sparse_linear_algebra_schur_product.hpp"
 
 #include <algorithm>
 
