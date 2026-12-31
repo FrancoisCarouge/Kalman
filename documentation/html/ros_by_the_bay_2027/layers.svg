@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <title id="title">Where Kalman, Typed Linear Algebra, and Sparse Linear Algebra sit in the technical stack</title>
+  <desc id="description">The application sits on top, beside the ROS 2 robotics middleware. Kalman is the layer below them. It composes a linear algebra backend, optionally strongly typed by Typed Linear Algebra, layered as low-level mathematics and performance primitives, among them Sparse Linear Algebra, over fundamentals and the platform, and it adapts strong element types such as mp-units. Scalar filters need no backend.</desc>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #0d1117; }
+      .layer { fill: #151b23; stroke: #3d444d; }
+      .focus { fill: #0d1117; stroke: #f0f6fc; }
+      .ink { fill: #f0f6fc; }
+      .muted { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="card" x="0" y="0" width="900" height="650" fill="#ffffff"/>
+
+  <!-- Application -->
+  <rect class="layer" x="0.5" y="0.5" width="649" height="121" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="16" y="27" font-size="19" font-weight="600" fill="#1f2328">Application</text>
+  <text class="muted" x="134" y="27" font-size="15" fill="#59636e">domain-specific estimation</text>
+  <text class="ink" x="16" y="52" font-size="17" fill="#1f2328">guidance, navigation, and control · aerospace · robotics · sensor fusion</text>
+  <text class="ink" x="16" y="73" font-size="17" fill="#1f2328">tracking · signal processing · biomedical signals · computer vision</text>
+  <text class="ink" x="16" y="94" font-size="17" fill="#1f2328">process control · structural monitoring · data assimilation</text>
+  <text class="ink" x="16" y="115" font-size="17" fill="#1f2328">weather and ocean prediction · forecasting · econometrics</text>
+
+  <!-- ROS 2 -->
+  <rect class="layer" x="660.5" y="0.5" width="239" height="121" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="676" y="27" font-size="19" font-weight="600" fill="#1f2328">ROS 2</text>
+  <text class="muted" x="676" y="48" font-size="15" fill="#59636e">robotics middleware</text>
+  <text class="ink" x="676" y="73" font-size="17" fill="#1f2328">rclcpp · executors</text>
+  <text class="ink" x="676" y="94" font-size="17" fill="#1f2328">nodes · topics · services</text>
+  <text class="ink" x="676" y="115" font-size="17" fill="#1f2328">tf2 · geometry_msgs</text>
+
+  <!-- Kalman -->
+  <rect class="focus" x="1.5" y="133.5" width="897" height="97" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text class="ink" x="16" y="165" font-size="24" font-weight="700" fill="#1f2328">Kalman</text>
+  <text class="ink" x="16" y="192" font-size="17" fill="#1f2328">Recursive state estimation: predict and update the state and its uncertainty.</text>
+  <text class="ink" x="16" y="215" font-size="17" fill="#1f2328">Named arguments configure the filter. Its type is deduced at compile time.</text>
+  <text class="muted" x="884" y="158" font-size="14" text-anchor="end" fill="#59636e">prediction</text>
+  <text class="ink" x="884" y="178" font-size="16" text-anchor="end" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">filter.predict(u)</text>
+  <text class="muted" x="884" y="200" font-size="14" text-anchor="end" fill="#59636e">update</text>
+  <text class="ink" x="884" y="220" font-size="16" text-anchor="end" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">filter.update(z)</text>
+
+  <!-- Typed Linear Algebra -->
+  <rect class="focus" x="1.5" y="243.5" width="647" height="77" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text class="ink" x="16" y="268" font-size="21" font-weight="700" fill="#1f2328">Typed Linear Algebra</text>
+  <text class="ink" x="634" y="268" font-size="16" text-anchor="end" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">x * transposed(x)</text>
+  <text class="ink" x="16" y="290" font-size="17" fill="#1f2328">Optional strongly-typed matrix elements: units, axes, frames.</text>
+  <text class="ink" x="16" y="310" font-size="17" fill="#1f2328">A mismatch is a compile error. The backend still does the arithmetic.</text>
+
+  <!-- Linear algebra backends -->
+  <rect class="layer" x="0.5" y="332.5" width="329" height="79" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="16" y="358" font-size="19" font-weight="600" fill="#1f2328">Low-level mathematics</text>
+  <text class="muted" x="16" y="379" font-size="15" fill="#59636e">linear systems, least squares, eigenvalues</text>
+  <text class="ink" x="16" y="401" font-size="17" fill="#1f2328">Eigen · Armadillo · LAPACK</text>
+
+  <rect class="layer" x="0.5" y="422.5" width="329" height="79" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="16" y="448" font-size="19" font-weight="600" fill="#1f2328">Performance primitives</text>
+  <text class="muted" x="16" y="469" font-size="15" fill="#59636e">vector and matrix operations</text>
+  <text class="ink" x="16" y="491" font-size="17" fill="#1f2328">std::linalg · BLAS · NVBLAS</text>
+
+  <!-- Sparse Linear Algebra -->
+  <rect class="focus" x="341.5" y="333.5" width="307" height="167" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text class="ink" x="356" y="362" font-size="21" font-weight="700" fill="#1f2328">Sparse Linear Algebra</text>
+  <text class="ink" x="356" y="388" font-size="17" fill="#1f2328">Compile-time sparsity patterns.</text>
+  <text class="ink" x="356" y="409" font-size="17" fill="#1f2328">Structural zeros are neither</text>
+  <text class="ink" x="356" y="430" font-size="17" fill="#1f2328">stored nor computed.</text>
+  <text class="ink" x="356" y="451" font-size="17" fill="#1f2328">No dependency, no allocation.</text>
+  <text class="ink" x="356" y="483" font-size="16" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">f * p * transposed(f)</text>
+
+  <!-- Strong element types -->
+  <rect class="layer" x="660.5" y="242.5" width="239" height="259" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="676" y="269" font-size="19" font-weight="600" fill="#1f2328">Strong types</text>
+  <text class="muted" x="676" y="290" font-size="15" fill="#59636e">units, quantities, time</text>
+  <text class="ink" x="676" y="320" font-size="17" fill="#1f2328">Au</text>
+  <rect class="focus" x="669.5" y="332.5" width="221" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text class="ink" x="684" y="360" font-size="21" font-weight="700" fill="#1f2328">mp-units</text>
+  <text class="ink" x="676" y="400" font-size="17" fill="#1f2328">nholthaus/units</text>
+  <text class="ink" x="676" y="428" font-size="17" fill="#1f2328">std::chrono</text>
+  <text class="ink" x="676" y="456" font-size="17" fill="#1f2328">built-in types</text>
+  <text class="muted" x="676" y="478" font-size="15" fill="#59636e">double · float · int</text>
+
+  <!-- Foundations -->
+  <rect class="layer" x="0.5" y="512.5" width="899" height="63" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="16" y="538" font-size="19" font-weight="600" fill="#1f2328">Fundamentals</text>
+  <text class="muted" x="16" y="561" font-size="15" fill="#59636e">multidimensional arrays, iteration</text>
+  <text class="ink" x="884" y="550" font-size="17" text-anchor="end" fill="#1f2328">std::array · std::mdspan · Boost.Multi · Kokkos · std::simd</text>
+
+  <rect class="layer" x="0.5" y="586.5" width="899" height="63" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <text class="ink" x="16" y="612" font-size="19" font-weight="600" fill="#1f2328">Platform</text>
+  <text class="muted" x="16" y="635" font-size="15" fill="#59636e">hosted or freestanding, real-time</text>
+  <text class="ink" x="884" y="624" font-size="17" text-anchor="end" fill="#1f2328">microcontrollers · desktops · servers</text>
+</svg>
