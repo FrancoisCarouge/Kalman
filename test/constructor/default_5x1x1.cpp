@@ -53,7 +53,7 @@ template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
   assert(filter.f() == i5x5);
   assert(filter.g() == i5x1);
   assert(filter.h() == i1x5);
-  assert(filter.k() == i5x1);
+  assert(filter.k() == z5x1);
   assert(filter.p() == i5x5);
   assert(filter.q() == z5x5 && "No process noise by default.");
   assert(filter.r() == 0 && "No observation noise by default.");

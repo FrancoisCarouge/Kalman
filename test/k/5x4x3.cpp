@@ -47,13 +47,13 @@ template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
   kalman filter{state{vector<5>{0., 0., 0., 0., 0.}}, output<vector<4>>,
                 input<vector<3>>};
 
-  assert(filter.k() == ones);
-
-  filter.k(zeros);
   assert(filter.k() == zeros);
 
   filter.k(ones);
   assert(filter.k() == ones);
+
+  filter.k(zeros);
+  assert(filter.k() == zeros);
 
   return 0;
 }()};

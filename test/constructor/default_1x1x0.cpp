@@ -40,7 +40,7 @@ namespace {
 [[maybe_unused]] const auto test{[] -> int {
   kalman filter;
 
-  assert(filter.k() == 1);
+  assert(filter.k() == 0);
   assert(filter.p() == 1);
   assert(filter.r() == 0 && "No observation noise by default.");
   assert(filter.s() == 1);

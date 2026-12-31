@@ -43,15 +43,15 @@ template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
 //! no input.
 [[maybe_unused]] const auto test{[] -> int {
   const matrix<4, 4> i4x4{kf::make_one<matrix<4, 4>>()};
-  const matrix<5, 4> i5x4{kf::make_one<matrix<5, 4>>()};
   const matrix<5, 5> i5x5{kf::make_one<matrix<5, 5>>()};
   const vector<4> z4x1{kf::make_zero<vector<4>>()};
   const matrix<4, 4> z4x4{kf::make_zero<matrix<4, 4>>()};
   const vector<5> z5x1{kf::make_zero<vector<5>>()};
+  const matrix<5, 4> z5x4{kf::make_zero<matrix<5, 4>>()};
   kalman filter{state{vector<5>{0., 0., 0., 0., 0.}}, output<vector<4>>};
 
   assert(filter.f() == i5x5);
-  assert(filter.k() == i5x4);
+  assert(filter.k() == z5x4);
   assert(filter.p() == i5x5);
   assert(filter.r() == z4x4 && "No observation noise by default.");
   assert(filter.s() == i4x4);

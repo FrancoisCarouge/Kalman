@@ -42,7 +42,7 @@ namespace {
   const not_realtime opt_out;
   kalman filter;
 
-  assert(std::format(L"{}", filter) == LR"({"k": 1,)"
+  assert(std::format(L"{}", filter) == LR"({"k": 0,)"
                                        LR"( "p": 1,)"
                                        LR"( "r": 0,)"
                                        LR"( "s": 1,)"
