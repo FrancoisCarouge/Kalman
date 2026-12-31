@@ -1,7 +1,7 @@
 # callgrind format
 version: 1
 creator: callgrind-3.26.0
-pid: 11383
+pid: 11335
 cmd:  /home/runner/work/Kalman/Kalman/build/test/constructor/kalman_armadilloxed_constructor_default_1x1x3_pass_driver
 part: 1
 
@@ -1277,7 +1277,7 @@ jump=1 +14 +2
 cob=(8) /home/runner/work/Kalman/Kalman/build/test/constructor/kalman_armadilloxed_constructor_default_1x1x3_pass_driver
 cfi=(187) ???
 cfn=(1248) _GLOBAL__sub_I_default_1x1x3.cpp
-calls=1 0x4d6d 0 
+calls=1 0x4d65 0 
 * * 4544
 -10 * 1
 +4 * 1
@@ -2659,7 +2659,7 @@ calls=1 0x47a10 -17
 cob=(8)
 cfi=(187)
 cfn=(1540) main
-calls=1 0x925d -59 
+calls=1 0x9255 -59 
 * * 6
 +6 +24 1
 +2 * 1
@@ -10043,8 +10043,8 @@ calls=1 0x17e00 39
 * 0 708
 * 0 5
 
-fn=(1578) 0x000000000400926c
-0x400926c 0 1
+fn=(1578) 0x0000000004009264
+0x4009264 0 1
 +4 0 1
 +4 0 1
 +4 0 1
@@ -10176,7 +10176,7 @@ calls=1 0x2a950 242
 * 0 15578
 
 fn=(1256) fcarouge::kalman_filter::internal::zeros<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >::operator()()
-0x52a5 0 2
+0x529d 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -10189,7 +10189,7 @@ fn=(1256) fcarouge::kalman_filter::internal::zeros<fcarouge::typed_matrix<arma::
 +7 0 2
 +3 0 2
 cfn=(1258) decltype(auto) fcarouge::kalman_filter::internal::make_zero<arma::Mat<double>::fixed<3ull, 1ull> >()
-calls=2 0x5203 0 
+calls=2 0x51fb 0 
 * 0 300
 +5 0 2
 +7 0 2
@@ -10197,14 +10197,14 @@ calls=2 0x5203 0
 +3 0 2
 +3 0 2
 cfn=(1270) fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >::typed_matrix(arma::Mat<double>::fixed<3ull, 1ull>&&)
-calls=2 0x6eea 0 
+calls=2 0x6ee2 0 
 * 0 196
 +5 0 2
 +1 0 2
 +7 0 2
 +3 0 2
 cfn=(1276) arma::Mat<double>::fixed<3ull, 1ull>::~fixed()
-calls=2 0x51e4 0 
+calls=2 0x51dc 0 
 * 0 70
 +5 0 2
 +1 0 2
@@ -10218,7 +10218,7 @@ jcnd=2/2 +62 0
 +1 0 2
 
 fn=(1264) arma::Mat<double>::Mat(arma::arma_fixed_indicator const&, unsigned long long, unsigned long long, unsigned int, double const*)
-0x79e6 0 8
+0x79de 0 8
 +4 0 8
 +1 0 8
 +3 0 8
@@ -10253,7 +10253,7 @@ fn=(1264) arma::Mat<double>::Mat(arma::arma_fixed_indicator const&, unsigned lon
 +1 0 8
 
 fn=(1282) decltype(auto) fcarouge::kalman_filter::internal::make_one<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >()
-0x54de 0 2
+0x54d6 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -10265,7 +10265,7 @@ fn=(1282) decltype(auto) fcarouge::kalman_filter::internal::make_one<fcarouge::t
 +4 0 2
 +3 0 2
 cfn=(1284) fcarouge::kalman_filter::internal::ones<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >::operator()()
-calls=2 0x5427 0 
+calls=2 0x541f 0 
 * 0 750
 +5 0 2
 +1 0 2
@@ -10278,7 +10278,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1290) arma::Mat<double>::fixed<1ull, 3ull>::fixed<arma::fill::fill_eye>(arma::fill::fill_class<arma::fill::fill_eye> const&)
-0x793c 0 2
+0x7934 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -10305,7 +10305,7 @@ calls=2 +96 0
 +4 0 2
 +3 0 2
 cfn=(1292) arma::Mat<double>::eye()
-calls=2 0x8266 0 
+calls=2 0x825e 0 
 * 0 238
 +5 0 2
 jump=2 +52 0 
@@ -10320,7 +10320,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1352) std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> std::__tuple_concater<std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>, std::_Index_tuple<0ul>, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::_S_do<fcarouge::kalman_filter::internal::state<double> const&>(std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>&&, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&, fcarouge::kalman_filter::internal::state<double> const&)
-0x83a0 0 1
+0x8398 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10337,7 +10337,7 @@ fn=(1352) std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fc
 +4 0 1
 +3 0 1
 cfn=(1354) std::tuple_element<0ul, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&> >::type&& std::get<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&>(std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>&&)
-calls=1 0x8c4d 0 
+calls=1 0x8c45 0 
 * 0 40
 +5 0 1
 +3 0 1
@@ -10350,7 +10350,7 @@ calls=1 0x8c4d 0
 +4 0 1
 +3 0 1
 cfn=(1362) std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> std::__tuple_concater<std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>, std::_Index_tuple<0ul>, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::_S_do<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&>(std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&)
-calls=1 0x8c73 0 
+calls=1 0x8c6b 0 
 * 0 203
 +5 0 1
 +4 0 1
@@ -10362,7 +10362,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1354)
-0x8c4d 0 1
+0x8c45 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10371,7 +10371,7 @@ fn=(1354)
 +4 0 1
 +3 0 1
 cfn=(1356) fcarouge::kalman_filter::internal::output_tag<double> const& std::__get_helper<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&>(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&>&)
-calls=1 0x8fa8 0 
+calls=1 0x8fa0 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -10379,7 +10379,7 @@ calls=1 0x8fa8 0
 +1 0 1
 
 fn=(1388) decltype(auto) std::__apply_impl<fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>, 0ul, 1ul, 2ul>(fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}&&, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&, std::integer_sequence<unsigned long, 0ul, 1ul, 2ul>)
-0x5838 0 1
+0x5830 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10397,7 +10397,7 @@ fn=(1388) decltype(auto) std::__apply_impl<fcarouge::kalman_filter::internal::fi
 +4 0 1
 +3 0 1
 cfn=(1390) std::tuple_element<2ul, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::type&& std::get<2ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-calls=1 0x7223 0 
+calls=1 0x721b 0 
 * 0 40
 +5 0 1
 +3 0 1
@@ -10406,7 +10406,7 @@ calls=1 0x7223 0
 +4 0 1
 +3 0 1
 cfn=(1398) std::tuple_element<1ul, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::type&& std::get<1ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-calls=1 0x71fd 0 
+calls=1 0x71f5 0 
 * 0 41
 +5 0 1
 +3 0 1
@@ -10415,7 +10415,7 @@ calls=1 0x71fd 0
 +4 0 1
 +3 0 1
 cfn=(1406) std::tuple_element<0ul, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::type&& std::get<0ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-calls=1 0x71d7 0 
+calls=1 0x71cf 0 
 * 0 41
 +5 0 1
 +3 0 1
@@ -10427,7 +10427,7 @@ calls=1 0x71d7 0
 +3 0 1
 +3 0 1
 cfn=(1412) std::__invoke_result<fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::type std::__invoke<fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}&&, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-calls=1 0x7249 0 
+calls=1 0x7241 0 
 * 0 974
 +5 0 1
 +4 0 1
@@ -10442,7 +10442,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1400) fcarouge::kalman_filter::internal::output_tag<double> const& std::__get_helper<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::_Tuple_impl<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-0x7b7e 0 1
+0x7b76 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10451,13 +10451,13 @@ fn=(1400) fcarouge::kalman_filter::internal::output_tag<double> const& std::__ge
 +4 0 1
 +3 0 1
 cfn=(1402) std::_Tuple_impl<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_M_head(std::_Tuple_impl<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-calls=1 0x8442 0 
+calls=1 0x843a 0 
 * 0 19
 +5 0 1
 +1 0 1
 
 fn=(1406)
-0x71d7 0 1
+0x71cf 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10466,7 +10466,7 @@ fn=(1406)
 +4 0 1
 +3 0 1
 cfn=(1408) fcarouge::kalman_filter::internal::state<double> const& std::__get_helper<0ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-calls=1 0x7b60 0 
+calls=1 0x7b58 0 
 * 0 29
 +5 0 1
 +4 0 1
@@ -10474,7 +10474,7 @@ calls=1 0x7b60 0
 +1 0 1
 
 fn=(1422) auto fcarouge::kalman_filter::internal::filter_builder<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> >, fcarouge::kalman_filter::internal::policies<> >::operator()<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::kalman_filter::internal::policies<> const&, fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >)
-0x5602 0 1
+0x55fa 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10491,35 +10491,35 @@ fn=(1422) auto fcarouge::kalman_filter::internal::filter_builder<fcarouge::kalma
 +4 0 1
 +4 0 1
 cfn=(1424) decltype(auto) fcarouge::kalman_filter::internal::make_one<double>()
-calls=1 0x5524 0 
+calls=1 0x551c 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +5 0 1
 cfn=(1426) decltype(auto) fcarouge::kalman_filter::internal::make_zero<double>()
-calls=1 0x5535 0 
+calls=1 0x552d 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +5 0 1
 cfn=(1426)
-calls=1 0x5535 0 
+calls=1 0x552d 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +5 0 1
 cfn=(1424)
-calls=1 0x5524 0 
+calls=1 0x551c 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +5 0 1
 cfn=(1424)
-calls=1 0x5524 0 
+calls=1 0x551c 0 
 * 0 6
 +5 0 1
 +4 0 1
@@ -10529,7 +10529,7 @@ calls=1 0x5524 0
 +4 0 1
 +3 0 1
 cfn=(1282)
-calls=1 0x54de 0 
+calls=1 0x54d6 0 
 * 0 393
 +5 0 1
 +6 0 1
@@ -10537,32 +10537,32 @@ calls=1 0x54de 0
 +6 0 1
 +3 0 1
 cfn=(1254) decltype(auto) fcarouge::kalman_filter::internal::make_zero<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >()
-calls=1 0x535c 0 
+calls=1 0x5354 0 
 * 0 330
 +5 0 1
-cfn=(1424)
-calls=1 0x5524 0 
+cfn=(1426)
+calls=1 0x552d 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +8 0 1
 cfn=(1426)
-calls=1 0x5535 0 
+calls=1 0x552d 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +8 0 1
 cfn=(1424)
-calls=1 0x5524 0 
+calls=1 0x551c 0 
 * 0 6
 +5 0 1
 +4 0 1
 +4 0 1
 +8 0 1
 cfn=(1426)
-calls=1 0x5535 0 
+calls=1 0x552d 0 
 * 0 6
 +5 0 1
 +4 0 1
@@ -10592,7 +10592,7 @@ jcnd=1/1 +70 0
 +1 0 1
 
 fn=(1434) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::g<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-0x5b19 0 1
+0x5b11 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10608,7 +10608,7 @@ calls=1 -57 0
 +1 0 1
 
 fn=(1438) std::add_const<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >::type& std::as_const<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >&)
-0x5b3b 0 1
+0x5b33 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10617,7 +10617,7 @@ fn=(1438) std::add_const<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3
 +1 0 1
 
 fn=(1484) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::u<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-0x60f4 0 1
+0x60ec 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10633,7 +10633,7 @@ calls=1 -59 0
 +1 0 1
 
 fn=(1488) std::add_const<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >::type& std::as_const<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >&)
-0x6118 0 1
+0x6110 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10642,7 +10642,7 @@ fn=(1488) std::add_const<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1
 +1 0 1
 
 fn=(1516) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::y<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-0x6619 0 1
+0x6611 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10652,13 +10652,13 @@ fn=(1516) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z
 +6 0 1
 +3 0 1
 cfn=(1430) decltype(auto) fcarouge::kalman_filter::internal::read<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&, double>(double&)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1312) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::kalman<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >)
-0x5a36 0 1
+0x5a2e 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10674,7 +10674,7 @@ fn=(1312) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<
 +4 0 1
 +3 0 1
 cfn=(1314) auto fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-calls=1 0x594e 0 
+calls=1 0x5946 0 
 * 0 1754
 +5 0 1
 +1 0 1
@@ -10686,7 +10686,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1332) auto fcarouge::kalman_filter::internal::pick<fcarouge::kalman_filter::internal::is_characteristic, fcarouge::kalman_filter::internal::state<double> >(fcarouge::kalman_filter::internal::state<double> const&)
-0x557b 0 1
+0x5573 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10698,14 +10698,14 @@ fn=(1332) auto fcarouge::kalman_filter::internal::pick<fcarouge::kalman_filter::
 +3 0 1
 +3 0 1
 cfn=(1334) std::tuple<fcarouge::kalman_filter::internal::state<double> const&>::tuple<void>(fcarouge::kalman_filter::internal::state<double> const&)
-calls=1 0x70c2 0 
+calls=1 0x70ba 0 
 * 0 39
 +5 0 1
 +4 0 1
 +1 0 1
 
 fn=(1356)
-0x8fa8 0 1
+0x8fa0 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10714,13 +10714,13 @@ fn=(1356)
 +4 0 1
 +3 0 1
 cfn=(1358) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&>::_M_head(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&>&)
-calls=1 0x903e 0 
+calls=1 0x9036 0 
 * 0 18
 +5 0 1
 +1 0 1
 
 fn=(1384) std::_Head_base<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, false>::_Head_base(fcarouge::kalman_filter::internal::output_tag<double> const&)
-0x920a 0 1
+0x9202 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10733,7 +10733,7 @@ fn=(1384) std::_Head_base<1ul, fcarouge::kalman_filter::internal::output_tag<dou
 +1 0 1
 
 fn=(1394) std::_Tuple_impl<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_M_head(std::_Tuple_impl<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-0x8464 0 1
+0x845c 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10742,13 +10742,13 @@ fn=(1394) std::_Tuple_impl<2ul, fcarouge::kalman_filter::internal::input_tag<fca
 +4 0 1
 +3 0 1
 cfn=(1396) std::_Head_base<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&, false>::_M_head(std::_Head_base<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&, false>&)
-calls=1 0x8d1d 0 
+calls=1 0x8d15 0 
 * 0 8
 +5 0 1
 +1 0 1
 
 fn=(1522) fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> >::~x_z_u_p_q_r_h_f_g()
-0x5546 0 1
+0x553e 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10758,14 +10758,14 @@ fn=(1522) fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, f
 +6 0 1
 +3 0 1
 cfn=(1524) fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >::~typed_matrix()
-calls=1 0x5286 0 
+calls=1 0x527e 0 
 * 0 46
 +5 0 1
 +4 0 1
 +4 0 1
 +3 0 1
 cfn=(1526) fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >::~typed_matrix()
-calls=1 0x5408 0 
+calls=1 0x5400 0 
 * 0 46
 +5 0 1
 +1 0 1
@@ -10781,7 +10781,7 @@ jcnd=1/1 +23 0
 +23 0 1
 
 fn=(1258)
-0x5203 0 2
+0x51fb 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -10793,7 +10793,7 @@ fn=(1258)
 +4 0 2
 +3 0 2
 cfn=(1260) fcarouge::kalman_filter::internal::zeros<arma::Mat<double>::fixed<3ull, 1ull> >::operator()()
-calls=2 0x6ebd 0 
+calls=2 0x6eb5 0 
 * 0 264
 +5 0 2
 +1 0 2
@@ -10806,7 +10806,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1260)
-0x6ebd 0 2
+0x6eb5 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -10817,14 +10817,14 @@ fn=(1260)
 +3 0 2
 +3 0 2
 cfn=(1262) arma::Mat<double>::fixed<3ull, 1ull>::fixed<arma::fill::fill_zeros>(arma::fill::fill_class<arma::fill::fill_zeros> const&)
-calls=2 0x7892 0 
+calls=2 0x788a 0 
 * 0 238
 +5 0 2
 +4 0 2
 +1 0 2
 
 fn=(1296) void arma::arrayops::fill_zeros<double>(double*, unsigned long long)
-0x7854 0 2
+0x784c 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -10850,7 +10850,7 @@ jump=2 +3 0
 +1 0 2
 
 fn=(1308) arma::Mat<double>::fixed<1ull, 3ull>::~fixed()
-0x53a2 0 4
+0x539a 0 4
 +4 0 4
 +1 0 4
 +3 0 4
@@ -10859,14 +10859,14 @@ fn=(1308) arma::Mat<double>::fixed<1ull, 3ull>::~fixed()
 +4 0 4
 +3 0 4
 cfn=(1278) arma::Mat<double>::~Mat()
-calls=4 0x6e44 0 
+calls=4 0x6e3c 0 
 * 0 96
 +5 0 4
 +1 0 4
 +1 0 4
 
 fn=(1318) std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::tuple<void>(fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-0x7116 0 1
+0x710e 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10878,14 +10878,14 @@ fn=(1318) std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::type
 +3 0 1
 +3 0 1
 cfn=(1320) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_Tuple_impl(fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-calls=1 0x7ab6 0 
+calls=1 0x7aae 0 
 * 0 25
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1320)
-0x7ab6 0 1
+0x7aae 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10897,14 +10897,14 @@ fn=(1320)
 +3 0 1
 +3 0 1
 cfn=(1322) std::_Head_base<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&, false>::_Head_base(fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-calls=1 0x835c 0 
+calls=1 0x8354 0 
 * 0 11
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1322)
-0x835c 0 1
+0x8354 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10917,7 +10917,7 @@ fn=(1322)
 +1 0 1
 
 fn=(1324) auto fcarouge::kalman_filter::internal::pick<fcarouge::kalman_filter::internal::is_characteristic, fcarouge::kalman_filter::internal::output_tag<double> >(fcarouge::kalman_filter::internal::output_tag<double> const&)
-0x55a8 0 1
+0x55a0 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10929,14 +10929,14 @@ fn=(1324) auto fcarouge::kalman_filter::internal::pick<fcarouge::kalman_filter::
 +3 0 1
 +3 0 1
 cfn=(1326) std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>::tuple<void>(fcarouge::kalman_filter::internal::output_tag<double> const&)
-calls=1 0x70ec 0 
+calls=1 0x70e4 0 
 * 0 39
 +5 0 1
 +4 0 1
 +1 0 1
 
 fn=(1334)
-0x70c2 0 1
+0x70ba 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10948,14 +10948,14 @@ fn=(1334)
 +3 0 1
 +3 0 1
 cfn=(1336) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&>::_Tuple_impl(fcarouge::kalman_filter::internal::state<double> const&)
-calls=1 0x7a62 0 
+calls=1 0x7a5a 0 
 * 0 25
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1348) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&>::_M_head(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&>&)
-0x8f8a 0 1
+0x8f82 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10964,13 +10964,13 @@ fn=(1348) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double>
 +4 0 1
 +3 0 1
 cfn=(1350) std::_Head_base<0ul, fcarouge::kalman_filter::internal::state<double> const&, false>::_M_head(std::_Head_base<0ul, fcarouge::kalman_filter::internal::state<double> const&, false>&)
-calls=1 0x8cf3 0 
+calls=1 0x8ceb 0 
 * 0 8
 +5 0 1
 +1 0 1
 
 fn=(1360) std::_Head_base<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&, false>::_M_head(std::_Head_base<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&, false>&)
-0x9104 0 1
+0x90fc 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10980,7 +10980,7 @@ fn=(1360) std::_Head_base<0ul, fcarouge::kalman_filter::internal::output_tag<dou
 +1 0 1
 
 fn=(1368) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_M_head(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-0x9119 0 1
+0x9111 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -10995,7 +10995,7 @@ calls=1 +85 0
 +1 0 1
 
 fn=(1376) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_Tuple_impl(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-0x9138 0 1
+0x9130 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11019,14 +11019,14 @@ calls=1 +52 0
 +3 0 1
 +3 0 1
 cfn=(1338) std::_Head_base<0ul, fcarouge::kalman_filter::internal::state<double> const&, false>::_Head_base(fcarouge::kalman_filter::internal::state<double> const&)
-calls=1 0x8320 0 
+calls=1 0x8318 0 
 * 0 11
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1396)
-0x8d1d 0 1
+0x8d15 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11036,7 +11036,7 @@ fn=(1396)
 +1 0 1
 
 fn=(1408)
-0x7b60 0 1
+0x7b58 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11045,13 +11045,13 @@ fn=(1408)
 +4 0 1
 +3 0 1
 cfn=(1410) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_M_head(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-calls=1 0x8420 0 
+calls=1 0x8418 0 
 * 0 19
 +5 0 1
 +1 0 1
 
 fn=(1414) fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > std::__invoke_impl<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> >, fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::__invoke_other, fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}&&, fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-0x7bba 0 1
+0x7bb2 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11080,7 +11080,7 @@ fn=(1414) fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, f
 +3 0 1
 +3 0 1
 cfn=(1416) auto fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&) const
-calls=1 0x57a8 0 
+calls=1 0x57a0 0 
 * 0 906
 +5 0 1
 +4 0 1
@@ -11092,7 +11092,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1452) std::integral_constant<unsigned long, 0ul>::operator unsigned long() const
-0x524a 0 16
+0x5242 0 16
 +4 0 16
 +1 0 16
 +3 0 16
@@ -11101,7 +11101,7 @@ fn=(1452) std::integral_constant<unsigned long, 0ul>::operator unsigned long() c
 +1 0 16
 
 fn=(1460) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_at<3ul, std::integral_constant<unsigned long, 1ul>{}, arma::Mat<double>::fixed<1ull, 3ull> const&>(arma::Mat<double>::fixed<1ull, 3ull> const&)
-0x5db0 0 2
+0x5da8 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11114,14 +11114,14 @@ fn=(1460) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +3 0 2
 +4 0 2
 +3 0 2
 cfn=(1462) std::integral_constant<unsigned long, 1ul>::operator unsigned long() const
-calls=2 0x525e 0 
+calls=2 0x5256 0 
 * 0 14
 +5 0 2
 +4 0 2
@@ -11146,7 +11146,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1462)
-0x525e 0 4
+0x5256 0 4
 +4 0 4
 +1 0 4
 +3 0 4
@@ -11155,7 +11155,7 @@ fn=(1462)
 +1 0 4
 
 fn=(1474) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::k<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-0x6028 0 1
+0x6020 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11165,13 +11165,13 @@ fn=(1474) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z
 +6 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1524)
-0x5286 0 2
+0x527e 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11180,14 +11180,14 @@ fn=(1524)
 +4 0 2
 +3 0 2
 cfn=(1276)
-calls=2 0x51e4 0 
+calls=2 0x51dc 0 
 * 0 70
 +5 0 2
 +1 0 2
 +1 0 2
 
 fn=(1248)
-0x4d6d 0 1
+0x4d65 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11198,7 +11198,7 @@ calls=1 -76 0
 +1 0 1
 
 fn=(1278)
-0x6e44 0 8
+0x6e3c 0 8
 +4 0 8
 +1 0 8
 +3 0 8
@@ -11214,7 +11214,7 @@ jcnd=8/8 +47 0
 +4 0 8
 +3 0 8
 cfn=(1280) double const*& arma::access::rw<double const*>(double const* const&)
-calls=8 0x7841 0 
+calls=8 0x7839 0 
 * 0 56
 +5 0 8
 +7 0 8
@@ -11222,7 +11222,7 @@ calls=8 0x7841 0
 +1 0 8
 
 fn=(1292)
-0x8266 0 2
+0x825e 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11231,7 +11231,7 @@ fn=(1292)
 +4 0 2
 +3 0 2
 cfn=(1294) arma::Mat<double>::zeros()
-calls=2 0x8bf6 0 
+calls=2 0x8bee 0 
 * 0 94
 +5 0 2
 +10 0 2
@@ -11242,7 +11242,7 @@ calls=2 0x8bf6 0
 +3 0 2
 +3 0 2
 cfn=(1302) unsigned long long const& std::min<unsigned long long>(unsigned long long const&, unsigned long long const&)
-calls=2 0x5197 0 
+calls=2 0x518f 0 
 * 0 28
 +5 0 2
 +3 0 2
@@ -11269,7 +11269,7 @@ jump=2 +89 0
 +3 0 2
 +3 0 2
 cfn=(1304) double& arma::access::rw<double>(double const&)
-calls=2 0x7f21 0 
+calls=2 0x7f19 0 
 * 0 14
 +5 0 2
 +1 0 2
@@ -11288,7 +11288,7 @@ jcnd=2/2 -95 0
 +1 0 2
 
 fn=(1330) std::_Head_base<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&, false>::_Head_base(fcarouge::kalman_filter::internal::output_tag<double> const&)
-0x833e 0 1
+0x8336 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11301,7 +11301,7 @@ fn=(1330) std::_Head_base<0ul, fcarouge::kalman_filter::internal::output_tag<dou
 +1 0 1
 
 fn=(1338)
-0x8320 0 2
+0x8318 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11314,7 +11314,7 @@ fn=(1338)
 +1 0 2
 
 fn=(1342) std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> std::__tuple_concater<std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>, std::_Index_tuple<0ul>, std::tuple<fcarouge::kalman_filter::internal::state<double> const&>, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::_S_do<>(std::tuple<fcarouge::kalman_filter::internal::state<double> const&>&&, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>&&, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-0x7ae0 0 1
+0x7ad8 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11331,7 +11331,7 @@ fn=(1342) std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fc
 +4 0 1
 +3 0 1
 cfn=(1344) std::tuple_element<0ul, std::tuple<fcarouge::kalman_filter::internal::state<double> const&> >::type&& std::get<0ul, fcarouge::kalman_filter::internal::state<double> const&>(std::tuple<fcarouge::kalman_filter::internal::state<double> const&>&&)
-calls=1 0x837a 0 
+calls=1 0x8372 0 
 * 0 40
 +5 0 1
 +3 0 1
@@ -11344,7 +11344,7 @@ calls=1 0x837a 0
 +4 0 1
 +3 0 1
 cfn=(1352)
-calls=1 0x83a0 0 
+calls=1 0x8398 0 
 * 0 275
 +5 0 1
 +4 0 1
@@ -11356,7 +11356,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1358)
-0x903e 0 1
+0x9036 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11365,13 +11365,13 @@ fn=(1358)
 +4 0 1
 +3 0 1
 cfn=(1360)
-calls=1 0x9104 0 
+calls=1 0x90fc 0 
 * 0 8
 +5 0 1
 +1 0 1
 
 fn=(1370)
-0x9185 0 1
+0x917d 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11381,7 +11381,7 @@ fn=(1370)
 +1 0 1
 
 fn=(1380) std::_Tuple_impl<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>::_Tuple_impl(fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-0x91e0 0 1
+0x91d8 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11400,7 +11400,7 @@ calls=1 +38 0
 +1 0 1
 
 fn=(1382)
-0x9228 0 1
+0x9220 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11413,7 +11413,7 @@ fn=(1382)
 +1 0 1
 
 fn=(1390)
-0x7223 0 1
+0x721b 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11422,7 +11422,7 @@ fn=(1390)
 +4 0 1
 +3 0 1
 cfn=(1392) fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const& std::__get_helper<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::_Tuple_impl<2ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-calls=1 0x7b9c 0 
+calls=1 0x7b94 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11430,7 +11430,7 @@ calls=1 0x7b9c 0
 +1 0 1
 
 fn=(1410)
-0x8420 0 1
+0x8418 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11440,13 +11440,13 @@ fn=(1410)
 +4 0 1
 +3 0 1
 cfn=(1350)
-calls=1 0x8cf3 0 
+calls=1 0x8ceb 0 
 * 0 8
 +5 0 1
 +1 0 1
 
 fn=(1416)
-0x57a8 0 1
+0x57a0 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11460,7 +11460,7 @@ fn=(1416)
 +4 0 1
 +2 0 1
 cfn=(1418) void fcarouge::kalman_filter::internal::check_floors<double>(std::type_identity<fcarouge::kalman_filter::internal::policies<> >)
-calls=1 0x71b5 0 
+calls=1 0x71ad 0 
 * 0 6
 +5 0 1
 +4 0 1
@@ -11472,7 +11472,7 @@ calls=1 0x71b5 0
 +3 0 1
 +3 0 1
 cfn=(1420) fcarouge::kalman_filter::internal::policies<> fcarouge::kalman_filter::internal::configure<fcarouge::kalman_filter::internal::policies<>, fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-calls=1 0x71c0 0 
+calls=1 0x71b8 0 
 * 0 9
 +5 0 1
 +4 0 1
@@ -11483,7 +11483,7 @@ calls=1 0x71c0 0
 +3 0 1
 +3 0 1
 cfn=(1422)
-calls=1 0x5602 0 
+calls=1 0x55fa 0 
 * 0 854
 +5 0 1
 +1 0 1
@@ -11496,7 +11496,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1450) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_at<3ul, std::integral_constant<unsigned long, 0ul>{}, arma::Mat<double>::fixed<1ull, 3ull> const&>(arma::Mat<double>::fixed<1ull, 3ull> const&)
-0x5c62 0 2
+0x5c5a 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11509,14 +11509,14 @@ fn=(1450) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +3 0 2
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +4 0 2
@@ -11541,7 +11541,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1468) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_at<3ul, std::integral_constant<unsigned long, 2ul>{}, arma::Mat<double>::fixed<1ull, 3ull> const&>(arma::Mat<double>::fixed<1ull, 3ull> const&)
-0x5efe 0 2
+0x5ef6 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11554,14 +11554,14 @@ fn=(1468) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +3 0 2
 +4 0 2
 +3 0 2
 cfn=(1470) std::integral_constant<unsigned long, 2ul>::operator unsigned long() const
-calls=2 0x5272 0 
+calls=2 0x526a 0 
 * 0 14
 +5 0 2
 +4 0 2
@@ -11586,7 +11586,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1470)
-0x5272 0 4
+0x526a 0 4
 +4 0 4
 +1 0 4
 +3 0 4
@@ -11595,7 +11595,7 @@ fn=(1470)
 +1 0 4
 
 fn=(1478) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::q<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-0x606e 0 1
+0x6066 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -11605,13 +11605,13 @@ fn=(1478) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z
 +4 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1500) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_at<1ul, std::integral_constant<unsigned long, 0ul>{}, arma::Mat<double>::fixed<3ull, 1ull> const&>(arma::Mat<double>::fixed<3ull, 1ull> const&)
-0x623e 0 2
+0x6236 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11624,14 +11624,14 @@ fn=(1500) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +3 0 2
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +4 0 2
@@ -11686,7 +11686,7 @@ fn=(1252) fcarouge::test::(anonymous namespace)::test::{lambda()#1}::operator()(
 +7 0 1
 +3 0 1
 cfn=(1254)
-calls=1 0x535c 0 
+calls=1 0x5354 0 
 * 0 330
 +5 0 1
 +7 0 1
@@ -11705,7 +11705,7 @@ calls=1 0x535c 0
 +7 0 1
 +3 0 1
 cfn=(1282)
-calls=1 0x54de 0 
+calls=1 0x54d6 0 
 * 0 393
 +5 0 1
 +7 0 1
@@ -11738,7 +11738,7 @@ calls=1 0x54de 0
 +5 0 1
 +3 0 1
 cfn=(1310) fcarouge::kalman_filter::internal::state<double>::state(double)
-calls=1 0x5a14 0 
+calls=1 0x5a0c 0 
 * 0 11
 +5 0 1
 +7 0 1
@@ -11746,13 +11746,13 @@ calls=1 0x5a14 0
 +5 0 1
 +3 0 1
 cfn=(1312)
-calls=1 0x5a36 0 
+calls=1 0x5a2e 0 
 * 0 1775
 +5 0 1
 +7 0 1
 +3 0 1
 cfn=(1428) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::f<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x5ac7 0 
+calls=1 0x5abf 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11767,7 +11767,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1434)
-calls=1 0x5b19 0 
+calls=1 0x5b11 0 
 * 0 28
 +5 0 1
 +3 0 1
@@ -11775,7 +11775,7 @@ calls=1 0x5b19 0
 +3 0 1
 +3 0 1
 cfn=(1440) bool fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)
-calls=1 0x5b4d 0 
+calls=1 0x5b45 0 
 * 0 616
 +5 0 1
 +2 0 1
@@ -11785,7 +11785,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1472) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::h<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x6006 0 
+calls=1 0x5ffe 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11800,14 +11800,14 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1474)
-calls=1 0x6028 0 
+calls=1 0x6020 0 
 * 0 28
 +5 0 1
 +4 0 1
-+8 0 1
++4 0 1
 +4 0 1
 +2 0 1
-+8 0 1
++4 0 1
 +4 0 1
 jcnd=1/1 +39 0 
 * 0 
@@ -11815,7 +11815,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1476) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::p<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x604c 0 
+calls=1 0x6044 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11830,7 +11830,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1478)
-calls=1 0x606e 0 
+calls=1 0x6066 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11845,7 +11845,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1480) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::r<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x6090 0 
+calls=1 0x6088 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11860,7 +11860,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1482) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::s<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x60b2 0 
+calls=1 0x60aa 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11875,7 +11875,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1484)
-calls=1 0x60f4 0 
+calls=1 0x60ec 0 
 * 0 28
 +5 0 1
 +3 0 1
@@ -11883,7 +11883,7 @@ calls=1 0x60f4 0
 +3 0 1
 +3 0 1
 cfn=(1490) bool fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)
-calls=1 0x612a 0 
+calls=1 0x6122 0 
 * 0 634
 +5 0 1
 +2 0 1
@@ -11893,7 +11893,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1514) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::x<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x65fb 0 
+calls=1 0x65f3 0 
 * 0 27
 +5 0 1
 +4 0 1
@@ -11908,7 +11908,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1516)
-calls=1 0x6619 0 
+calls=1 0x6611 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11923,7 +11923,7 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1518) decltype(auto) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::z<fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&>(this fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >&)
-calls=1 0x663d 0 
+calls=1 0x6635 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -11939,34 +11939,34 @@ jcnd=1/1 +39 0
 +7 0 1
 +3 0 1
 cfn=(1520) fcarouge::kalman<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::~kalman()
-calls=1 0x5a8a 0 
+calls=1 0x5a82 0 
 * 0 119
 +5 0 1
 +7 0 1
 +3 0 1
 cfn=(1526)
-calls=1 0x5408 0 
+calls=1 0x5400 0 
 * 0 46
 +5 0 1
 +7 0 1
 +3 0 1
 cfn=(1524)
-calls=1 0x5286 0 
+calls=1 0x527e 0 
 * 0 46
 +5 0 1
 +2 0 1
 +4 0 1
 +9 0 1
-jcnd=1/1 0x416a 0 
+jcnd=1/1 0x4162 0 
 * 0 
-0x416a 0 1
+0x4162 0 1
 +7 0 1
 +1 0 1
 +2 0 1
 +1 0 1
 
 fn=(1254)
-0x535c 0 2
+0x5354 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -11978,7 +11978,7 @@ fn=(1254)
 +4 0 2
 +3 0 2
 cfn=(1256)
-calls=2 0x52a5 0 
+calls=2 0x529d 0 
 * 0 624
 +5 0 2
 +1 0 2
@@ -11991,7 +11991,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1262)
-0x7892 0 2
+0x788a 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12012,13 +12012,13 @@ fn=(1262)
 +5 0 2
 +3 0 2
 cfn=(1264)
-calls=2 0x79e6 0 
+calls=2 0x79de 0 
 * 0 66
 +5 0 2
 +4 0 2
 +3 0 2
 cfn=(1266) arma::Mat<double>::fixed<3ull, 1ull>::zeros()
-calls=2 0x822c 0 
+calls=2 0x8224 0 
 * 0 112
 +5 0 2
 jump=2 +52 0 
@@ -12033,7 +12033,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1280)
-0x7841 0 8
+0x7839 0 8
 +4 0 8
 +1 0 8
 +3 0 8
@@ -12042,7 +12042,7 @@ fn=(1280)
 +1 0 8
 
 fn=(1302)
-0x5197 0 2
+0x518f 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12060,7 +12060,7 @@ jcnd=2/2 +8 0
 +1 0 2
 
 fn=(1310)
-0x5a14 0 1
+0x5a0c 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12073,7 +12073,7 @@ fn=(1310)
 +1 0 1
 
 fn=(1316) auto fcarouge::kalman_filter::internal::pick<fcarouge::kalman_filter::internal::is_characteristic, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-0x55d5 0 1
+0x55cd 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12085,14 +12085,14 @@ fn=(1316) auto fcarouge::kalman_filter::internal::pick<fcarouge::kalman_filter::
 +3 0 1
 +3 0 1
 cfn=(1318)
-calls=1 0x7116 0 
+calls=1 0x710e 0 
 * 0 39
 +5 0 1
 +4 0 1
 +1 0 1
 
 fn=(1346) fcarouge::kalman_filter::internal::state<double> const& std::__get_helper<0ul, fcarouge::kalman_filter::internal::state<double> const&>(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::state<double> const&>&)
-0x8c2f 0 1
+0x8c27 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12101,13 +12101,13 @@ fn=(1346) fcarouge::kalman_filter::internal::state<double> const& std::__get_hel
 +4 0 1
 +3 0 1
 cfn=(1348)
-calls=1 0x8f8a 0 
+calls=1 0x8f82 0 
 * 0 18
 +5 0 1
 +1 0 1
 
 fn=(1402)
-0x8442 0 1
+0x843a 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12117,13 +12117,13 @@ fn=(1402)
 +4 0 1
 +3 0 1
 cfn=(1404) std::_Head_base<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, false>::_M_head(std::_Head_base<1ul, fcarouge::kalman_filter::internal::output_tag<double> const&, false>&)
-calls=1 0x8d08 0 
+calls=1 0x8d00 0 
 * 0 8
 +5 0 1
 +1 0 1
 
 fn=(1420)
-0x71c0 0 1
+0x71b8 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12134,7 +12134,7 @@ fn=(1420)
 +1 0 1
 
 fn=(1430)
-0x5aa9 0 10
+0x5aa1 0 10
 +4 0 10
 +1 0 10
 +3 0 10
@@ -12149,7 +12149,7 @@ calls=10 +41 0
 +1 0 10
 
 fn=(1432)
-0x5ae9 0 10
+0x5ae1 0 10
 +4 0 10
 +1 0 10
 +3 0 10
@@ -12158,7 +12158,7 @@ fn=(1432)
 +1 0 10
 
 fn=(1456) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)::{lambda(auto:1)#1}::operator()<std::integral_constant<unsigned long, 1ul> >(std::integral_constant<unsigned long, 1ul>) const
-0x5d34 0 1
+0x5d2c 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12169,7 +12169,7 @@ fn=(1456) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fi
 +4 0 1
 +3 0 1
 cfn=(1458) decltype(auto) fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >::at<std::integral_constant<unsigned long, 1ul>{}, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&>(this fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)
-calls=1 0x5e3b 0 
+calls=1 0x5e33 0 
 * 0 74
 +5 0 1
 +5 0 1
@@ -12177,7 +12177,7 @@ calls=1 0x5e3b 0
 +4 0 1
 +3 0 1
 cfn=(1458)
-calls=1 0x5e3b 0 
+calls=1 0x5e33 0 
 * 0 74
 +5 0 1
 +5 0 1
@@ -12204,7 +12204,7 @@ calls=1 0x5e3b 0
 +1 0 1
 
 fn=(1482)
-0x60b2 0 1
+0x60aa 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12214,13 +12214,13 @@ fn=(1482)
 +6 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1506) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_at<1ul, std::integral_constant<unsigned long, 1ul>{}, arma::Mat<double>::fixed<3ull, 1ull> const&>(arma::Mat<double>::fixed<3ull, 1ull> const&)
-0x6394 0 2
+0x638c 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12233,14 +12233,14 @@ fn=(1506) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_
 +4 0 2
 +3 0 2
 cfn=(1462)
-calls=2 0x525e 0 
+calls=2 0x5256 0 
 * 0 14
 +5 0 2
 +3 0 2
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +4 0 2
@@ -12268,7 +12268,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1514)
-0x65fb 0 1
+0x65f3 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12277,13 +12277,13 @@ fn=(1514)
 +4 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1526)
-0x5408 0 2
+0x5400 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12292,14 +12292,14 @@ fn=(1526)
 +4 0 2
 +3 0 2
 cfn=(1308)
-calls=2 0x53a2 0 
+calls=2 0x539a 0 
 * 0 70
 +5 0 2
 +1 0 2
 +1 0 2
 
 fn=(1540)
-0x925d 0 1
+0x9255 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12307,7 +12307,7 @@ fn=(1540)
 +1 0 1
 
 fn=(1250)
-0x4d29 0 1
+0x4d21 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12331,7 +12331,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1276)
-0x51e4 0 4
+0x51dc 0 4
 +4 0 4
 +1 0 4
 +3 0 4
@@ -12340,14 +12340,14 @@ fn=(1276)
 +4 0 4
 +3 0 4
 cfn=(1278)
-calls=4 0x6e44 0 
+calls=4 0x6e3c 0 
 * 0 96
 +5 0 4
 +1 0 4
 +1 0 4
 
 fn=(1284)
-0x5427 0 2
+0x541f 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12360,7 +12360,7 @@ fn=(1284)
 +7 0 2
 +3 0 2
 cfn=(1286) decltype(auto) fcarouge::kalman_filter::internal::make_one<arma::Mat<double>::fixed<1ull, 3ull> >()
-calls=2 0x53c1 0 
+calls=2 0x53b9 0 
 * 0 426
 +5 0 2
 +7 0 2
@@ -12368,14 +12368,14 @@ calls=2 0x53c1 0
 +3 0 2
 +3 0 2
 cfn=(1306) fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >::typed_matrix(arma::Mat<double>::fixed<1ull, 3ull>&&)
-calls=2 0x6fe2 0 
+calls=2 0x6fda 0 
 * 0 196
 +5 0 2
 +1 0 2
 +7 0 2
 +3 0 2
 cfn=(1308)
-calls=2 0x53a2 0 
+calls=2 0x539a 0 
 * 0 70
 +5 0 2
 +1 0 2
@@ -12389,7 +12389,7 @@ jcnd=2/2 +62 0
 +1 0 2
 
 fn=(1328) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::output_tag<double> const&>::_Tuple_impl(fcarouge::kalman_filter::internal::output_tag<double> const&)
-0x7a8c 0 1
+0x7a84 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12401,14 +12401,14 @@ fn=(1328) std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::output_tag<do
 +3 0 1
 +3 0 1
 cfn=(1330)
-calls=1 0x833e 0 
+calls=1 0x8336 0 
 * 0 11
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1336)
-0x7a62 0 1
+0x7a5a 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12420,14 +12420,14 @@ fn=(1336)
 +3 0 1
 +3 0 1
 cfn=(1338)
-calls=1 0x8320 0 
+calls=1 0x8318 0 
 * 0 11
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1340) std::__tuple_cat_result<std::tuple<fcarouge::kalman_filter::internal::state<double> const&>, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::__type std::tuple_cat<std::tuple<fcarouge::kalman_filter::internal::state<double> const&>, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >(std::tuple<fcarouge::kalman_filter::internal::state<double> const&>&&, std::tuple<fcarouge::kalman_filter::internal::output_tag<double> const&>&&, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-0x7140 0 1
+0x7138 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12451,7 +12451,7 @@ fn=(1340) std::__tuple_cat_result<std::tuple<fcarouge::kalman_filter::internal::
 +4 0 1
 +3 0 1
 cfn=(1342)
-calls=1 0x7ae0 0 
+calls=1 0x7ad8 0 
 * 0 347
 +5 0 1
 +4 0 1
@@ -12463,7 +12463,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1362)
-0x8c73 0 1
+0x8c6b 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12480,7 +12480,7 @@ fn=(1362)
 +4 0 1
 +3 0 1
 cfn=(1364) std::tuple_element<0ul, std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >::type&& std::get<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::tuple<fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-calls=1 0x8fc6 0 
+calls=1 0x8fbe 0 
 * 0 40
 +5 0 1
 +3 0 1
@@ -12493,7 +12493,7 @@ calls=1 0x8fc6 0
 +4 0 1
 +3 0 1
 cfn=(1372) std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> std::__tuple_concater<std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>, std::_Index_tuple<>>::_S_do<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)
-calls=1 0x8fec 0 
+calls=1 0x8fe4 0 
 * 0 131
 +5 0 1
 +4 0 1
@@ -12505,7 +12505,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1372)
-0x8fec 0 1
+0x8fe4 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12533,7 +12533,7 @@ calls=1 +71 0
 +1 0 1
 
 fn=(1392)
-0x7b9c 0 1
+0x7b94 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12542,13 +12542,13 @@ fn=(1392)
 +4 0 1
 +3 0 1
 cfn=(1394)
-calls=1 0x8464 0 
+calls=1 0x845c 0 
 * 0 18
 +5 0 1
 +1 0 1
 
 fn=(1446) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)::{lambda(auto:1)#1}::operator()<std::integral_constant<unsigned long, 0ul> >(std::integral_constant<unsigned long, 0ul>) const
-0x5be6 0 1
+0x5bde 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12559,7 +12559,7 @@ fn=(1446) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fi
 +4 0 1
 +3 0 1
 cfn=(1448) decltype(auto) fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >::at<std::integral_constant<unsigned long, 0ul>{}, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&>(this fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)
-calls=1 0x5ced 0 
+calls=1 0x5ce5 0 
 * 0 74
 +5 0 1
 +5 0 1
@@ -12567,7 +12567,7 @@ calls=1 0x5ced 0
 +4 0 1
 +3 0 1
 cfn=(1448)
-calls=1 0x5ced 0 
+calls=1 0x5ce5 0 
 * 0 74
 +5 0 1
 +5 0 1
@@ -12594,7 +12594,7 @@ calls=1 0x5ced 0
 +1 0 1
 
 fn=(1458)
-0x5e3b 0 2
+0x5e33 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12605,13 +12605,13 @@ fn=(1458)
 +4 0 2
 +3 0 2
 cfn=(1460)
-calls=2 0x5db0 0 
+calls=2 0x5da8 0 
 * 0 98
 +5 0 2
 +3 0 2
 +5 0 2
 cfn=(1454) fcarouge::element_caster<double, double>::operator()(double)
-calls=2 0x70ae 0 
+calls=2 0x70a6 0 
 * 0 14
 +5 0 2
 +5 0 2
@@ -12620,7 +12620,7 @@ calls=2 0x70ae 0
 +1 0 2
 
 fn=(1464) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)::{lambda(auto:1)#1}::operator()<std::integral_constant<unsigned long, 2ul> >(std::integral_constant<unsigned long, 2ul>) const
-0x5e82 0 1
+0x5e7a 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12631,7 +12631,7 @@ fn=(1464) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fi
 +4 0 1
 +3 0 1
 cfn=(1466) decltype(auto) fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >::at<std::integral_constant<unsigned long, 2ul>{}, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&>(this fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)
-calls=1 0x5f89 0 
+calls=1 0x5f81 0 
 * 0 74
 +5 0 1
 +5 0 1
@@ -12639,7 +12639,7 @@ calls=1 0x5f89 0
 +4 0 1
 +3 0 1
 cfn=(1466)
-calls=1 0x5f89 0 
+calls=1 0x5f81 0 
 * 0 74
 +5 0 1
 +5 0 1
@@ -12666,7 +12666,7 @@ calls=1 0x5f89 0
 +1 0 1
 
 fn=(1496) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)::{lambda(auto:1)#1}::operator()<std::integral_constant<unsigned long, 0ul> >(std::integral_constant<unsigned long, 0ul>) const
-0x61c2 0 1
+0x61ba 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12677,7 +12677,7 @@ fn=(1496) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fi
 +4 0 1
 +3 0 1
 cfn=(1498) decltype(auto) fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >::at<std::integral_constant<unsigned long, 0ul>{}, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&>(this fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)
-calls=1 0x62d2 0 
+calls=1 0x62ca 0 
 * 0 77
 +5 0 1
 +5 0 1
@@ -12685,7 +12685,7 @@ calls=1 0x62d2 0
 +4 0 1
 +3 0 1
 cfn=(1498)
-calls=1 0x62d2 0 
+calls=1 0x62ca 0 
 * 0 77
 +5 0 1
 +5 0 1
@@ -12712,7 +12712,7 @@ calls=1 0x62d2 0
 +1 0 1
 
 fn=(1512) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_at<1ul, std::integral_constant<unsigned long, 2ul>{}, arma::Mat<double>::fixed<3ull, 1ull> const&>(arma::Mat<double>::fixed<3ull, 1ull> const&)
-0x64ea 0 2
+0x64e2 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12725,14 +12725,14 @@ fn=(1512) decltype(auto) fcarouge::typed_linear_algebra::internal::read_element_
 +4 0 2
 +3 0 2
 cfn=(1470)
-calls=2 0x5272 0 
+calls=2 0x526a 0 
 * 0 14
 +5 0 2
 +3 0 2
 +4 0 2
 +3 0 2
 cfn=(1452)
-calls=2 0x524a 0 
+calls=2 0x5242 0 
 * 0 14
 +5 0 2
 +4 0 2
@@ -12760,7 +12760,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1518)
-0x663d 0 1
+0x6635 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12770,13 +12770,13 @@ fn=(1518)
 +6 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1520)
-0x5a8a 0 1
+0x5a82 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12785,7 +12785,7 @@ fn=(1520)
 +4 0 1
 +3 0 1
 cfn=(1522)
-calls=1 0x5546 0 
+calls=1 0x553e 0 
 * 0 108
 +5 0 1
 +1 0 1
@@ -12815,7 +12815,7 @@ calls=1 0x3470 0
 +1 0 1
 
 fn=(1306)
-0x6fe2 0 2
+0x6fda 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12841,7 +12841,7 @@ fn=(1306)
 +5 0 2
 +3 0 2
 cfn=(1264)
-calls=2 0x79e6 0 
+calls=2 0x79de 0 
 * 0 66
 +5 0 2
 +4 0 2
@@ -12881,7 +12881,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1314)
-0x594e 0 1
+0x5946 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12898,7 +12898,7 @@ fn=(1314)
 +3 0 1
 +3 0 1
 cfn=(1316)
-calls=1 0x55d5 0 
+calls=1 0x55cd 0 
 * 0 53
 +5 0 1
 +4 0 1
@@ -12906,7 +12906,7 @@ calls=1 0x55d5 0
 +3 0 1
 +3 0 1
 cfn=(1324)
-calls=1 0x55a8 0 
+calls=1 0x55a0 0 
 * 0 53
 +5 0 1
 +4 0 1
@@ -12914,7 +12914,7 @@ calls=1 0x55a8 0
 +3 0 1
 +3 0 1
 cfn=(1332)
-calls=1 0x557b 0 
+calls=1 0x5573 0 
 * 0 53
 +5 0 1
 +4 0 1
@@ -12923,7 +12923,7 @@ calls=1 0x557b 0
 +4 0 1
 +3 0 1
 cfn=(1340)
-calls=1 0x7140 0 
+calls=1 0x7138 0 
 * 0 376
 +5 0 1
 +4 0 1
@@ -12938,7 +12938,7 @@ calls=1 0x7140 0
 +3 0 1
 +3 0 1
 cfn=(1386) decltype(auto) std::apply<fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&> >(fcarouge::kalman_filter::internal::filter_deducer<fcarouge::kalman_filter::internal::x_z_u_p_q_r_h_f_g<double, double, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::kalman_filter::internal::policies<> > >::operator()<fcarouge::kalman_filter::internal::state<double>, fcarouge::kalman_filter::internal::output_tag<double>, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > >(fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&)::{lambda((auto:1 const&)...)#1}&&, std::tuple<fcarouge::kalman_filter::internal::state<double> const&, fcarouge::kalman_filter::internal::output_tag<double> const&, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&&)
-calls=1 0x58e6 0 
+calls=1 0x58de 0 
 * 0 1169
 +5 0 1
 +4 0 1
@@ -12950,7 +12950,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1350)
-0x8cf3 0 2
+0x8ceb 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -12960,7 +12960,7 @@ fn=(1350)
 +1 0 2
 
 fn=(1364)
-0x8fc6 0 1
+0x8fbe 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12969,7 +12969,7 @@ fn=(1364)
 +4 0 1
 +3 0 1
 cfn=(1366) fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const& std::__get_helper<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>(std::_Tuple_impl<0ul, fcarouge::kalman_filter::internal::input_tag<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > > const&>&)
-calls=1 0x905c 0 
+calls=1 0x9054 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -12977,7 +12977,7 @@ calls=1 0x905c 0
 +1 0 1
 
 fn=(1366)
-0x905c 0 1
+0x9054 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -12986,13 +12986,13 @@ fn=(1366)
 +4 0 1
 +3 0 1
 cfn=(1368)
-calls=1 0x9119 0 
+calls=1 0x9111 0 
 * 0 18
 +5 0 1
 +1 0 1
 
 fn=(1386)
-0x58e6 0 1
+0x58de 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13013,7 +13013,7 @@ fn=(1386)
 +3 0 1
 +3 0 1
 cfn=(1388)
-calls=1 0x5838 0 
+calls=1 0x5830 0 
 * 0 1143
 +5 0 1
 +4 0 1
@@ -13025,7 +13025,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1404)
-0x8d08 0 1
+0x8d00 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13035,7 +13035,7 @@ fn=(1404)
 +1 0 1
 
 fn=(1428)
-0x5ac7 0 1
+0x5abf 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13051,7 +13051,7 @@ calls=1 -57 0
 +1 0 1
 
 fn=(1448)
-0x5ced 0 2
+0x5ce5 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13062,13 +13062,13 @@ fn=(1448)
 +4 0 2
 +3 0 2
 cfn=(1450)
-calls=2 0x5c62 0 
+calls=2 0x5c5a 0 
 * 0 98
 +5 0 2
 +3 0 2
 +5 0 2
 cfn=(1454)
-calls=2 0x70ae 0 
+calls=2 0x70a6 0 
 * 0 14
 +5 0 2
 +5 0 2
@@ -13077,7 +13077,7 @@ calls=2 0x70ae 0
 +1 0 2
 
 fn=(1466)
-0x5f89 0 2
+0x5f81 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13088,13 +13088,13 @@ fn=(1466)
 +4 0 2
 +3 0 2
 cfn=(1468)
-calls=2 0x5efe 0 
+calls=2 0x5ef6 0 
 * 0 98
 +5 0 2
 +3 0 2
 +5 0 2
 cfn=(1454)
-calls=2 0x70ae 0 
+calls=2 0x70a6 0 
 * 0 14
 +5 0 2
 +5 0 2
@@ -13103,7 +13103,7 @@ calls=2 0x70ae 0
 +1 0 2
 
 fn=(1472)
-0x6006 0 1
+0x5ffe 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13113,13 +13113,13 @@ fn=(1472)
 +4 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1498)
-0x62d2 0 2
+0x62ca 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13130,13 +13130,13 @@ fn=(1498)
 +4 0 2
 +3 0 2
 cfn=(1500)
-calls=2 0x623e 0 
+calls=2 0x6236 0 
 * 0 104
 +5 0 2
 +3 0 2
 +5 0 2
 cfn=(1454)
-calls=2 0x70ae 0 
+calls=2 0x70a6 0 
 * 0 14
 +5 0 2
 +5 0 2
@@ -13145,7 +13145,7 @@ calls=2 0x70ae 0
 +1 0 2
 
 fn=(1502) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)::{lambda(auto:1)#1}::operator()<std::integral_constant<unsigned long, 1ul> >(std::integral_constant<unsigned long, 1ul>) const
-0x6318 0 1
+0x6310 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13156,7 +13156,7 @@ fn=(1502) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fi
 +4 0 1
 +3 0 1
 cfn=(1504) decltype(auto) fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >::at<std::integral_constant<unsigned long, 1ul>{}, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&>(this fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)
-calls=1 0x6428 0 
+calls=1 0x6420 0 
 * 0 77
 +5 0 1
 +5 0 1
@@ -13164,7 +13164,7 @@ calls=1 0x6428 0
 +4 0 1
 +3 0 1
 cfn=(1504)
-calls=1 0x6428 0 
+calls=1 0x6420 0 
 * 0 77
 +5 0 1
 +5 0 1
@@ -13191,7 +13191,7 @@ calls=1 0x6428 0
 +1 0 1
 
 fn=(1266)
-0x822c 0 2
+0x8224 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13205,14 +13205,14 @@ fn=(1266)
 +5 0 2
 +3 0 2
 cfn=(1268) void arma::arrayops::inplace_set_fixed<double, 3ull>(double*, double)
-calls=2 0x8bae 0 
+calls=2 0x8ba6 0 
 * 0 80
 +5 0 2
 +4 0 2
 +1 0 2
 
 fn=(1268)
-0x8bae 0 2
+0x8ba6 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13242,7 +13242,7 @@ jcnd=2/2 -38 0
 +1 0 2
 
 fn=(1270)
-0x6eea 0 2
+0x6ee2 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13268,7 +13268,7 @@ fn=(1270)
 +5 0 2
 +3 0 2
 cfn=(1264)
-calls=2 0x79e6 0 
+calls=2 0x79de 0 
 * 0 66
 +5 0 2
 +4 0 2
@@ -13308,7 +13308,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1286)
-0x53c1 0 2
+0x53b9 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13320,7 +13320,7 @@ fn=(1286)
 +4 0 2
 +3 0 2
 cfn=(1288) fcarouge::kalman_filter::internal::ones<arma::Mat<double>::fixed<1ull, 3ull> >::operator()()
-calls=2 0x6fb5 0 
+calls=2 0x6fad 0 
 * 0 390
 +5 0 2
 +1 0 2
@@ -13333,7 +13333,7 @@ jcnd=2/2 +7 0
 +1 0 2
 
 fn=(1288)
-0x6fb5 0 2
+0x6fad 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13344,14 +13344,14 @@ fn=(1288)
 +3 0 2
 +3 0 2
 cfn=(1290)
-calls=2 0x793c 0 
+calls=2 0x7934 0 
 * 0 364
 +5 0 2
 +4 0 2
 +1 0 2
 
 fn=(1294)
-0x8bf6 0 2
+0x8bee 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13366,14 +13366,14 @@ fn=(1294)
 +3 0 2
 +3 0 2
 cfn=(1296)
-calls=2 0x7854 0 
+calls=2 0x784c 0 
 * 0 60
 +5 0 2
 +4 0 2
 +1 0 2
 
 fn=(1326)
-0x70ec 0 1
+0x70e4 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13385,14 +13385,14 @@ fn=(1326)
 +3 0 1
 +3 0 1
 cfn=(1328)
-calls=1 0x7a8c 0 
+calls=1 0x7a84 0 
 * 0 25
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1344)
-0x837a 0 1
+0x8372 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13401,7 +13401,7 @@ fn=(1344)
 +4 0 1
 +3 0 1
 cfn=(1346)
-calls=1 0x8c2f 0 
+calls=1 0x8c27 0 
 * 0 28
 +5 0 1
 +4 0 1
@@ -13409,7 +13409,7 @@ calls=1 0x8c2f 0
 +1 0 1
 
 fn=(1374)
-0x907a 0 1
+0x9072 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13424,14 +13424,14 @@ fn=(1374)
 +4 0 1
 +3 0 1
 cfn=(1376)
-calls=1 0x9138 0 
+calls=1 0x9130 0 
 * 0 91
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1378)
-0x919a 0 1
+0x9192 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13460,7 +13460,7 @@ calls=1 +51 0
 +1 0 1
 
 fn=(1398)
-0x71fd 0 1
+0x71f5 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13469,7 +13469,7 @@ fn=(1398)
 +4 0 1
 +3 0 1
 cfn=(1400)
-calls=1 0x7b7e 0 
+calls=1 0x7b76 0 
 * 0 29
 +5 0 1
 +4 0 1
@@ -13477,15 +13477,15 @@ calls=1 0x7b7e 0
 +1 0 1
 
 fn=(1426)
-0x5535 0 4
-+4 0 4
-+1 0 4
-+3 0 4
-+7 0 4
-+1 0 4
+0x552d 0 5
++4 0 5
++1 0 5
++3 0 5
++7 0 5
++1 0 5
 
 fn=(1436)
-0x5afb 0 1
+0x5af3 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13500,7 +13500,7 @@ calls=1 +41 0
 +1 0 1
 
 fn=(1440)
-0x5b4d 0 1
+0x5b45 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13540,20 +13540,20 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1442)
-0x5bd1 0 1
+0x5bc9 0 1
 +4 0 1
 +1 0 1
 +3 0 1
 +4 0 1
 cfn=(1444) void fcarouge::typed_linear_algebra::internal::for_constexpr_detail<0ul, 1ul, 2ul, fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)::{lambda(auto:1)#1}>(std::integer_sequence<unsigned long, 0ul, 1ul, 2ul>, fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<1ull, 3ull>, std::tuple<double>, std::tuple<double, double, double> > const&)::{lambda(auto:1)#1}&)
-calls=1 0x5fcf 0 
+calls=1 0x5fc7 0 
 * 0 575
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1476)
-0x604c 0 1
+0x6044 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13563,13 +13563,13 @@ fn=(1476)
 +4 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1486)
-0x60d6 0 1
+0x60ce 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13584,7 +13584,7 @@ calls=1 +43 0
 +1 0 1
 
 fn=(1490)
-0x612a 0 1
+0x6122 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13624,20 +13624,20 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1492)
-0x61ae 0 1
+0x61a6 0 1
 +4 0 1
 +1 0 1
 +3 0 1
 +4 0 1
 cfn=(1494) void fcarouge::typed_linear_algebra::internal::for_constexpr_detail<0ul, 1ul, 2ul, fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)::{lambda(auto:1)#1}>(std::integer_sequence<unsigned long, 0ul, 1ul, 2ul>, fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)::{lambda(auto:1)#1}&)
-calls=1 0x65c4 0 
+calls=1 0x65bc 0 
 * 0 593
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1504)
-0x6428 0 2
+0x6420 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13648,13 +13648,13 @@ fn=(1504)
 +4 0 2
 +3 0 2
 cfn=(1506)
-calls=2 0x6394 0 
+calls=2 0x638c 0 
 * 0 104
 +5 0 2
 +3 0 2
 +5 0 2
 cfn=(1454)
-calls=2 0x70ae 0 
+calls=2 0x70a6 0 
 * 0 14
 +5 0 2
 +5 0 2
@@ -13663,7 +13663,7 @@ calls=2 0x70ae 0
 +1 0 2
 
 fn=(1508) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > >(fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)::{lambda(auto:1)#1}::operator()<std::integral_constant<unsigned long, 2ul> >(std::integral_constant<unsigned long, 2ul>) const
-0x646e 0 1
+0x6466 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13674,7 +13674,7 @@ fn=(1508) auto fcarouge::operator==<fcarouge::typed_matrix<arma::Mat<double>::fi
 +4 0 1
 +3 0 1
 cfn=(1510) decltype(auto) fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> >::at<std::integral_constant<unsigned long, 2ul>{}, fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&>(this fcarouge::typed_matrix<arma::Mat<double>::fixed<3ull, 1ull>, std::tuple<double, double, double>, std::tuple<double> > const&)
-calls=1 0x657e 0 
+calls=1 0x6576 0 
 * 0 77
 +5 0 1
 +5 0 1
@@ -13682,7 +13682,7 @@ calls=1 0x657e 0
 +4 0 1
 +3 0 1
 cfn=(1510)
-calls=1 0x657e 0 
+calls=1 0x6576 0 
 * 0 77
 +5 0 1
 +5 0 1
@@ -13727,7 +13727,7 @@ jump=1 0x34a0 0
 * 0 
 
 fn=(1304)
-0x7f21 0 2
+0x7f19 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13736,7 +13736,7 @@ fn=(1304)
 +1 0 2
 
 fn=(1412)
-0x7249 0 1
+0x7241 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13765,7 +13765,7 @@ fn=(1412)
 +3 0 1
 +3 0 1
 cfn=(1414)
-calls=1 0x7bba 0 
+calls=1 0x7bb2 0 
 * 0 940
 +5 0 1
 +4 0 1
@@ -13777,7 +13777,7 @@ jcnd=1/1 +7 0
 +1 0 1
 
 fn=(1418)
-0x71b5 0 1
+0x71ad 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13785,15 +13785,15 @@ fn=(1418)
 +1 0 1
 
 fn=(1424)
-0x5524 0 5
-+4 0 5
-+1 0 5
-+3 0 5
-+7 0 5
-+1 0 5
+0x551c 0 4
++4 0 4
++1 0 4
++3 0 4
++7 0 4
++1 0 4
 
 fn=(1444)
-0x5fcf 0 1
+0x5fc7 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13802,26 +13802,26 @@ fn=(1444)
 +4 0 1
 +3 0 1
 cfn=(1446)
-calls=1 0x5be6 0 
+calls=1 0x5bde 0 
 * 0 186
 +5 0 1
 +4 0 1
 +3 0 1
 cfn=(1456)
-calls=1 0x5d34 0 
+calls=1 0x5d2c 0 
 * 0 186
 +5 0 1
 +4 0 1
 +3 0 1
 cfn=(1464)
-calls=1 0x5e82 0 
+calls=1 0x5e7a 0 
 * 0 186
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1454)
-0x70ae 0 12
+0x70a6 0 12
 +4 0 12
 +1 0 12
 +3 0 12
@@ -13830,7 +13830,7 @@ fn=(1454)
 +1 0 12
 
 fn=(1480)
-0x6090 0 1
+0x6088 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13840,13 +13840,13 @@ fn=(1480)
 +4 0 1
 +3 0 1
 cfn=(1430)
-calls=1 0x5aa9 0 
+calls=1 0x5aa1 0 
 * 0 17
 +5 0 1
 +1 0 1
 
 fn=(1494)
-0x65c4 0 1
+0x65bc 0 1
 +4 0 1
 +1 0 1
 +3 0 1
@@ -13855,26 +13855,26 @@ fn=(1494)
 +4 0 1
 +3 0 1
 cfn=(1496)
-calls=1 0x61c2 0 
+calls=1 0x61ba 0 
 * 0 192
 +5 0 1
 +4 0 1
 +3 0 1
 cfn=(1502)
-calls=1 0x6318 0 
+calls=1 0x6310 0 
 * 0 192
 +5 0 1
 +4 0 1
 +3 0 1
 cfn=(1508)
-calls=1 0x646e 0 
+calls=1 0x6466 0 
 * 0 192
 +5 0 1
 +1 0 1
 +1 0 1
 
 fn=(1510)
-0x657e 0 2
+0x6576 0 2
 +4 0 2
 +1 0 2
 +3 0 2
@@ -13885,13 +13885,13 @@ fn=(1510)
 +4 0 2
 +3 0 2
 cfn=(1512)
-calls=2 0x64ea 0 
+calls=2 0x64e2 0 
 * 0 104
 +5 0 2
 +3 0 2
 +5 0 2
 cfn=(1454)
-calls=2 0x70ae 0 
+calls=2 0x70a6 0 
 * 0 14
 +5 0 2
 +5 0 2
@@ -22101,7 +22101,7 @@ calls=1 0x4850294 -49
 cob=(3)
 cfi=(152)
 cfn=(1578)
-calls=1 0x400926c -49 
+calls=1 0x4009264 -49 
 * * 4
 +7 +1 2
 +4 * 2
