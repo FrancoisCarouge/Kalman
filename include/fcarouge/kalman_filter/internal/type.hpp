@@ -269,6 +269,22 @@ template <typename Type> struct observation {
 
 template <typename Element> observation(Element) -> observation<Element>;
 
+// The scaled unscented transform parameters: the spread alpha of the sigma
+// points about the mean, the prior knowledge beta of the distribution, two for
+// a Gaussian, and the secondary scaling kappa.
+template <typename Type> struct unscented {
+  using type = Type;
+
+  Type alpha;
+  Type beta;
+  Type kappa;
+
+  constexpr unscented(Type spread, Type prior, Type scaling)
+      : alpha{spread}, beta{prior}, kappa{scaling} {}
+};
+
+template <typename Type> unscented(Type, Type, Type) -> unscented<Type>;
+
 template <typename... Types> struct update_types_tag {};
 
 template <typename... Types> inline update_types_tag<Types...> update_types{};
@@ -293,6 +309,14 @@ inline constexpr symmetric_form_tag symmetric_form{};
 struct information_form_tag {};
 
 inline constexpr information_form_tag information_form{};
+
+struct redraw_sigma_points_tag {};
+
+inline constexpr redraw_sigma_points_tag redraw_sigma_points{};
+
+struct reuse_sigma_points_tag {};
+
+inline constexpr reuse_sigma_points_tag reuse_sigma_points{};
 
 struct symmetrize_tag {};
 
