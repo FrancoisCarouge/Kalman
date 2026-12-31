@@ -53,7 +53,7 @@ namespace {
   assert(std::format("{}", filter) == R"({"f": 1,)"
                                       R"( "g": 1,)"
                                       R"( "h": 1,)"
-                                      R"( "k": 1,)"
+                                      R"( "k": 0,)"
                                       R"( "p": 1,)"
                                       R"( "prediction_0": 0,)"
                                       R"( "prediction_1": 0,)"

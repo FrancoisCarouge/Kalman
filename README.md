@@ -257,7 +257,7 @@ The member types are optionally present according to the filter configuration.
 | `f` | Manages the state transition matrix *F*. Gets or sets the value. Configures the callable object of expression `state_transition(const input &, const PredictionTypes &...)`, `state_transition(const PredictionTypes &...)`, or `state_transition(const state &, const PredictionTypes &...)` evaluated at the state estimate before the prediction, of the type configured at construction, to compute the value. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else. |
 | `g` | Manages the control transition matrix *G*. Gets or sets the value. Configures the callable object of expression `input_control(const PredictionTypes &...)`, of the type configured at construction, to compute the value. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else. This member function is defined only if the filter supports input control. |
 | `h` | Manages the observation transition matrix *H*. Gets or sets the value. Configures the callable object of expression `output_model(const state &, const UpdateTypes &...)`, of the type configured at construction, to compute the value. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else. This member function is defined only if the filter supports output model. |
-| `k` | Manages the gain matrix *K*. Gets or sets the value, last computed during the update. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else. |
+| `k` | Manages the gain matrix *K*. Gets or sets the value, last computed during the update. The default value is the null matrix. |
 | `p` | Manages the estimated covariance matrix *P*. Gets or sets the value. The default value is the matrix with all its diagonal elements equal to ones, and zeroes everywhere else. |
 | `q` | Manages the process noise covariance matrix *Q* from the process noise *w* expected value *E[wwᵀ]* and its variance *σ²* found by measuring, tuning, educated guesses of the noise. Gets or sets the value. Configures the callable object of expression `process_uncertainty(const state &, const PredictionTypes &...)`, of the type configured at construction, to compute the value. The default value is the null matrix. |
 | `r` | Manages the observation, measurement noise covariance matrix *R* from the measurement noise *v* expected value *E[vvᵀ]* and its variance *σ²* found by measuring, tuning, educated guesses of the noise. Gets or sets the value. Configures the callable object of expression `output_uncertainty(const state &, const output &, const UpdateTypes &...)`, of the type configured at construction, to compute the value. The default value is the null matrix. |
@@ -312,7 +312,7 @@ A specialization of the standard formatter is provided for the filter. Use `std:
 kalman filter;
 
 std::println("{}", filter);
-// {"f": 1, "k": 1, "p": 1, "r": 0, "s": 1, "x": 0, "y": 0, "z": 0}
+// {"f": 1, "k": 0, "p": 1, "r": 0, "s": 1, "x": 0, "y": 0, "z": 0}
 // The characteristics are optionally present according to the filter configuration.
 ```
 

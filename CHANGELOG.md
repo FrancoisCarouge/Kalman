@@ -11,6 +11,7 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.
+- The gain `k` is the null matrix by default, no longer ones on its diagonal: no update has corrected the state yet. The estimates are unchanged.
 
 ### Removed
 

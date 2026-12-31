@@ -51,7 +51,7 @@ template <typename Type, typename Policies = policies<>> struct x_z_p_q_r {
   estimate_uncertainty p{make_one<estimate_uncertainty>()};
   process_uncertainty q{make_zero<process_uncertainty>()};
   output_uncertainty r{make_zero<output_uncertainty>()};
-  gain k{make_one<gain>()};
+  gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};
   output z{make_zero<output>()};

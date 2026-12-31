@@ -40,7 +40,7 @@ namespace {
 [[maybe_unused]] const auto test{[] -> int {
   kalman filter{state{0.}, output<double>, input<double>};
 
-  assert(filter.k() == 1.);
+  assert(filter.k() == 0.);
 
   {
     const double value{2.};

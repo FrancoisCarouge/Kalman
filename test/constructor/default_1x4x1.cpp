@@ -44,7 +44,7 @@ template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
 [[maybe_unused]] const auto test{[] -> int {
   const matrix<4, 4> i4x4{kf::make_one<matrix<4, 4>>()};
   const matrix<4, 1> i4x1{kf::make_one<matrix<4, 1>>()};
-  const matrix<1, 4> i1x4{kf::make_one<matrix<1, 4>>()};
+  const matrix<1, 4> z1x4{kf::make_zero<matrix<1, 4>>()};
   const vector<4> z4x1{kf::make_zero<vector<4>>()};
   const matrix<4, 4> z4x4{kf::make_zero<matrix<4, 4>>()};
   kalman filter{state{0.0}, output<vector<4>>, input<double>};
@@ -52,7 +52,7 @@ template <auto Row, auto Column> using matrix = matrix<double, Row, Column>;
   assert(filter.f() == 1);
   assert(filter.g() == 1);
   assert(filter.h() == i4x1);
-  assert(filter.k() == i1x4);
+  assert(filter.k() == z1x4);
   assert(filter.p() == 1);
   assert(filter.q() == 0 && "No process noise by default.");
   assert(filter.r() == z4x4 && "No observation noise by default.");

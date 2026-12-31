@@ -55,7 +55,7 @@ namespace {
   assert(filter.h() == 5.);
   assert(filter.f() == 6.);
   assert(filter.g() == 7.);
-  assert(filter.k() == 1.);
+  assert(filter.k() == 0.);
   assert(filter.s() == 1.);
   assert(filter.u() == 0.);
   assert(filter.y() == 0.);

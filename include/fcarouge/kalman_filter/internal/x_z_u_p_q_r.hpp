@@ -53,7 +53,7 @@ template <typename Type, typename Policies = policies<>> struct x_z_u_p_q_r {
   process_uncertainty q{make_zero<process_uncertainty>()};
   output_uncertainty r{make_zero<output_uncertainty>()};
   input u{make_zero<input>()};
-  gain k{make_one<gain>()};
+  gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};
   output z{make_zero<output>()};

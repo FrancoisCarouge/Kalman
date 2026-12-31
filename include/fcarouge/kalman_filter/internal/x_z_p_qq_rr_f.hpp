@@ -62,7 +62,7 @@ struct x_z_p_qq_rr_f {
   process_uncertainty q{make_zero<process_uncertainty>()};
   output_uncertainty r{make_zero<output_uncertainty>()};
   output_model h{make_one<output_model>()};
-  gain k{make_one<gain>()};
+  gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};
   output z{make_zero<output>()};
