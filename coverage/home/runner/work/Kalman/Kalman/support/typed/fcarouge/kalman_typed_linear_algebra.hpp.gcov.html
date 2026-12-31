@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-30 17:21:38</td>
+            <td class="headerValue">2026-12-31 13:29:34</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -149,18 +149,18 @@
 <span id="L71"><span class="lineNum">      71</span>                 :             : //! @brief The one matrix indexed specialization.</span>
 <span id="L72"><span class="lineNum">      72</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
 <span id="L73"><span class="lineNum">      73</span>                 :             : struct ones&lt;typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;&gt; {</span>
-<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">        7250 :   [[nodiscard]] static constexpr auto operator()() {</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">        7099 :   [[nodiscard]] static constexpr auto operator()() {</span></span>
 <span id="L75"><span class="lineNum">      75</span>                 :             :     return typed_matrix&lt;std::remove_cvref_t&lt;decltype(make_one&lt;Matrix&gt;())&gt;,</span>
-<span id="L76"><span class="lineNum">      76</span>   [<span class="tlaGBC" title="Branch 0 was taken 7250 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2791 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">        7250 :                         RowIndexes, ColumnIndexes&gt;{make_one&lt;Matrix&gt;()};</span></span>
+<span id="L76"><span class="lineNum">      76</span>   [<span class="tlaGBC" title="Branch 0 was taken 7099 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2639 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">        7099 :                         RowIndexes, ColumnIndexes&gt;{make_one&lt;Matrix&gt;()};</span></span>
 <span id="L77"><span class="lineNum">      77</span>                 :             :   }</span>
 <span id="L78"><span class="lineNum">      78</span>                 :             : };</span>
 <span id="L79"><span class="lineNum">      79</span>                 :             : </span>
 <span id="L80"><span class="lineNum">      80</span>                 :             : //! @brief The zero matrix indexed specialization.</span>
 <span id="L81"><span class="lineNum">      81</span>                 :             : template &lt;typename Matrix, typename RowIndexes, typename ColumnIndexes&gt;</span>
 <span id="L82"><span class="lineNum">      82</span>                 :             : struct zeros&lt;typed_matrix&lt;Matrix, RowIndexes, ColumnIndexes&gt;&gt; {</span>
-<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">         694 :   [[nodiscard]] static constexpr auto operator()() {</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">         843 :   [[nodiscard]] static constexpr auto operator()() {</span></span>
 <span id="L84"><span class="lineNum">      84</span>                 :             :     return typed_matrix&lt;std::remove_cvref_t&lt;decltype(make_zero&lt;Matrix&gt;())&gt;,</span>
-<span id="L85"><span class="lineNum">      85</span>   [<span class="tlaGBC" title="Branch 0 was taken 694 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 694 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         694 :                         RowIndexes, ColumnIndexes&gt;{make_zero&lt;Matrix&gt;()};</span></span>
+<span id="L85"><span class="lineNum">      85</span>   [<span class="tlaGBC" title="Branch 0 was taken 843 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 843 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         843 :                         RowIndexes, ColumnIndexes&gt;{make_zero&lt;Matrix&gt;()};</span></span>
 <span id="L86"><span class="lineNum">      86</span>                 :             :   }</span>
 <span id="L87"><span class="lineNum">      87</span>                 :             : };</span>
 <span id="L88"><span class="lineNum">      88</span>                 :             : </span>

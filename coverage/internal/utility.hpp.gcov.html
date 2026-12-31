@@ -37,12 +37,12 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-30 17:21:38</td>
+            <td class="headerValue">2026-12-31 13:29:34</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">797</td>
-            <td class="headerCovTableEntry">797</td>
+            <td class="headerCovTableEntry">799</td>
+            <td class="headerCovTableEntry">799</td>
           </tr>
           <tr>
             <td class="headerItem">Legend:</td>
@@ -510,8 +510,8 @@
 <span id="L440"><span class="lineNum">     440</span>              : </span>
 <span id="L441"><span class="lineNum">     441</span>              : //! @brief The transpose of an arithmetic value is that value.</span>
 <span id="L442"><span class="lineNum">     442</span>              : template &lt;arithmetic Arithmetic&gt; struct transposes&lt;Arithmetic&gt; {</span>
-<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">      504269 :   [[nodiscard]] static constexpr auto operator()(const Arithmetic &amp;value) {</span></span>
-<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">      504269 :     return value;</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">      488441 :   [[nodiscard]] static constexpr auto operator()(const Arithmetic &amp;value) {</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">      488441 :     return value;</span></span>
 <span id="L445"><span class="lineNum">     445</span>              :   }</span>
 <span id="L446"><span class="lineNum">     446</span>              : };</span>
 <span id="L447"><span class="lineNum">     447</span>              : </span>
@@ -530,8 +530,8 @@
 <span id="L460"><span class="lineNum">     460</span>              : //! @brief Transpose helper function.</span>
 <span id="L461"><span class="lineNum">     461</span>              : //!</span>
 <span id="L462"><span class="lineNum">     462</span>              : //! @details Enable readable linear algebra notation.</span>
-<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">      593462 : template &lt;typename Type&gt; constexpr auto t(const Type &amp;value) {</span></span>
-<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">      593462 :   return transposes&lt;Type&gt;{}(value);</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">      577634 : template &lt;typename Type&gt; constexpr auto t(const Type &amp;value) {</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">      577634 :   return transposes&lt;Type&gt;{}(value);</span></span>
 <span id="L465"><span class="lineNum">     465</span>              : }</span>
 <span id="L466"><span class="lineNum">     466</span>              : </span>
 <span id="L467"><span class="lineNum">     467</span>              : //! @brief Unpack the first type of the type template parameter pack.</span>
@@ -856,13 +856,13 @@
 <span id="L786"><span class="lineNum">     786</span>              : template &lt;typename Type&gt;</span>
 <span id="L787"><span class="lineNum">     787</span>              :   requires requires { Type::Identity(); }</span>
 <span id="L788"><span class="lineNum">     788</span>              : struct ones&lt;Type&gt; {</span>
-<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">        7558 :   [[nodiscard]] static constexpr auto operator()() { return Type::Identity(); }</span></span>
+<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">        7400 :   [[nodiscard]] static constexpr auto operator()() { return Type::Identity(); }</span></span>
 <span id="L790"><span class="lineNum">     790</span>              : };</span>
 <span id="L791"><span class="lineNum">     791</span>              : </span>
 <span id="L792"><span class="lineNum">     792</span>              : template &lt;typename Type&gt;</span>
 <span id="L793"><span class="lineNum">     793</span>              :   requires requires { Type::identity(); }</span>
 <span id="L794"><span class="lineNum">     794</span>              : struct ones&lt;Type&gt; {</span>
-<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">           4 :   [[nodiscard]] static constexpr auto operator()() { return Type::identity(); }</span></span>
+<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">           3 :   [[nodiscard]] static constexpr auto operator()() { return Type::identity(); }</span></span>
 <span id="L796"><span class="lineNum">     796</span>              : };</span>
 <span id="L797"><span class="lineNum">     797</span>              : </span>
 <span id="L798"><span class="lineNum">     798</span>              : //! @brief The constant one matrix specialization.</span>
@@ -890,13 +890,13 @@
 <span id="L820"><span class="lineNum">     820</span>              : //! @details A reference to the constant one matrix when it is a constant</span>
 <span id="L821"><span class="lineNum">     821</span>              : //! expression, so that a filter is constant-initializable and an update binds</span>
 <span id="L822"><span class="lineNum">     822</span>              : //! it without a copy on the stack, otherwise the value built by its backend.</span>
-<span id="L823"><span class="lineNum">     823</span> <span class="tlaGNC">       15237 : template &lt;typename Type&gt; [[nodiscard]] constexpr decltype(auto) make_one() {</span></span>
+<span id="L823"><span class="lineNum">     823</span> <span class="tlaGNC">       14854 : template &lt;typename Type&gt; [[nodiscard]] constexpr decltype(auto) make_one() {</span></span>
 <span id="L824"><span class="lineNum">     824</span>              :   if constexpr (constant_evaluable&lt;ones&lt;Type&gt;&gt;) {</span>
 <span id="L825"><span class="lineNum">     825</span>              :     // A cast: GCC deduces a value from a parenthesized variable template.</span>
 <span id="L826"><span class="lineNum">     826</span>              :     return static_cast&lt;const decltype(constant_one&lt;Type&gt;) &amp;&gt;(</span>
-<span id="L827"><span class="lineNum">     827</span> <span class="tlaGNC">         115 :         constant_one&lt;Type&gt;);</span></span>
+<span id="L827"><span class="lineNum">     827</span> <span class="tlaGNC">         107 :         constant_one&lt;Type&gt;);</span></span>
 <span id="L828"><span class="lineNum">     828</span>              :   } else {</span>
-<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">       15122 :     return ones&lt;Type&gt;{}();</span></span>
+<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">       14747 :     return ones&lt;Type&gt;{}();</span></span>
 <span id="L830"><span class="lineNum">     830</span>              :   }</span>
 <span id="L831"><span class="lineNum">     831</span>              : }</span>
 <span id="L832"><span class="lineNum">     832</span>              : </span>
@@ -929,13 +929,13 @@
 <span id="L859"><span class="lineNum">     859</span>              : template &lt;typename Type&gt;</span>
 <span id="L860"><span class="lineNum">     860</span>              :   requires requires { Type::Zero(); }</span>
 <span id="L861"><span class="lineNum">     861</span>              : struct zeros&lt;Type&gt; {</span>
-<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">         916 :   [[nodiscard]] static constexpr auto operator()() { return Type::Zero(); }</span></span>
+<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">        1072 :   [[nodiscard]] static constexpr auto operator()() { return Type::Zero(); }</span></span>
 <span id="L863"><span class="lineNum">     863</span>              : };</span>
 <span id="L864"><span class="lineNum">     864</span>              : </span>
 <span id="L865"><span class="lineNum">     865</span>              : template &lt;typename Type&gt;</span>
 <span id="L866"><span class="lineNum">     866</span>              :   requires requires { Type::zero(); }</span>
 <span id="L867"><span class="lineNum">     867</span>              : struct zeros&lt;Type&gt; {</span>
-<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">           3 :   [[nodiscard]] static constexpr auto operator()() { return Type::zero(); }</span></span>
+<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">           4 :   [[nodiscard]] static constexpr auto operator()() { return Type::zero(); }</span></span>
 <span id="L869"><span class="lineNum">     869</span>              : };</span>
 <span id="L870"><span class="lineNum">     870</span>              : </span>
 <span id="L871"><span class="lineNum">     871</span>              : //! @brief The constant zero matrix specialization.</span>
@@ -962,13 +962,13 @@
 <span id="L892"><span class="lineNum">     892</span>              : //! @details A reference to the constant zero matrix when it is a constant</span>
 <span id="L893"><span class="lineNum">     893</span>              : //! expression, so that a filter is constant-initializable and an update binds</span>
 <span id="L894"><span class="lineNum">     894</span>              : //! it without a copy on the stack, otherwise the value built by its backend.</span>
-<span id="L895"><span class="lineNum">     895</span> <span class="tlaGNC">        2030 : template &lt;typename Type&gt; [[nodiscard]] constexpr decltype(auto) make_zero() {</span></span>
+<span id="L895"><span class="lineNum">     895</span> <span class="tlaGNC">        2408 : template &lt;typename Type&gt; [[nodiscard]] constexpr decltype(auto) make_zero() {</span></span>
 <span id="L896"><span class="lineNum">     896</span>              :   if constexpr (constant_evaluable&lt;zeros&lt;Type&gt;&gt;) {</span>
 <span id="L897"><span class="lineNum">     897</span>              :     // A cast: GCC deduces a value from a parenthesized variable template.</span>
 <span id="L898"><span class="lineNum">     898</span>              :     return static_cast&lt;const decltype(constant_zero&lt;Type&gt;) &amp;&gt;(</span>
-<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">         193 :         constant_zero&lt;Type&gt;);</span></span>
+<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">         201 :         constant_zero&lt;Type&gt;);</span></span>
 <span id="L900"><span class="lineNum">     900</span>              :   } else {</span>
-<span id="L901"><span class="lineNum">     901</span> <span class="tlaGNC">        1837 :     return zeros&lt;Type&gt;{}();</span></span>
+<span id="L901"><span class="lineNum">     901</span> <span class="tlaGNC">        2207 :     return zeros&lt;Type&gt;{}();</span></span>
 <span id="L902"><span class="lineNum">     902</span>              :   }</span>
 <span id="L903"><span class="lineNum">     903</span>              : }</span>
 <span id="L904"><span class="lineNum">     904</span>              : </span>
