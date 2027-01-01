@@ -69,7 +69,7 @@ struct x_z_p_qq_r_hh_f_tt_oo {
   observation_function observation;
 
   process_uncertainty q{make_zero<process_uncertainty>()};
-  output_model h{make_one<output_model>()};
+  output_model h{make_zero<output_model>()};
   state_transition f{make_one<state_transition>()};
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};

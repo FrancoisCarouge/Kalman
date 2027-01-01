@@ -73,8 +73,8 @@ struct x_z_p_q_r_hh_ff_ps<State, Output, std::tuple<PredictionTypes...>,
   transition_state_function transition_state_f;
   observation_function observation;
 
-  output_model h{make_one<output_model>()};
-  state_transition f{make_one<state_transition>()};
+  output_model h{make_zero<output_model>()};
+  state_transition f{make_zero<state_transition>()};
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};

@@ -79,8 +79,8 @@ struct x_z_u_p_qq_r_ff_gg_ps<State, Output, Input, std::tuple<UpdateTypes...>,
   process_uncertainty q{make_zero<process_uncertainty>()};
   input u{make_zero<input>()};
   output_model h{make_one<output_model>()};
-  state_transition f{make_one<state_transition>()};
-  input_control g{make_one<input_control>()};
+  state_transition f{make_zero<state_transition>()};
+  input_control g{make_zero<input_control>()};
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};

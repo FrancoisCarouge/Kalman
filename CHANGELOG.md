@@ -13,6 +13,7 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 
 - Requires CMake 4.5, up from 4.3.
 - The gain `k` is the null matrix by default, no longer ones on its diagonal: no update has corrected the state yet. The estimates are unchanged.
+- The state transition `f`, input control `g`, and output model `h` computed by a callable are null matrices until the callable first computes them, no longer ones on their diagonal. The estimates are unchanged.
 
 ### Removed
 
