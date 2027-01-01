@@ -67,7 +67,7 @@ struct x_z_p_q_r_hh_f_oo {
   observation_state_function observation_state_h;
   observation_function observation;
 
-  output_model h{make_one<output_model>()};
+  output_model h{make_zero<output_model>()};
   state_transition f{make_one<state_transition>()};
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
