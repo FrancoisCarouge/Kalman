@@ -42,6 +42,7 @@ target_sources(
       "fcarouge/kalman_filter/internal/kalman.tpp"
       "fcarouge/kalman_filter/internal/policy.hpp"
       "fcarouge/kalman_filter/internal/print.hpp"
+      "fcarouge/kalman_filter/internal/structure.hpp"
       "fcarouge/kalman_filter/internal/type.hpp"
       "fcarouge/kalman_filter/internal/utility.hpp"
       "fcarouge/kalman_filter/internal/x_z_p_q_r.hpp"

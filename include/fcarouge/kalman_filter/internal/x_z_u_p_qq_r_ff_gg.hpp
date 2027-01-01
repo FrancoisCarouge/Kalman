@@ -33,32 +33,37 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_X_Z_U_P_QQ_R_FF_GG_HPP
 
 #include "policy.hpp"
+#include "structure.hpp"
 #include "utility.hpp"
 
 #include <tuple>
+#include <utility>
 
 namespace fcarouge::kalman_filter::internal {
 template <typename State, typename Output, typename Input,
           typename NoiseProcess, typename TransitionState,
-          typename TransitionControl, typename Policies = policies<>>
+          typename TransitionControl, typename Policies = policies<>,
+          typename EstimateUncertainty = ᴀʙᵀ<State, State>,
+          typename OutputUncertainty = ᴀʙᵀ<Output, Output>>
 struct x_z_u_p_qq_r_ff_gg {
   using state = State;
   using output = Output;
   using input = Input;
-  using estimate_uncertainty = ᴀʙᵀ<state, state>;
-  using process_uncertainty = ᴀʙᵀ<state, state>;
-  using output_uncertainty = ᴀʙᵀ<output, output>;
-  using state_transition = evaluate<quotient<state, state>>;
+  using estimate_uncertainty = EstimateUncertainty;
+  using process_uncertainty =
+      returned<ᴀʙᵀ<state, state>, NoiseProcess, state &>;
+  using output_uncertainty = OutputUncertainty;
+  using state_transition =
+      returned<evaluate<quotient<state, state>>, TransitionState, input &>;
   using output_model = evaluate<quotient<output, state>>;
-  using input_control = evaluate<quotient<state, input>>;
+  using input_control =
+      returned<evaluate<quotient<state, input>>, TransitionControl>;
   using innovation = evaluate<difference<output, output>>;
-  using innovation_uncertainty = output_uncertainty;
   using transition_state_function = TransitionState;
   using noise_process_function = NoiseProcess;
   using transition_control_function = TransitionControl;
   using update_types = std::tuple<>;
   using prediction_types = std::tuple<>;
-  using gain = evaluate<quotient<state, innovation>>;
 
   [[no_unique_address]] Policies policies{};
   state x{make_zero<state>()};
@@ -73,6 +78,11 @@ struct x_z_u_p_qq_r_ff_gg {
   output_model h{make_one<output_model>()};
   state_transition f{make_zero<state_transition>()};
   input_control g{make_zero<input_control>()};
+  using innovation_uncertainty =
+      refined<decltype(h * p * t(h) + r), ᴀʙᵀ<output, output>>;
+  using gain =
+      refined<decltype(p * t(h) / std::declval<innovation_uncertainty &>()),
+              evaluate<quotient<state, innovation>>>;
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};

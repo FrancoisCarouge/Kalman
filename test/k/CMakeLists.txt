@@ -31,3 +31,4 @@ For more information, please refer to <https://unlicense.org> ]]
 
 pass("1x1x1")
 pass("5x4x3" BACKENDS "eigen" "eigexed" "armadilloxed")
+pass("sparse_2x1x0" BACKENDS "sparse")

@@ -244,7 +244,13 @@ constexpr void kalman<Filter>::predict(const auto &...arguments)
     implementation.predict(arguments...);
   }
 {
-  filter.predict(arguments...);
+  static_assert(kf::stores_prediction<Filter>(),
+                "The estimate uncertainty does not store every element its "
+                "prediction fills, which would be lost: declare it with them.");
+
+  if constexpr (kf::stores_prediction<Filter>()) {
+    filter.predict(arguments...);
+  }
 }
 
 template <typename Filter>
@@ -262,7 +268,13 @@ constexpr void kalman<Filter>::update(const auto &...arguments)
     implementation.update(arguments...);
   }
 {
-  filter.update(arguments...);
+  static_assert(kf::stores_update<Filter>(),
+                "The estimate uncertainty does not store every element its "
+                "update fills, which would be lost: declare it with them.");
+
+  if constexpr (kf::stores_update<Filter>()) {
+    filter.update(arguments...);
+  }
 }
 
 template <typename Filter>

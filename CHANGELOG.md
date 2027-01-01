@@ -7,6 +7,7 @@ All notable changes to Kalman are documented here. The format follows [Keep a Ch
 ### Added
 
 - `sparse` and `mp_units_sparse` backends, of compile-time sparsity patterns.
+- The filter keeps the structural zeros of its declared matrices, and its innovation uncertainty and gain store only the elements their equations compute. An estimate uncertainty that does not store an element its equations fill does not compile.
 - Packet delay variation sample.
 
 ### Changed

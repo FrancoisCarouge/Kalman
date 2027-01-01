@@ -33,21 +33,27 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_X_Z_P_Q_R_H_F_HPP
 
 #include "policy.hpp"
+#include "structure.hpp"
 #include "utility.hpp"
 
+#include <utility>
+
 namespace fcarouge::kalman_filter::internal {
-template <typename State, typename Output, typename Policies = policies<>>
+template <typename State, typename Output, typename Policies = policies<>,
+          typename EstimateUncertainty = ᴀʙᵀ<State, State>,
+          typename ProcessUncertainty = ᴀʙᵀ<State, State>,
+          typename OutputUncertainty = ᴀʙᵀ<Output, Output>,
+          typename OutputModel = evaluate<quotient<Output, State>>,
+          typename StateTransition = evaluate<quotient<State, State>>>
 struct x_z_p_q_r_h_f {
   using state = State;
   using output = Output;
-  using estimate_uncertainty = ᴀʙᵀ<state, state>;
-  using process_uncertainty = ᴀʙᵀ<state, state>;
-  using output_uncertainty = ᴀʙᵀ<output, output>;
-  using state_transition = evaluate<quotient<state, state>>;
-  using output_model = evaluate<quotient<output, state>>;
+  using estimate_uncertainty = EstimateUncertainty;
+  using process_uncertainty = ProcessUncertainty;
+  using output_uncertainty = OutputUncertainty;
+  using state_transition = StateTransition;
+  using output_model = OutputModel;
   using innovation = evaluate<difference<output, output>>;
-  using innovation_uncertainty = output_uncertainty;
-  using gain = evaluate<quotient<state, innovation>>;
 
   [[no_unique_address]] Policies policies{};
   state x{make_zero<state>()};
@@ -56,6 +62,11 @@ struct x_z_p_q_r_h_f {
   output_uncertainty r{make_zero<output_uncertainty>()};
   output_model h{make_one<output_model>()};
   state_transition f{make_one<state_transition>()};
+  using innovation_uncertainty =
+      refined<decltype(h * p * t(h) + r), ᴀʙᵀ<output, output>>;
+  using gain =
+      refined<decltype(p * t(h) / std::declval<innovation_uncertainty &>()),
+              evaluate<quotient<state, innovation>>>;
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};

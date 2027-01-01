@@ -33,39 +33,45 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_X_Z_P_QQ_R_HH_F_US_PS_HPP
 
 #include "policy.hpp"
+#include "structure.hpp"
 #include "utility.hpp"
 
 #include <tuple>
+#include <utility>
 
 namespace fcarouge::kalman_filter::internal {
 // Helper template to support multiple pack deduction.
-template <typename, typename, typename, typename, typename, typename, typename,
-          typename, typename = policies<>>
+template <typename State, typename Output, typename, typename, typename,
+          typename, typename, typename, typename = policies<>,
+          typename = ᴀʙᵀ<State, State>, typename = ᴀʙᵀ<Output, Output>>
 struct x_z_p_qq_r_hh_f_us_ps final {};
 
 template <typename State, typename Output, typename... UpdateTypes,
           typename... PredictionTypes, typename NoiseProcess,
           typename ObservationState, typename Transition, typename Observation,
-          typename Policies>
-struct x_z_p_qq_r_hh_f_us_ps<
-    State, Output, std::tuple<UpdateTypes...>, std::tuple<PredictionTypes...>,
-    NoiseProcess, ObservationState, Transition, Observation, Policies> {
+          typename Policies, typename EstimateUncertainty,
+          typename OutputUncertainty>
+struct x_z_p_qq_r_hh_f_us_ps<State, Output, std::tuple<UpdateTypes...>,
+                             std::tuple<PredictionTypes...>, NoiseProcess,
+                             ObservationState, Transition, Observation,
+                             Policies, EstimateUncertainty, OutputUncertainty> {
   using state = State;
   using output = Output;
-  using estimate_uncertainty = ᴀʙᵀ<state, state>;
-  using process_uncertainty = ᴀʙᵀ<state, state>;
-  using output_uncertainty = ᴀʙᵀ<output, output>;
+  using estimate_uncertainty = EstimateUncertainty;
+  using process_uncertainty = returned<ᴀʙᵀ<state, state>, NoiseProcess, state &,
+                                       const PredictionTypes &...>;
+  using output_uncertainty = OutputUncertainty;
   using state_transition = evaluate<quotient<state, state>>;
-  using output_model = evaluate<quotient<output, state>>;
+  using output_model =
+      returned<evaluate<quotient<output, state>>, ObservationState, state &,
+               const UpdateTypes &...>;
   using innovation = output;
-  using innovation_uncertainty = output_uncertainty;
   using noise_process_function = NoiseProcess;
   using observation_state_function = ObservationState;
   using transition_function = Transition;
   using observation_function = Observation;
   using update_types = std::tuple<UpdateTypes...>;
   using prediction_types = std::tuple<PredictionTypes...>;
-  using gain = evaluate<quotient<state, innovation>>;
 
   [[no_unique_address]] Policies policies{};
   state x{make_zero<state>()};
@@ -79,6 +85,11 @@ struct x_z_p_qq_r_hh_f_us_ps<
   process_uncertainty q{make_zero<process_uncertainty>()};
   output_model h{make_zero<output_model>()};
   state_transition f{make_one<state_transition>()};
+  using innovation_uncertainty =
+      refined<decltype(h * p * t(h) + r), ᴀʙᵀ<output, output>>;
+  using gain =
+      refined<decltype(p * t(h) / std::declval<innovation_uncertainty &>()),
+              evaluate<quotient<state, innovation>>>;
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};

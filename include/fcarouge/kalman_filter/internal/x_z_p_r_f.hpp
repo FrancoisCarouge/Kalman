@@ -33,24 +33,32 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_KALMAN_FILTER_INTERNAL_X_Z_P_R_F_HPP
 
 #include "policy.hpp"
+#include "structure.hpp"
 #include "utility.hpp"
 
+#include <utility>
+
 namespace fcarouge::kalman_filter::internal {
-template <typename State, typename Policies = policies<>> struct x_z_p_r_f {
+template <typename State, typename Policies = policies<>,
+          typename EstimateUncertainty = ᴀʙᵀ<State, State>,
+          typename OutputUncertainty = ᴀʙᵀ<State, State>,
+          typename StateTransition = evaluate<quotient<State, State>>>
+struct x_z_p_r_f {
   using state = State;
   using output = State;
-  using estimate_uncertainty = ᴀʙᵀ<state, state>;
-  using output_uncertainty = ᴀʙᵀ<output, output>;
-  using state_transition = evaluate<quotient<state, state>>;
+  using estimate_uncertainty = EstimateUncertainty;
+  using output_uncertainty = OutputUncertainty;
+  using state_transition = StateTransition;
   using innovation = evaluate<difference<output, state>>;
-  using innovation_uncertainty = output_uncertainty;
-  using gain = evaluate<quotient<state, innovation>>;
 
   [[no_unique_address]] Policies policies{};
   state x{make_zero<state>()};
   estimate_uncertainty p{make_one<estimate_uncertainty>()};
   output_uncertainty r{make_zero<output_uncertainty>()};
   state_transition f{make_one<state_transition>()};
+  using innovation_uncertainty = refined<decltype(p + r), ᴀʙᵀ<output, output>>;
+  using gain = refined<decltype(p / std::declval<innovation_uncertainty &>()),
+                       evaluate<quotient<state, innovation>>>;
   gain k{make_zero<gain>()};
   innovation y{make_zero<innovation>()};
   innovation_uncertainty s{make_one<innovation_uncertainty>()};
