@@ -134,8 +134,8 @@ using variance = mp_units::quantity<pow<2>(delay_variation[ms])>;
     // The filter coefficient chi of the IETF draft, from its range of 0.001
     // to 0.1.
     constexpr double weight{0.01};
-    const double memory{std::pow(
-        1. - weight, (interval / period).numerical_value_in(mp_units::one))};
+    const double periods{interval / period};
+    const double memory{std::pow(1. - weight, periods)};
     const variance square{
         std::min<variance>(innovation * innovation, 9. * previous)};
     return std::max<variance>((memory * previous) + ((1. - memory) * square),
