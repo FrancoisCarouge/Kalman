@@ -26,8 +26,12 @@ var NAVTREEINDEX1 =
 "default__5x4x1_8cpp_source.xhtml":[17,0,3,3,14],
 "default__5x4x3_8cpp.xhtml":[17,0,3,3,15],
 "default__5x4x3_8cpp_source.xhtml":[17,0,3,3,15],
-"default__float__1x1x1_8cpp.xhtml":[17,0,3,3,16],
-"default__float__1x1x1_8cpp_source.xhtml":[17,0,3,3,16],
+"default__callable__1x1x0_8cpp.xhtml":[17,0,3,3,16],
+"default__callable__1x1x0_8cpp_source.xhtml":[17,0,3,3,16],
+"default__callable__1x1x1_8cpp.xhtml":[17,0,3,3,17],
+"default__callable__1x1x1_8cpp_source.xhtml":[17,0,3,3,17],
+"default__float__1x1x1_8cpp.xhtml":[17,0,3,3,18],
+"default__float__1x1x1_8cpp_source.xhtml":[17,0,3,3,18],
 "dir_0bc5ad9cc0d6fc8f7f5f11b2dd44d29e.xhtml":[17,0,3,4],
 "dir_0e0710f50cc64881006e62ab338f5134.xhtml":[17,0,3,1],
 "dir_0f7ced2a1a6a4ea887d4809416d2cdf6.xhtml":[17,0,2,16],
@@ -245,9 +249,5 @@ var NAVTREEINDEX1 =
 "index.xhtml#license":[0,4],
 "index.xhtml#linear-algebra-backends":[0,2,5],
 "index.xhtml#member-functions":[0,2,6,3],
-"index.xhtml#member-types":[0,2,6,2],
-"index.xhtml#modifiers":[0,2,6,3,1],
-"index.xhtml#more":[0,3],
-"index.xhtml#motivations":[0,3,1],
-"index.xhtml#namespace":[0,2,4]
+"index.xhtml#member-types":[0,2,6,2]
 };

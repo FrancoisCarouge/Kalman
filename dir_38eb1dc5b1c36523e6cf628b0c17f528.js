@@ -16,6 +16,8 @@ var dir_38eb1dc5b1c36523e6cf628b0c17f528 =
     [ "default_5x4x0.cpp", "default__5x4x0_8cpp.xhtml", "default__5x4x0_8cpp" ],
     [ "default_5x4x1.cpp", "default__5x4x1_8cpp.xhtml", "default__5x4x1_8cpp" ],
     [ "default_5x4x3.cpp", "default__5x4x3_8cpp.xhtml", "default__5x4x3_8cpp" ],
+    [ "default_callable_1x1x0.cpp", "default__callable__1x1x0_8cpp.xhtml", "default__callable__1x1x0_8cpp" ],
+    [ "default_callable_1x1x1.cpp", "default__callable__1x1x1_8cpp.xhtml", "default__callable__1x1x1_8cpp" ],
     [ "default_float_1x1x1.cpp", "default__float__1x1x1_8cpp.xhtml", "default__float__1x1x1_8cpp" ],
     [ "move_5x4x3.cpp", "constructor_2move__5x4x3_8cpp.xhtml", null ],
     [ "output_type_2x1x0.cpp", "constructor_2output__type__2x1x0_8cpp.xhtml", "constructor_2output__type__2x1x0_8cpp" ],
