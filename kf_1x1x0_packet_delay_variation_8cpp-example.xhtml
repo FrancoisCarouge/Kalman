@@ -230,8 +230,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kf_1x1x0_packe
 <div class="line">    <span class="comment">// The filter coefficient chi of the IETF draft, from its range of 0.001</span></div>
 <div class="line">    <span class="comment">// to 0.1.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> weight{0.01};</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> memory{std::pow(</div>
-<div class="line">        1. - weight, (interval / period).numerical_value_in(mp_units::one))};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> periods{interval / period};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> memory{std::pow(1. - weight, periods)};</div>
 <div class="line">    <span class="keyword">const</span> variance square{</div>
 <div class="line">        std::min&lt;variance&gt;(innovation * innovation, 9. * previous)};</div>
 <div class="line">    <span class="keywordflow">return</span> std::max&lt;variance&gt;((memory * previous) + ((1. - memory) * square),</div>
