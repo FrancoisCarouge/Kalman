@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> ]]
 # with other dependencies (like Qt). We rely on the presence of Gnuplot in the
 # environment.
 
+set(MATPLOTPP_WITH_IMAGE_FILES OFF)
 FetchContent_Declare(
   matplot
   GIT_REPOSITORY "https://github.com/alandefreitas/matplotplusplus"
